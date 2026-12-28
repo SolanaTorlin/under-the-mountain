@@ -25,6 +25,18 @@ utm_saga_mine_share = {
 utm_saga_crown_annex = {
 	diplomatic_annexation_cost = -0.5
 }
+# C1 (v1.00.8) : Griffon Tutors
+utm_griffon_aerie = {
+	cavalry_power = 0.1
+	movement_speed = 0.05
+}
+utm_griffon_squires = {
+	improve_relation_modifier = 0.15
+	reduced_liberty_desire = 10
+}
+utm_griffon_bought = {
+	cavalry_power = -0.05
+}
 # Épilogue
 utm_surface_road = {
 	global_trade_power = 0.1

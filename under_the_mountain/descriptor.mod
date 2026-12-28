@@ -1,5 +1,5 @@
 name="Under the Mountain"
-version="1.00.6"
+version="1.00.8"
 tags={
 	"Gameplay"
 	"Events"

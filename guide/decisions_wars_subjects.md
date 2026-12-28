@@ -2,7 +2,7 @@
 
 # Decisions, wars and subjects
 
-## Decisions (20)
+## Decisions (22)
 
 | Decision | Description |
 |---|---|
@@ -15,6 +15,7 @@
 | **Ask for the Judgement of the Amlharaz** | As High King, we may do what no king likes to do: lay our own case before the assembly, and accept its verdict. |
 | **Repair the Dwarovar Rails** | Our Deep Road engineers know the old rails well enough to repair them long before anyone else could. |
 | **Visit the Keepers of the Crown** | One of our dwarven subjects guards a piece of the Dwarovkron. It will not hand it over simply because we are its overlord. We may ask, reward, or demand, and what we choose will be remembered.<br><br>The calmer the subject and the more loyal the Holds, the more easily it will be given. |
+| **Send for the Copper Captains** | Ovdal Tûngr is the one hold that never gave up its ships, and its captains serve a master they did not choose, or no master at all. Send word down the river road: our crown keeps its word on the water. |
 | **Call Hold Diet** | Summon the lords of every hold to a Diet, to hear their grievances and win their support. Each Diet lays one grievance to rest.<br><br>Broken Oaths: X |
 | **Recruit a Minister from the Holds** | Invite a seasoned administrator from one of our holds to serve at court. |
 | **Mandates of the Deep** | As High King of the Amlharaz, we may entrust the lands above our halls to our vassals, or claim them for our own throne. A mandate grants permanent claims on a whole region bordering its holder. |
@@ -23,6 +24,7 @@
 | **Hire an Ovdal Tungr Fleet** | The copper dwarves of Ovdal Tungr are the only ones of our kin who still sail. For a heavy price, their captains will lend us a fleet for one year. Our army must go to their port to sign the contract and board. |
 | **Bind a Hold** | A hold under our banner, held by us or by one of our vassals, is more than a province: its clans, crafts and secrets can be bound to our throne. Each hold can be bound only once, and each brings its own gift.<br><br>A bound hold can never be restored as its own nation. |
 | **Restore a Hold** | A hold that remembers its own name should have its own banner again. We can restore one of our holds, or one held by a dwarven vassal that owns two holds or more, as its own dwarven nation under our protection. Even a nation long forgotten can rise again.<br><br>Holds bound to our throne cannot be restored. |
+| **Open the Archives of Ânumdihr** | Marrhold is ours to protect now. Under its human halls lie the archives of the dwarven hold it once was, and above them live the riders who guard it. Ask the Prince to open the doors, and learn what these humans can teach us. |
 | **Call the Balgarsmiths Home** | Hammerhome likes us well enough to listen. If we settle Balgar's debts and give his smiths a place among us, its council may vote to join us without a war. |
 | **Return the Cradle** | We took back a cradle of the surface. It was never meant to be ours. |
 | **Heirs of Aul-Dwarov** | Four holds have always claimed the right to restore Aul-Dwarov, the lost empire of the dwarves: Amldihr in the West Dwarovar and the Serpent's Vale, Arg-Ôrdstun in the Serpentreach, Seghdihr in the Middle Dwarovar and Grônstunad in the Tree of Stone and the Jade Mines. Whoever holds every living hold of one of these lands may take up its name and its claim.<br><br>This choice can only be made once. |

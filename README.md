@@ -1,6 +1,6 @@
 # Under the Mountain
 
-[Under the Mountain](README.md) · **[Download v1.00.6](https://github.com/SolanaTorlin/under-the-mountain/releases/download/v1.00.6/Under_the_Mountain-v1.00.6.zip)** · [Installation](INSTALLATION.md) · [Illustrated tour](presentation/README.md) · [Guide](guide/README.md)
+[Under the Mountain](README.md) · **[Download v1.00.8](https://github.com/SolanaTorlin/under-the-mountain/releases/download/v1.00.8/Under_the_Mountain-v1.00.8.zip)** · [Installation](INSTALLATION.md) · [Illustrated tour](presentation/README.md) · [Guide](guide/README.md)
 
 **[Report a bug](https://github.com/SolanaTorlin/under-the-mountain/issues/new?template=bug_report.yml)** · **[Suggest an improvement](https://github.com/SolanaTorlin/under-the-mountain/issues/new?template=suggestion.yml)** · [Browse issues](https://github.com/SolanaTorlin/under-the-mountain/issues)
 
@@ -12,7 +12,7 @@ Every dwarven campaign I have played in Anbennar starts the same way. You open t
 
 I wanted a dwarven game where the answer is no. Where you turn your back on the coast for good and rebuild the old empire from the inside: hold by hold, oath by oath, gem by gem. **Under the Mountain** is that game.
 
-**Where the project stands.** **v1.00.6 is an early release.** I am playing it in a test campaign as Arg-Ôrdstun; a lot of the later content (the Broken Oaths, Underhill, the last stages of the crown) still needs a full game. Expect rough edges, and please [report what breaks](https://github.com/SolanaTorlin/under-the-mountain/issues/new?template=bug_report.yml). [What changed](CHANGELOG.md) · [What still needs testing](KNOWN_ISSUES.md)
+**Where the project stands.** **v1.00.8 is an early release.** I am playing it in a test campaign as Arg-Ôrdstun; a lot of the later content (the Broken Oaths, Underhill, the last stages of the crown) still needs a full game. Expect rough edges, and please [report what breaks](https://github.com/SolanaTorlin/under-the-mountain/issues/new?template=bug_report.yml). [What changed](CHANGELOG.md) · [What still needs testing](KNOWN_ISSUES.md)
 
 ## One choice, for good
 
@@ -68,12 +68,12 @@ Once the holds matter enough, they gather as an estate: **the Holds**, with 17 p
 
 ![The Inn at the Crossing](presentation/images/inn-at-the-crossing.jpg)
 
-There are **217 events** in the mod, and most of them tell a story.
+There are **218 events** in the mod, and most of them tell a story.
 
 - **The Griffon and the Hammer.** A forgotten hold on the surface called Marrhold, its human lords and their griffons, and the Balgarsmiths of Hammerhome who want to come back to the forge. It can end with a Griffon March, a special vassal that never turns disloyal.
 - **The Copper Harbour.** How Ovdal Tûngr, the one hold that kept its ships, can become your Fleet Harbour.
 - **Twelve unique stories**, each told once per game: the Silent Level, False Gold, Train Seventeen, the Inn at the Crossing, the Bell Under the Water and more.
-- **Eleven sagas of the dwarven lore**: the Book of Grudges, the Gold-Sickness, what sleeps beneath the mine, the Moon-Letter Door, the Tables of Gimron, the Last Electrician.
+- **Eleven sagas of the dwarven lore**: the Book of Grudges, the Gold-Sickness, what sleeps beneath the mine, the Kronium Map, the Tables of Gimron, the Last Electrician.
 - **Variants by dwarven race.** A gold dwarf, a diamond dwarf and an amber dwarf do not answer the same event the same way.
 
 Events name your ruler and use their title: a queen of Arg-Ôrdstun is a queen in every line.

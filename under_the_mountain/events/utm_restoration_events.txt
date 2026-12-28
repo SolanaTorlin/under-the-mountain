@@ -556,7 +556,7 @@ country_event = {
 	id = utm.23
 	goto = 4218   # bouton Go to province (docs/ajouter_goto.py)
 	title = utm.23.t
-	desc = utm.23.d
+	desc = utm.23.desc
 	picture = TRADEGOODS_eventPicture
 	is_triggered_only = yes
 

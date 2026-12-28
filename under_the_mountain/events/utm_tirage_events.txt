@@ -330,7 +330,7 @@ country_event = {
 	id = utm_ev.7
 	goto = utm_ev_hold   # bouton Go to province (docs/ajouter_goto.py)
 	title = utm_ev.7.t
-	desc = utm_ev.7.d
+	desc = utm_ev.7.desc
 	picture = MERCHANTS_TALKING_eventPicture
 	is_triggered_only = yes
 

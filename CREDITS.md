@@ -1,6 +1,6 @@
 # Credits
 
-[Under the Mountain](README.md) · **[Download v1.00.6](https://github.com/SolanaTorlin/under-the-mountain/releases/download/v1.00.6/Under_the_Mountain-v1.00.6.zip)** · [Installation](INSTALLATION.md) · [Illustrated tour](presentation/README.md) · [Guide](guide/README.md)
+[Under the Mountain](README.md) · **[Download v1.00.8](https://github.com/SolanaTorlin/under-the-mountain/releases/download/v1.00.8/Under_the_Mountain-v1.00.8.zip)** · [Installation](INSTALLATION.md) · [Illustrated tour](presentation/README.md) · [Guide](guide/README.md)
 
 Under the Mountain is a submod. Most of what makes it work was made by other people first.
 

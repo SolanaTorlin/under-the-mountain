@@ -12,5 +12,5 @@ Everything the mod adds, read straight from its files. These pages are generated
 | [Government reforms](reforms.md) | The 8 reforms of the Amlharaz and the holds |
 | [The Holds estate](holds_estate.md) | 17 privileges and 28 agendas |
 | [Bind a Hold and Restore a Hold](bind_and_restore.md) | What each of the 29 holds gives when bound |
-| [Decisions, wars and subjects](decisions_wars_subjects.md) | 20 decisions, 6 casus belli, subject types, disasters, 8 mercenary companies |
-| [Every event](events.md) | All 217 events, with their text and options |
+| [Decisions, wars and subjects](decisions_wars_subjects.md) | 22 decisions, 6 casus belli, subject types, disasters, 8 mercenary companies |
+| [Every event](events.md) | All 218 events, with their text and options |

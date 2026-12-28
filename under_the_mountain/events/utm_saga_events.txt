@@ -110,16 +110,7 @@ country_event = {
 			set_country_flag = utm_saga_grudge
 			country_event = { id = utm_saga.61 }
 		}
-		# C1 : Marrhold devient notre sujet -> les archives dans 2 ans
-		if = {
-			limit = {
-				NOT = { has_country_flag = utm_saga_c1 }
-				B36 = { exists = yes is_subject_of = ROOT }
-			}
-			set_country_flag = utm_saga_c1
-			set_country_flag = utm_saga_started
-			country_event = { id = utm_saga.10 days = 730 }
-		}
+		# C1 : v1.00.8, plus de départ automatique : décision utm_saga_open_archives (fenêtre du Dwarovkron, onglet Missions)
 		# C3 : début de guerre avec la Griffon March
 		if = {
 			limit = {
@@ -268,6 +259,41 @@ country_event = {
 	option = {
 		name = utm_saga.5.a
 		B36 = { add_opinion = { who = ROOT modifier = utm_saga_keys_found } }
+	}
+}
+
+# C1 (v1.00.8). Griffon Tutors : ce que ces humains peuvent nous apprendre
+country_event = {
+	id = utm_saga.15
+	title = utm_saga.15.t
+	desc = utm_saga.15.desc
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	trigger = { B36 = { exists = yes is_subject_of = ROOT } }
+
+	option = {
+		name = utm_saga.15.a
+		ai_chance = { factor = 50 }
+		add_years_of_income = -0.5
+		add_country_modifier = { name = utm_griffon_aerie duration = -1 }
+		B36 = { add_opinion = { who = ROOT modifier = utm_saga_tutors_welcomed } }
+	}
+	option = {
+		name = utm_saga.15.b
+		ai_chance = { factor = 40 }
+		add_dip_power = -50
+		add_country_modifier = { name = utm_griffon_squires duration = 7300 }
+		B36 = { add_opinion = { who = ROOT modifier = utm_saga_squires_sent } }
+	}
+	option = {
+		name = utm_saga.15.c
+		ai_chance = { factor = 10 }
+		add_mil_power = 50
+		add_country_modifier = { name = utm_griffon_bought duration = 3650 }
+		B36 = { add_opinion = { who = ROOT modifier = utm_saga_hirelings } }
+	}
+	after = {
+		country_event = { id = utm_saga.10 days = 365 random = 365 }
 	}
 }
 
@@ -690,7 +716,7 @@ country_event = {
 country_event = {
 	id = utm_saga.60
 	title = utm_saga.60.t
-	desc = utm_saga.60.d
+	desc = utm_saga.60.desc
 	picture = COURT_eventPicture
 	is_triggered_only = yes
 	trigger = { B36 = { exists = yes is_subject_of = ROOT } Z36 = { exists = yes is_subject_of = ROOT } }

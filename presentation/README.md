@@ -1,6 +1,6 @@
 # Under the Serpentspine
 
-[Under the Mountain](../README.md) · **v1.00.6** · [Installation](../INSTALLATION.md) · [Guide](../guide/README.md)
+[Under the Mountain](../README.md) · **v1.00.8** · [Installation](../INSTALLATION.md) · [Guide](../guide/README.md)
 
 *What would a dwarven realm look like if it never built a single ship?*
 

@@ -1,5 +1,26 @@
 # GENERE par docs/generer_saga_griffon.py : saga The Griffon and the Hammer
 country_decisions = {
+	# C1 (v1.00.8) : ouvrir les archives d'Ânumdihr, lance Griffon Tutors puis The Name Beneath the Name
+	utm_saga_open_archives = {
+		major = yes
+		potential = {
+			ai = no
+			has_country_flag = utm_under_mountain
+			NOT = { has_country_flag = utm_saga_c1 }
+			B36 = { exists = yes is_subject_of = ROOT }
+		}
+		allow = {
+			B36 = { has_opinion = { who = ROOT value = 100 } }
+			is_at_war = no
+		}
+		effect = {
+			set_country_flag = utm_saga_c1
+			set_country_flag = utm_saga_started
+			custom_tooltip = utm_saga_open_archives_tt
+			country_event = { id = utm_saga.15 }
+		}
+		ai_will_do = { factor = 0 }
+	}
 	utm_saga_call_balgarsmiths = {
 		major = yes
 		potential = {

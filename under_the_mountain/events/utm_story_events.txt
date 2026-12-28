@@ -505,7 +505,7 @@ country_event = {
 	id = utm_story.4
 	goto = utm_story_a_dest   # bouton Go to province (docs/ajouter_goto.py)
 	title = utm_story.4.t
-	desc = utm_story.4.d
+	desc = utm_story.4.desc
 	picture = BATTLE_eventPicture
 	is_triggered_only = yes
 	trigger = { has_country_flag = utm_story_a_left any_province = { has_province_flag = utm_story_a_dest is_city = yes } }
@@ -909,7 +909,7 @@ country_event = {
 		name = utm_story.80.a
 		ai_chance = { factor = 10 }
 		add_dip_power = -25
-		2977 = { add_province_modifier = { name = utm_neutral_ground duration = -1 } add_goblin_minority_size_effect = yes }
+		2977 = { add_province_modifier = { name = utm_neutral_ground duration = -1 } add_goblin_minority_size_effect = yes add_center_of_trade_level = 1 }
 		set_country_flag = utm_story_h_charter
 		country_event = { id = utm_story.81 days = 2190 random = 1460 }
 	}

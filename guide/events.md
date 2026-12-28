@@ -16,7 +16,7 @@ All of the mod's events, file by file, with their options. Open an event to read
 - [Mandates](#mandates) (4)
 - [The Dwarovkron](#the-dwarovkron) (7)
 - [Underhill](#underhill) (1)
-- [Saga: The Griffon and the Hammer](#saga-the-griffon-and-the-hammer) (17)
+- [Saga: The Griffon and the Hammer](#saga-the-griffon-and-the-hammer) (18)
 - [Saga: The Copper Harbour](#saga-the-copper-harbour) (6)
 - [Sagas of the dwarven lore](#sagas-of-the-dwarven-lore) (36)
 - [Unique stories](#unique-stories) (34)
@@ -681,7 +681,7 @@ When a young hold of the Middle Dwarovar is ready to choose a specialisation, it
 - *Embrace the topaz trade.*
 - *Fire up the forges.*
 - *Dig deep for the rare mushrooms.*
-- *When a young hold of the Middle Dwarovar is ready to choose a specialisation, it faces a decision that will shape its future: its economy, its army and its standing within the dwarven realm. Will it live from its gems, from its forges, or from the rare mushrooms of the deep?*
+- *What we have is good already.*
 
 </details>
 
@@ -972,6 +972,18 @@ A door in Marrhold opened that should not have. The Prince's guards followed the
 
 </details>
 
+<details><summary><b>Griffon Tutors</b> <code>utm_saga.15</code></summary>
+
+The riders of Marrhold came down to our halls with three griffons and a great deal of patience. We have only ever worked alongside other dwarven holds; these humans fly, trade with everyone and bow to no one.
+
+Their captain says a griffon can learn to live under stone, if dwarves can learn to live with griffons. She would like to know which of us is going to learn first.
+
+- *Carve them an aerie in our capital.*
+- *Send our young to Marrhold as squires.*
+- *They are sellswords. Pay them and be done.*
+
+</details>
+
 <details><summary><b>The Name Beneath the Name</b> <code>utm_saga.10</code></summary>
 
 Our masons were sent to mend a door in Marrhold. They came back with a ledger instead. Behind a wall nobody had opened since the fall, the clerks of the old hold had left their accounts, their oaths and their name.
@@ -1096,7 +1108,9 @@ Will you watch?
 
 <details><summary><b>One Forge or Two</b> <code>utm_saga.60</code></summary>
 
-Under the crown.
+Hammerhome and Marrhold share a tunnel and a grudge. The hold lords say two banners on the surface are one too many.
+
+The Balgarsmiths say Balgar built twice, never once.
 
 - *One banner: the Hammer.*
 - *One banner: the Hold.*
@@ -1297,7 +1311,7 @@ The foremen want orders.
 
 <details><summary><b>It Wakes</b> <code>utm_lore.31</code></summary>
 
-Abandon the lower halls.
+The song stopped yesterday. This morning the whole lower gallery of … was found empty, tools laid out in neat rows, lamps still burning. Something has come up the shaft, and it has not left.
 
 - *Seal the shaft. Lose the vein, keep the hold.*
 - *Send our best warriors down.*
@@ -1362,7 +1376,7 @@ Halfway through the great forging, a goblin was seen near the bellows of the sec
 
 <details><summary><b>Three Works on the Anvil</b> <code>utm_lore.52</code></summary>
 
-The cannon.
+The works are laid out before the throne. The whole court has come to look. One of them will become the pride of the realm.
 
 - *The hammer.*
 - *The ring.*
@@ -1427,20 +1441,20 @@ When the West fell, one hold stayed standing. Krakdhûmvror has kept the names o
 
 </details>
 
-<details><summary><b>Letters That Are Not There</b> <code>utm_lore.70</code></summary>
+<details><summary><b>Ink That Is Not There</b> <code>utm_lore.70</code></summary>
 
-An old map came back with the last expedition: a mountain, a river, a door marked with a cross. The scholars found nothing more. Then a young clerk held it up to the window on a cold autumn night, and saw writing in the light of the moon.
+An old map came back with the last expedition: a gallery, a cistern, a wall marked with a hammer. The scholars found nothing more. Then the lamps of the archive went out during a storm, and a young clerk saw lines glowing faintly blue across the vellum. Kronium ink, the kind the old rune-masters used, that only shows in true darkness.
 
-The letters faded before he could copy them. They will come back, he says, on the right night.
+It faded when the lamps were lit again. To read it, the whole hall must go dark, and the forges with it, on the coldest nights of autumn.
 
-- *Keep the map, and watch the moon every autumn.*
+- *Keep the map. Every autumn, we put out the forges for a night.*
 - *Old maps lie. File it away.*
 
 </details>
 
-<details><summary><b>The Moon-Letter Night</b> <code>utm_lore.71</code></summary>
+<details><summary><b>The Dark Night</b> <code>utm_lore.71</code></summary>
 
-It is the night. The map is on the table under the open window, the scholars hold their breath and the moon comes out from behind the clouds.
+It is the night. The forges are banked, every lamp in the hold is out, and the scholars sit around the map in a darkness so complete they can hear each other breathe. Slowly, the vellum begins to glow.
 
 - *Read.*
 
@@ -1448,7 +1462,7 @@ It is the night. The map is on the table under the open window, the scholars hol
 
 <details><summary><b>The Door in the Rock</b> <code>utm_lore.72</code></summary>
 
-The letters said: stand by the grey stone when the thrush knocks, and the setting sun will show the keyhole. Our scouts stood there, felt foolish for three evenings, and on the fourth the sun went down and a line of light ran across the rock.
+The ink showed a gallery that is on no other map, a cistern, and a wall with eleven clan names carved in it. One name was drawn twice. Our delvers found the wall, pressed the name that was drawn twice, and heard something heavy move inside the stone.
 
 The door was exactly where the map said.
 
@@ -1457,9 +1471,9 @@ The door was exactly where the map said.
 
 </details>
 
-<details><summary><b>Clouds Over the Moon</b> <code>utm_lore.73</code></summary>
+<details><summary><b>A Lamp Left Burning</b> <code>utm_lore.73</code></summary>
 
-The clouds never broke. The scholars sat by the window until dawn, the map turned to the sky, and went to bed without a word.
+Someone in the lower halls did not hear the order, and a single forge stayed lit all night. Its glow was enough to drown the ink. The scholars sat over a blank map until dawn, and went to bed without a word.
 
 - *Next autumn.*
 
@@ -1704,7 +1718,7 @@ The children of the sun came back for a feast, with children of their own. The l
 
 <details><summary><b>The Dwarf Baron</b> <code>utm_story.4</code></summary>
 
-Let the baron serve his lord, and stay friends.
+An army came down the hills on …. The grandchildren of those who left to see the sun held the bridge for three days, with picks. The lord of the land made the oldest of them a baron, and the town speaks dwarvish now.
 
 - *The baron sits in the Assembly of the Holds.*
 - *The baron answers to the crown alone.*
@@ -1997,7 +2011,9 @@ There is time to dig out one of them. The lord is waiting for an order.
 
 <details><summary><b>The Ale Runs Dry</b> <code>utm_ev.7</code></summary>
 
-Decree a dry year.
+The yeast has died in nearly every cellar of the kingdom. Only the brewers of … still keep a living culture, and they know it.
+
+The price of a mug has tripled in a week.
 
 - *Pay their price.*
 - *Seize the barrels.*

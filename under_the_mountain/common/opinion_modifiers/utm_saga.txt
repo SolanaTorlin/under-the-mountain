@@ -59,3 +59,15 @@ utm_saga_grudge = {
 	opinion = -25
 	yearly_decay = 1
 }
+utm_saga_tutors_welcomed = {
+	opinion = 50
+	yearly_decay = 1
+}
+utm_saga_squires_sent = {
+	opinion = 75
+	yearly_decay = 1
+}
+utm_saga_hirelings = {
+	opinion = -50
+	yearly_decay = 1
+}

@@ -272,7 +272,12 @@ guiTypes = {
 			instantTextBoxType = { name = "utm_mis_saga_anumdihr_d" position = { x = 16 y = 356 } font = "Main_14" borderSize = { x = 0 y = 0 } maxWidth = 324 maxHeight = 40 format = left text = "" scripted = yes }
 			instantTextBoxType = { name = "utm_mis_saga_done" position = { x = 16 y = 334 } font = "Main_14" borderSize = { x = 0 y = 0 } maxWidth = 324 maxHeight = 20 format = left text = "" scripted = yes }
 			instantTextBoxType = { name = "utm_mis_saga_done_d" position = { x = 16 y = 356 } font = "Main_14" borderSize = { x = 0 y = 0 } maxWidth = 324 maxHeight = 40 format = left text = "" scripted = yes }
-			instantTextBoxType = { name = "utm_mis_more" position = { x = 16 y = 418 } font = "Main_14" borderSize = { x = 0 y = 0 } maxWidth = 324 maxHeight = 40 format = left text = "" scripted = yes }
+			instantTextBoxType = { name = "utm_mis_sagas_name" position = { x = 16 y = 418 } font = "vic_18" borderSize = { x = 0 y = 0 } maxWidth = 324 maxHeight = 24 format = left text = "" scripted = yes }
+			guiButtonType = { name = "utm_btn_archives" position = { x = 28 y = 450 } quadTextureSprite = "GFX_utm_scroll_300" buttonText = "utm_btn_archives" buttonFont = "vic_18_black" scripted = yes }
+			guiButtonType = { name = "utm_btn_balgar" position = { x = 28 y = 504 } quadTextureSprite = "GFX_utm_scroll_300" buttonText = "utm_btn_balgar" buttonFont = "vic_18_black" scripted = yes }
+			guiButtonType = { name = "utm_btn_cradle" position = { x = 28 y = 504 } quadTextureSprite = "GFX_utm_scroll_300" buttonText = "utm_btn_cradle" buttonFont = "vic_18_black" scripted = yes }
+			guiButtonType = { name = "utm_btn_captains" position = { x = 28 y = 558 } quadTextureSprite = "GFX_utm_scroll_300" buttonText = "utm_btn_captains" buttonFont = "vic_18_black" scripted = yes }
+			guiButtonType = { name = "utm_btn_fleet" position = { x = 28 y = 558 } quadTextureSprite = "GFX_utm_scroll_300" buttonText = "utm_btn_fleet" buttonFont = "vic_18_black" scripted = yes }
 			}
 			instantTextBoxType = { name = "utm_tab_aml_on" position = { x = 62 y = 146 } font = "vic_18" borderSize = { x = 0 y = 0 } maxWidth = 178 maxHeight = 24 format = centre text = "" scripted = yes }
 			instantTextBoxType = { name = "utm_tab_aml_off" position = { x = 62 y = 146 } font = "vic_18" borderSize = { x = 0 y = 0 } maxWidth = 178 maxHeight = 24 format = centre text = "" scripted = yes }

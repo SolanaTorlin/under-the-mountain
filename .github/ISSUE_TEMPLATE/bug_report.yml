@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: Mod version
-      description: The version you downloaded, for example v1.00.6.
+      description: The version you downloaded, for example v1.00.8.
     validations:
       required: true
   - type: textarea

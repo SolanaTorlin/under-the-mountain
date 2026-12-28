@@ -304,7 +304,7 @@ custom_button = {
 }
 custom_text_box = { name = utm_anc_virtues_title potential = { always = yes } }
 custom_text_box = { name = utm_mis_oath_name potential = { always = yes } }
-custom_text_box = { name = utm_mis_more potential = { always = yes } }
+custom_text_box = { name = utm_mis_sagas_name potential = { always = yes } }
 custom_text_box = { name = utm_mis_underhill_name potential = { always = yes } }
 custom_text_box = { name = utm_mis_underhill_goal potential = { always = yes } }
 custom_text_box = { name = utm_mis_saga_name potential = { always = yes } }
@@ -1123,6 +1123,191 @@ custom_button = {
 		if = {limit = {not = { has_global_flag = utm_amlharaz_ec_flipped }}
 		set_global_flag = utm_amlharaz_ec_flipped }
 		else = {clr_global_flag = utm_amlharaz_ec_flipped}
+	}
+}
+custom_button = {
+	name = utm_btn_archives
+	potential = {
+		has_country_flag = utm_under_mountain
+		ai = no
+		has_country_flag = utm_under_mountain
+		NOT = { has_country_flag = utm_saga_c1 }
+		B36 = { exists = yes is_subject_of = ROOT }
+	}
+	trigger = {
+		B36 = { has_opinion = { who = ROOT value = 100 } }
+		is_at_war = no
+	}
+	tooltip = utm_saga_open_archives_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		set_country_flag = utm_saga_c1
+		set_country_flag = utm_saga_started
+		custom_tooltip = utm_saga_open_archives_tt
+		country_event = { id = utm_saga.15 }
+	}
+}
+custom_button = {
+	name = utm_btn_balgar
+	potential = {
+		has_country_flag = utm_under_mountain
+		ai = no
+		has_country_flag = utm_under_mountain
+		NOT = { tag = I07 }
+		NOT = { has_country_flag = utm_saga_d2_done }
+		has_country_flag = utm_saga_a2
+		Z36 = { exists = yes is_subject = no }
+	}
+	trigger = {
+		Z36 = { has_opinion = { who = ROOT value = 150 } }
+		NOT = { has_country_flag = utm_saga_d2_running }
+		OR = {
+		NOT = { has_country_flag = utm_saga_d2_failed }
+		had_country_flag = { flag = utm_saga_d2_failed days = 7300 }
+		}
+	}
+	tooltip = utm_saga_call_balgarsmiths_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		clr_country_flag = utm_saga_d2_failed
+		set_country_flag = utm_saga_d2_running
+		custom_tooltip = utm_saga_call_balgarsmiths_tt
+		country_event = { id = utm_saga.40 }
+	}
+}
+custom_button = {
+	name = utm_btn_cradle
+	potential = {
+		has_country_flag = utm_under_mountain
+		ai = no
+		OR = {
+		AND = { has_country_flag = utm_saga_return_817 owns = 817 Z36 = { exists = yes } }
+		AND = { has_country_flag = utm_saga_return_4097 owns = 4097 B36 = { exists = yes } }
+		}
+		NOT = { AND = {
+			ai = no
+			has_country_flag = utm_under_mountain
+			NOT = { tag = I07 }
+			NOT = { has_country_flag = utm_saga_d2_done }
+			has_country_flag = utm_saga_a2
+			Z36 = { exists = yes is_subject = no }
+		} }
+	}
+	trigger = {
+		is_at_war = no
+	}
+	tooltip = utm_saga_return_cradle_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		if = {
+		limit = { has_country_flag = utm_saga_return_817 owns = 817 Z36 = { exists = yes } }
+		Z36 = { add_opinion = { who = ROOT modifier = utm_saga_backed } }
+		hidden_effect = { 817 = { cede_province = Z36 } }
+		custom_tooltip = utm_saga_return_817_tt
+		clr_country_flag = utm_saga_return_817
+		}
+		else = {
+		B36 = { add_opinion = { who = ROOT modifier = utm_saga_backed } }
+		hidden_effect = { 4097 = { cede_province = B36 } }
+		custom_tooltip = utm_saga_return_4097_tt
+		clr_country_flag = utm_saga_return_4097
+		}
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+}
+custom_button = {
+	name = utm_btn_captains
+	potential = {
+		has_country_flag = utm_under_mountain
+		ai = no
+		has_country_flag = utm_under_mountain
+		NOT = { tag = F23 }
+		NOT = { has_country_flag = utm_harbour_started }
+		NOT = { has_country_flag = utm_harbour_done }
+		526 = { has_discovered = ROOT }
+		NOT = { F23 = { is_subject_of = ROOT has_country_flag = utm_is_fleet_harbour } }
+		F23 = {
+		exists = yes
+		OR = {
+		AND = { is_subject = yes NOT = { is_subject_of = ROOT } }
+		AND = { has_country_flag = utm_amlharaz_member NOT = { is_subject_of = ROOT } }
+		AND = { is_subject_of = ROOT ROOT = { has_country_flag = utm_ovdal_tungr_bound } }
+		}
+		}
+	}
+	trigger = {
+		F23 = { NOT = { war_with = ROOT } }
+		OR = {
+		NOT = { has_country_flag = utm_harbour_refused }
+		had_country_flag = { flag = utm_harbour_refused days = 5475 }
+		}
+		OR = {
+		NOT = { has_country_flag = utm_harbour_failed }
+		had_country_flag = { flag = utm_harbour_failed days = 3650 }
+		}
+	}
+	tooltip = utm_harbour_send_for_captains_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		clr_country_flag = utm_harbour_refused
+		clr_country_flag = utm_harbour_failed
+		set_country_flag = utm_harbour_started
+		hidden_effect = { set_variable = { which = utm_harbour_votes value = 0 } }
+		custom_tooltip = utm_harbour_send_for_captains_tt
+		country_event = { id = utm_harbour.1 }
+	}
+}
+custom_button = {
+	name = utm_btn_fleet
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_under_mountain
+		NOT = { tag = F23 }
+		NOT = { AND = {
+			ai = no
+			has_country_flag = utm_under_mountain
+			NOT = { tag = F23 }
+			NOT = { has_country_flag = utm_harbour_started }
+			NOT = { has_country_flag = utm_harbour_done }
+			526 = { has_discovered = ROOT }
+			NOT = { F23 = { is_subject_of = ROOT has_country_flag = utm_is_fleet_harbour } }
+			F23 = {
+			exists = yes
+			OR = {
+			AND = { is_subject = yes NOT = { is_subject_of = ROOT } }
+			AND = { has_country_flag = utm_amlharaz_member NOT = { is_subject_of = ROOT } }
+			AND = { is_subject_of = ROOT ROOT = { has_country_flag = utm_ovdal_tungr_bound } }
+			}
+			}
+		} }
+	}
+	trigger = {
+		526 = {
+		has_port = yes
+		units_in_province = ROOT
+		}
+		# Ovdal Tungr appartient a F23 (acces militaire, pas de guerre) ou a nous / un de nos sujets (hold restaure)
+		OR = {
+		526 = { country_or_subject_holds = ROOT }
+		AND = {
+		526 = { owned_by = F23 }
+		NOT = { war_with = F23 }
+		F23 = { gives_military_access_to = ROOT }
+		}
+		}
+		NOT = { has_country_flag = utm_ovdal_contract }
+		if = {
+		limit = { has_country_flag = utm_ovdal_tungr_bound }
+		years_of_income = 0.25
+		}
+		else = {
+		years_of_income = 0.5
+		}
+	}
+	tooltip = utm_hire_ovdal_fleet_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		country_event = { id = utm.10 }
 	}
 }
 custom_button = {

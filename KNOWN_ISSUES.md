@@ -1,6 +1,6 @@
 # Known issues and what needs testing
 
-[Under the Mountain](README.md) · **[Download v1.00.6](https://github.com/SolanaTorlin/under-the-mountain/releases/download/v1.00.6/Under_the_Mountain-v1.00.6.zip)** · [Installation](INSTALLATION.md) · [Illustrated tour](presentation/README.md) · [Guide](guide/README.md)
+[Under the Mountain](README.md) · **[Download v1.00.8](https://github.com/SolanaTorlin/under-the-mountain/releases/download/v1.00.8/Under_the_Mountain-v1.00.8.zip)** · [Installation](INSTALLATION.md) · [Illustrated tour](presentation/README.md) · [Guide](guide/README.md)
 
 **[Report a bug](https://github.com/SolanaTorlin/under-the-mountain/issues/new?template=bug_report.yml)** · **[Suggest an improvement](https://github.com/SolanaTorlin/under-the-mountain/issues/new?template=suggestion.yml)** · [Browse issues](https://github.com/SolanaTorlin/under-the-mountain/issues)
 
@@ -16,7 +16,7 @@ These were written and checked file by file, but not yet played through:
 
 ## Known rough edges
 
-- The Dwarovkron window was rebuilt for v1.00.6: tell me if a tab does not switch, or if a text overflows its box at your resolution.
+- The Dwarovkron window was rebuilt for v1.00.8: tell me if a tab does not switch, or if a text overflows its box at your resolution.
 - Some events of AKT and Anbennar keep their own picture sizes; if an event window looks broken, a screenshot helps.
 - After an Anbennar or AKT update, the copied files (ideas, ages, governments, the top bar) may lag behind until the next release.
 

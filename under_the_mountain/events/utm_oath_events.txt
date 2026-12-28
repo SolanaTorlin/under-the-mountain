@@ -6,7 +6,7 @@ country_event = {
 	id = utm_oath.1
 	title = utm_oath.1.t
 	desc = { trigger = { has_saved_event_target = utm_oath_hall } desc = utm_oath.1.d.hall }
-	desc = { trigger = { NOT = { has_saved_event_target = utm_oath_hall } } desc = utm_oath.1.d }
+	desc = { trigger = { NOT = { has_saved_event_target = utm_oath_hall } } desc = utm_oath.1.desc }
 	picture = NOBLE_ESTATE_eventPicture
 	is_triggered_only = yes
 	trigger = {

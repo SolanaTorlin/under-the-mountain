@@ -1,0 +1,43 @@
+# GENERE par docs/generer_saga_harbour.py : saga The Copper Harbour (Ovdal Tungr devient notre Fleet Harbour)
+country_decisions = {
+	utm_harbour_send_for_captains = {
+		major = yes
+		potential = {
+			ai = no
+			has_country_flag = utm_under_mountain
+			NOT = { tag = F23 }
+			NOT = { has_country_flag = utm_harbour_started }
+			NOT = { has_country_flag = utm_harbour_done }
+			526 = { has_discovered = ROOT }
+			NOT = { F23 = { is_subject_of = ROOT has_country_flag = utm_is_fleet_harbour } }
+			F23 = {
+				exists = yes
+				OR = {
+					AND = { is_subject = yes NOT = { is_subject_of = ROOT } }
+					AND = { has_country_flag = utm_amlharaz_member NOT = { is_subject_of = ROOT } }
+					AND = { is_subject_of = ROOT ROOT = { has_country_flag = utm_ovdal_tungr_bound } }
+				}
+			}
+		}
+		allow = {
+			F23 = { NOT = { war_with = ROOT } }
+			OR = {
+				NOT = { has_country_flag = utm_harbour_refused }
+				had_country_flag = { flag = utm_harbour_refused days = 5475 }
+			}
+			OR = {
+				NOT = { has_country_flag = utm_harbour_failed }
+				had_country_flag = { flag = utm_harbour_failed days = 3650 }
+			}
+		}
+		effect = {
+			clr_country_flag = utm_harbour_refused
+			clr_country_flag = utm_harbour_failed
+			set_country_flag = utm_harbour_started
+			hidden_effect = { set_variable = { which = utm_harbour_votes value = 0 } }
+			custom_tooltip = utm_harbour_send_for_captains_tt
+			country_event = { id = utm_harbour.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
