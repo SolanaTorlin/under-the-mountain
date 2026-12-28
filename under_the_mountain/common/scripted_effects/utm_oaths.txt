@@ -1,0 +1,285 @@
+# GENERE par docs/generer_serments.py : serments des Holds
+
+# v0.79 : contrôle des holds selon le serment, recalculé chaque année (utm_oath.2) et au choix du serment
+# Throne : tous nos holds (One King) ; Anvil : nos holds qui siègent au parlement (Amlharaz). Le modificateur suit celui du serment.
+utm_oath_hold_control = {
+	every_owned_province = {
+		limit = { province_group = hold_province }
+		if = { limit = { owner = { has_country_modifier = utm_oath_throne_mod } NOT = { has_province_modifier = utm_hold_under_throne } } add_province_modifier = { name = utm_hold_under_throne duration = -1 } }
+		else_if = { limit = { NOT = { owner = { has_country_modifier = utm_oath_throne_mod } } has_province_modifier = utm_hold_under_throne } remove_province_modifier = utm_hold_under_throne }
+		if = { limit = { owner = { has_country_modifier = utm_oath_anvil_mod } has_seat_in_parliament = yes NOT = { has_province_modifier = utm_hold_diet_seat } } add_province_modifier = { name = utm_hold_diet_seat duration = -1 } }
+		else_if = { limit = { has_province_modifier = utm_hold_diet_seat NOT = { AND = { owner = { has_country_modifier = utm_oath_anvil_mod } has_seat_in_parliament = yes } } } remove_province_modifier = utm_hold_diet_seat }
+	}
+}
+
+# Hold le plus pauvre et hold le plus riche, hors capitale
+utm_pick_halls = {
+	if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { development = 6 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { development = 6 } } save_event_target_as = utm_poorest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { development = 9 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { development = 9 } } save_event_target_as = utm_poorest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { development = 12 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { development = 12 } } save_event_target_as = utm_poorest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { development = 15 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { development = 15 } } save_event_target_as = utm_poorest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { development = 20 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { development = 20 } } save_event_target_as = utm_poorest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { development = 25 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { development = 25 } } save_event_target_as = utm_poorest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { development = 30 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { development = 30 } } save_event_target_as = utm_poorest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { development = 40 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { development = 40 } } save_event_target_as = utm_poorest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { development = 50 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { development = 50 } } save_event_target_as = utm_poorest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes } }
+		random_owned_province = { limit = { utm_is_living_hall = yes } save_event_target_as = utm_poorest_hall }
+	}
+	if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes development = 50 NOT = { province_id = event_target:utm_poorest_hall } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes development = 50 NOT = { province_id = event_target:utm_poorest_hall } } save_event_target_as = utm_richest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes development = 40 NOT = { province_id = event_target:utm_poorest_hall } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes development = 40 NOT = { province_id = event_target:utm_poorest_hall } } save_event_target_as = utm_richest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes development = 30 NOT = { province_id = event_target:utm_poorest_hall } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes development = 30 NOT = { province_id = event_target:utm_poorest_hall } } save_event_target_as = utm_richest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes development = 25 NOT = { province_id = event_target:utm_poorest_hall } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes development = 25 NOT = { province_id = event_target:utm_poorest_hall } } save_event_target_as = utm_richest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes development = 20 NOT = { province_id = event_target:utm_poorest_hall } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes development = 20 NOT = { province_id = event_target:utm_poorest_hall } } save_event_target_as = utm_richest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes development = 15 NOT = { province_id = event_target:utm_poorest_hall } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes development = 15 NOT = { province_id = event_target:utm_poorest_hall } } save_event_target_as = utm_richest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes development = 12 NOT = { province_id = event_target:utm_poorest_hall } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes development = 12 NOT = { province_id = event_target:utm_poorest_hall } } save_event_target_as = utm_richest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes development = 9 NOT = { province_id = event_target:utm_poorest_hall } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes development = 9 NOT = { province_id = event_target:utm_poorest_hall } } save_event_target_as = utm_richest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes development = 6 NOT = { province_id = event_target:utm_poorest_hall } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes development = 6 NOT = { province_id = event_target:utm_poorest_hall } } save_event_target_as = utm_richest_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { province_id = event_target:utm_poorest_hall } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { province_id = event_target:utm_poorest_hall } } save_event_target_as = utm_richest_hall }
+	}
+}
+
+# Delaissement : 0 prospere, 1 grogne, 2 delaisse, 3 affame (variable utm_holds_neglect)
+utm_measure_neglect = {
+	every_owned_province = {
+		limit = { province_group = hold_province NOT = { has_province_flag = utm_hall_kept } }
+		set_province_flag = utm_hall_kept
+	}
+	set_variable = { which = utm_halls_sum value = 0 }
+	set_variable = { which = utm_halls_count value = 0 }
+	set_variable = { which = utm_capital_dev value = 0 }
+	set_variable = { which = utm_holds_neglect value = 0 }
+	every_owned_province = {
+		limit = { utm_is_waiting_hall = yes }
+		ROOT = { change_variable = { which = utm_halls_count value = 1 } }
+		if = { limit = { development = 3 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 6 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 9 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 12 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 15 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 18 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 21 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 24 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 27 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 30 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 33 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 36 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 39 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 42 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 45 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 48 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 51 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 54 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 57 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 60 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 63 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 66 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 69 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 72 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 75 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 78 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 81 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 84 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 87 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+		if = { limit = { development = 90 } ROOT = { change_variable = { which = utm_halls_sum value = 3 } } }
+	}
+	if = {
+		limit = { capital_scope = { province_group = hold_province } check_variable = { which = utm_halls_count value = 3 } }
+		capital_scope = {
+			if = { limit = { development = 3 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 6 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 9 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 12 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 15 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 18 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 21 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 24 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 27 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 30 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 33 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 36 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 39 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 42 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 45 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 48 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 51 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 54 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 57 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 60 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 63 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 66 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 69 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 72 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 75 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 78 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 81 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 84 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 87 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 90 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 93 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 96 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 99 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 102 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 105 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 108 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 111 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 114 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 117 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 120 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 123 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 126 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 129 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 132 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 135 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 138 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 141 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 144 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 147 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 150 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 153 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 156 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 159 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 162 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 165 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 168 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 171 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 174 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 177 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 180 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 183 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 186 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 189 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 192 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 195 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 198 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 201 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 204 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 207 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 210 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 213 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 216 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 219 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 222 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 225 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 228 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 231 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 234 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 237 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+			if = { limit = { development = 240 } ROOT = { change_variable = { which = utm_capital_dev value = 3 } } }
+		}
+		# moyenne suffisante : personne ne se plaint
+		set_variable = { which = utm_halls_goal which = utm_halls_count }
+		multiply_variable = { which = utm_halls_goal value = 30 }
+		if = {
+			limit = { NOT = { check_variable = { which = utm_halls_sum which = utm_halls_goal } } }
+			# capitale / moyenne >= seuil  <=>  capitale x nombre >= somme x seuil
+			multiply_variable = { which = utm_capital_dev which = utm_halls_count }
+			set_variable = { which = utm_halls_goal which = utm_halls_sum }
+			multiply_variable = { which = utm_halls_goal value = 2 }
+			if = { limit = { NOT = { has_country_flag = utm_oath_throne } check_variable = { which = utm_capital_dev which = utm_halls_goal } } change_variable = { which = utm_holds_neglect value = 1 } }
+			set_variable = { which = utm_halls_goal which = utm_halls_sum }
+			multiply_variable = { which = utm_halls_goal value = 3 }
+			if = { limit = { NOT = { has_country_flag = utm_oath_throne } check_variable = { which = utm_capital_dev which = utm_halls_goal } } change_variable = { which = utm_holds_neglect value = 1 } }
+			set_variable = { which = utm_halls_goal which = utm_halls_sum }
+			multiply_variable = { which = utm_halls_goal value = 4 }
+			if = { limit = { NOT = { has_country_flag = utm_oath_throne } check_variable = { which = utm_capital_dev which = utm_halls_goal } } change_variable = { which = utm_holds_neglect value = 1 } }
+			set_variable = { which = utm_halls_goal which = utm_halls_sum }
+			multiply_variable = { which = utm_halls_goal value = 3 }
+			if = { limit = { has_country_flag = utm_oath_throne check_variable = { which = utm_capital_dev which = utm_halls_goal } } change_variable = { which = utm_holds_neglect value = 1 } }
+			set_variable = { which = utm_halls_goal which = utm_halls_sum }
+			multiply_variable = { which = utm_halls_goal value = 4 }
+			if = { limit = { has_country_flag = utm_oath_throne check_variable = { which = utm_capital_dev which = utm_halls_goal } } change_variable = { which = utm_holds_neglect value = 1 } }
+			set_variable = { which = utm_halls_goal which = utm_halls_sum }
+			multiply_variable = { which = utm_halls_goal value = 5 }
+			if = { limit = { has_country_flag = utm_oath_throne check_variable = { which = utm_capital_dev which = utm_halls_goal } } change_variable = { which = utm_holds_neglect value = 1 } }
+		}
+	}
+}
+
+utm_holds_add_grief = {
+	if = {
+		limit = { has_country_flag = utm_oath_anvil }
+		custom_tooltip = utm_grief_anvil_tt
+		hidden_effect = { change_variable = { which = utm_holds_griefs value = 2 } }
+	}
+	else = {
+		custom_tooltip = utm_grief_throne_tt
+		hidden_effect = { change_variable = { which = utm_holds_griefs value = 1 } }
+	}
+}
+
+# Diete des holds : efface un grief (deux points sous le serment de l'enclume, un sous celui du trone)
+utm_holds_heal_grief = {
+	if = {
+		limit = { check_variable = { which = utm_holds_griefs value = 1 } }
+		custom_tooltip = utm_grief_healed_tt
+		hidden_effect = {
+			if = {
+				limit = { has_country_flag = utm_oath_anvil }
+				subtract_variable = { which = utm_holds_griefs value = 2 }
+			}
+			else = { subtract_variable = { which = utm_holds_griefs value = 1 } }
+			if = {
+				limit = { NOT = { check_variable = { which = utm_holds_griefs value = 0 } } }
+				set_variable = { which = utm_holds_griefs value = 0 }
+			}
+		}
+	}
+}

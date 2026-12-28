@@ -1,0 +1,635 @@
+# GENERE par docs/generer_mandats.py : mandats et actions sur les vassaux holds, repris du mod Hold of Amldihr (renomme en utm_)
+utm_can_retract_mandate = {
+	custom_trigger_tooltip = {
+		tooltip = utm_can_retract_mandate_tt
+		or = {
+			and = {
+				has_country_flag = yyl_moista_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = yyl_moista_region
+					}
+				}
+			}
+			and = {
+				has_country_flag = ogre_valley_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = ogre_valley_region
+					}
+				} 
+			}
+			and = {
+				has_country_flag = west_forbidden_plains_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = west_forbidden_plains_region
+					}
+				}
+			}
+			and = {
+				has_country_flag = nomsyulhan_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = nomsyulhan_region
+					}
+				} 
+			}
+			and = {
+				has_country_flag = inner_castanor_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = inner_castanor_region
+					}
+				}  
+			}
+			and = {
+				has_country_flag = south_castanor_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = south_castanor_region
+					}
+				}  
+			}
+			and = {
+				has_country_flag = west_castanor_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = west_castanor_region
+					}
+				}  
+			}
+			and = {
+				has_country_flag = olavlund_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = olavlund_region
+					}
+				} 
+			}
+			and = {
+				has_country_flag = alenic_reach_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = alenic_reach_region
+					}
+				} 
+			}
+			and = {
+				has_country_flag = east_deepwoods_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = east_deepwoods_region
+					}
+				} 
+			}
+			and = {
+				has_country_flag = west_deepwoods_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = west_deepwoods_region
+					}
+				}  
+			}
+			and = {
+				has_country_flag = ourdia_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = ourdia_region
+					}
+				}  
+			}
+			and = {
+				has_country_flag = bahar_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = bahar_region
+					}
+				}  
+			}
+			and = {
+				has_country_flag = harpy_hills_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = harpy_hills_region
+					}
+				}  
+			}
+			and = {
+				has_country_flag = far_bulwar_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = far_bulwar_region
+					}
+				}  
+			}
+			and = {
+				has_country_flag = far_salahad_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = far_salahad_region
+					}
+				}  
+			}
+			and = {
+				has_country_flag = rakhadesh_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = rakhadesh_region
+					}
+				}  
+			}
+			and = {
+				has_country_flag = shamakhad_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = shamakhad_region
+					}
+				} 
+			}
+			and = {
+				has_country_flag = demon_hills_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = demon_hills_region
+					}
+				}
+			}
+		}
+	}
+}
+
+utm_can_take_owned_mandate = {
+	custom_trigger_tooltip = {
+		tooltip = utm_can_take_owned_mandate_tt
+		or = {
+			and = {
+				overlord = {
+					has_country_flag = yyl_moista_region_mandate_owns
+				}
+				yyl_moista_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = ogre_valley_region_mandate_owns
+				}
+				ogre_valley_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = west_forbidden_plains_region_mandate_owns
+				}
+				west_forbidden_plains_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = nomsyulhan_region_mandate_owns
+				}
+				nomsyulhan_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = inner_castanor_region_mandate_owns
+				}
+				inner_castanor_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = south_castanor_region_mandate_owns
+				}
+				south_castanor_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = west_castanor_region_mandate_owns
+				}
+				west_castanor_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = olavlund_region_mandate_owns
+				}
+				olavlund_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = alenic_reach_region_mandate_owns
+				}
+				alenic_reach_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = east_deepwoods_region_mandate_owns
+				}
+				east_deepwoods_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = west_deepwoods_region_mandate_owns
+				}
+				west_deepwoods_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = ourdia_region_mandate_owns
+				}
+				ourdia_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = bahar_region_mandate_owns
+				}
+				bahar_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = harpy_hills_region_mandate_owns
+				}
+				harpy_hills_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = far_bulwar_region_mandate_owns
+				}
+				far_bulwar_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = far_salahad_region_mandate_owns
+				}
+				far_salahad_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = rakhadesh_region_mandate_owns
+				}
+				rakhadesh_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = shamakhad_region_mandate_owns
+				}
+				shamakhad_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = demon_hills_region_mandate_owns
+				}
+				demon_hills_region = { is_neighbor_of = prev }
+			}
+		}
+	}
+}
+
+utm_has_grantable_mandate = {
+	custom_trigger_tooltip = {
+		tooltip = utm_has_grantable_mandate_tt
+		or = {
+			has_country_flag = yyl_moista_region_mandate_possible
+			has_country_flag = ogre_valley_region_mandate_possible
+			has_country_flag = west_forbidden_plains_region_mandate_possible
+			has_country_flag = nomsyulhan_region_mandate_possible
+			has_country_flag = inner_castanor_region_mandate_possible
+			has_country_flag = south_castanor_region_mandate_possible
+			has_country_flag = west_castanor_region_mandate_possible
+			has_country_flag = olavlund_region_mandate_possible
+			has_country_flag = alenic_reach_region_mandate_possible
+			has_country_flag = east_deepwoods_region_mandate_possible
+			has_country_flag = west_deepwoods_region_mandate_possible
+			has_country_flag = ourdia_region_mandate_possible
+			has_country_flag = bahar_region_mandate_possible
+			has_country_flag = harpy_hills_region_mandate_possible
+			has_country_flag = far_bulwar_region_mandate_possible
+			has_country_flag = far_salahad_region_mandate_possible
+			has_country_flag = rakhadesh_region_mandate_possible
+			has_country_flag = shamakhad_region_mandate_possible
+			has_country_flag = demon_hills_region_mandate_possible
+		}
+	}
+}
+
+utm_owns_1_needed_hold_trigger = {
+	custom_trigger_tooltip = {
+		tooltip = utm_owns_1_needed_hold_tt
+		num_of_owned_provinces_with = {
+			value = 1
+			OR = {
+				has_terrain = dwarven_hold
+				has_terrain = dwarven_hold_surface
+			}
+			not = { province_id = 4149 province_id = 4122 province_id = 4128 province_id = 4313 }
+		}
+		not = {
+			num_of_owned_provinces_with = {
+				value = 2
+				OR = {
+					has_terrain = dwarven_hold
+					has_terrain = dwarven_hold_surface 
+				}
+				not = { province_id = 4149 province_id = 4122 province_id = 4128 province_id = 4313 }
+			}
+		}
+		or = {
+			and = {
+				owns = 4119
+				not = { exists = I01 }
+			}
+			and = {
+				owns = 4208
+				not = { exists = I02 }
+			}
+			and = {
+				owns = 4020
+				not = { exists = I03 }
+			}
+			and = {
+				owns = 4147
+				not = { exists = I04 }
+			}
+			and = {
+				owns = 4236
+				not = { exists = I05 }
+			}
+			and = {
+				owns = 2931
+				not = { exists = I06 }
+			}
+			and = {
+				owns = 2863
+				not = { exists = I07 }
+			}
+			and = {
+				owns = 2868
+				not = { exists = I08 }
+			}
+			and = {
+				owns = 4056
+				not = { exists = I09 }
+			}
+			and = {
+				owns = 2963
+				not = { exists = I10 }
+			}
+			and = {
+				owns = 2942
+				not = { exists = I11 }
+			}
+			and = {
+				owns = 4238
+				not = { exists = I12 }
+			}
+			and = {
+				owns = 4100
+				not = { exists = I13 }
+			}
+			and = {
+				owns = 4217
+				not = { exists = I14 }
+			}
+			and = {
+				owns = 4078
+				not = { exists = I15 }
+			}
+			and = {
+				owns = 4039
+				not = { exists = I16 }
+			}
+			and = {
+				owns = 4218
+				not = { exists = I17 }
+			}
+			and = {
+				owns = 4265
+				not = { exists = I18 }
+			}
+			and = {
+				owns = 4284
+				not = { exists = I19 }
+			}
+			and = {
+				owns = 4266
+				not = { exists = I20 }
+			}
+			and = {
+				owns = 4350
+				not = { exists = I21 }
+			}
+			and = {
+				owns = 4311
+				not = { exists = I22 }
+			}
+			and = {
+				owns = 4323
+				not = { exists = I25 }
+			}
+			and = {
+				owns = 4093
+				not = { exists = H76 }
+			}
+			and = {
+				owns = 2973
+				not = { exists = H77 }
+			}
+			and = {
+				owns = 4124
+				not = { exists = H78 }
+			}
+			and = {
+				owns = 2914
+				not = { exists = F47 }
+			}
+			and = {
+				owns = 4247
+				not = { exists = H79 }
+			}
+			and = {
+				owns = 4097
+				not = { exists = B36 }
+			}
+			and = {
+				owns = 526
+				not = { exists = F23 }
+			}
+			and = {
+				owns = 62
+				not = { exists = A20 }
+			}
+			and = {
+				owns = 912
+				not = { exists = A73 }
+			}
+			and = {
+				owns = 5424
+				not = { exists = Y63 }
+			}
+		}
+	}
+}
+
+utm_owns_a_mandate = {
+	custom_trigger_tooltip = {
+		tooltip = utm_owns_a_mandate_tt
+		or = {
+			has_country_flag = yyl_moista_region_mandate_owns
+			has_country_flag = ogre_valley_region_mandate_owns
+			has_country_flag = west_forbidden_plains_region_mandate_owns
+			has_country_flag = nomsyulhan_region_mandate_owns
+			has_country_flag = inner_castanor_region_mandate_owns
+			has_country_flag = south_castanor_region_mandate_owns
+			has_country_flag = west_castanor_region_mandate_owns
+			has_country_flag = olavlund_region_mandate_owns
+			has_country_flag = alenic_reach_region_mandate_owns
+			has_country_flag = east_deepwoods_region_mandate_owns
+			has_country_flag = west_deepwoods_region_mandate_owns
+			has_country_flag = ourdia_region_mandate_owns
+			has_country_flag = bahar_region_mandate_owns
+			has_country_flag = harpy_hills_region_mandate_owns
+			has_country_flag = far_bulwar_region_mandate_owns
+			has_country_flag = far_salahad_region_mandate_owns
+			has_country_flag = rakhadesh_region_mandate_owns
+			has_country_flag = shamakhad_region_mandate_owns
+			has_country_flag = demon_hills_region_mandate_owns
+		}
+	}
+}
+
+utm_valid_for_grantable_mandate = {
+	custom_trigger_tooltip = {
+		tooltip = utm_valid_for_grantable_mandate_tt
+		or = {
+			and = {
+				overlord = {
+					has_country_flag = yyl_moista_region_mandate_possible
+				}
+				yyl_moista_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = ogre_valley_region_mandate_possible
+				}
+				ogre_valley_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = west_forbidden_plains_region_mandate_possible
+				}
+				west_forbidden_plains_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = nomsyulhan_region_mandate_possible
+				}
+				nomsyulhan_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = inner_castanor_region_mandate_possible
+				}
+				inner_castanor_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = south_castanor_region_mandate_possible
+				}
+				south_castanor_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = west_castanor_region_mandate_possible
+				}
+				west_castanor_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = olavlund_region_mandate_possible
+				}
+				olavlund_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = alenic_reach_region_mandate_possible
+				}
+				alenic_reach_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = east_deepwoods_region_mandate_possible
+				}
+				east_deepwoods_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = west_deepwoods_region_mandate_possible
+				}
+				west_deepwoods_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = ourdia_region_mandate_possible
+				}
+				ourdia_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = bahar_region_mandate_possible
+				}
+				bahar_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = harpy_hills_region_mandate_possible
+				}
+				harpy_hills_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = far_bulwar_region_mandate_possible
+				}
+				far_bulwar_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = far_salahad_region_mandate_possible
+				}
+				far_salahad_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = rakhadesh_region_mandate_possible
+				}
+				rakhadesh_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = shamakhad_region_mandate_possible
+				}
+				shamakhad_region = { is_neighbor_of = prev }
+			}
+			and = {
+				overlord = {
+					has_country_flag = demon_hills_region_mandate_possible
+				}
+				demon_hills_region = { is_neighbor_of = prev }
+			}
+		}
+	}
+}

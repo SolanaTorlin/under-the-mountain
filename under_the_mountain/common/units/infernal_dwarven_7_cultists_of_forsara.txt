@@ -1,0 +1,22 @@
+# Recovered Dwarovar Cannon
+# Recovered Dwarovar Cannon
+# Deals some strength and morale damage (defense pip basically useless)
+
+type = artillery
+unit_type = 
+
+maneuver = 2
+offensive_morale = 2
+defensive_morale = 0
+offensive_fire = 0
+defensive_fire = 0
+offensive_shock = 0
+defensive_shock = 0
+
+trigger = {
+	religion = infernal_court
+	OR = {
+		has_personal_deity = forsara
+		has_personal_deity = forsara_upgrade
+		}
+}

@@ -1,0 +1,5 @@
+# GENERE par docs/generer_restauration.py
+# Au chargement : marque permanente des holds liés avant v0.99.6 (utm.24)
+on_startup = {
+	events = { utm.24 }
+}

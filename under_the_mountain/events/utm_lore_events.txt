@@ -1,0 +1,1056 @@
+# GENERE par docs/generer_sagas_lore.py : sagas du lore nain
+namespace = utm_lore
+
+country_event = {
+	id = utm_lore.0
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { ai = no has_country_flag = utm_under_mountain }
+	immediate = {
+		# 1. Le Livre des Rancunes : un pays qui n'est pas notre sujet tient un de nos holds
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_grudge_done } num_of_cities = 3 any_core_province = { province_group = hold_province NOT = { owned_by = ROOT } owner = { NOT = { is_subject_of = ROOT } NOT = { war_with = ROOT } } } }
+			random = {
+				chance = 10
+				set_country_flag = utm_lore_grudge_done
+				set_country_flag = utm_lore_grudge_running
+				random_core_province = { limit = { province_group = hold_province NOT = { owned_by = ROOT } owner = { NOT = { is_subject_of = ROOT } } } owner = { save_global_event_target_as = utm_grudge_target } } set_country_flag = utm_grudge_open
+				country_event = { id = utm_lore.10 }
+			}
+		}
+
+		# rancune ouverte : réglée si la cible ne tient plus de hold à nous ou n'existe plus ; sinon le Gardien relit tous les 10 ans
+		if = {
+			limit = { has_country_flag = utm_grudge_open }
+			if = {
+				limit = { OR = {
+					NOT = { has_saved_global_event_target = utm_grudge_target }
+					event_target:utm_grudge_target = { exists = no }
+					NOT = { any_core_province = { province_group = hold_province owned_by = event_target:utm_grudge_target } }
+				} }
+				country_event = { id = utm_lore.12 }
+				clr_country_flag = utm_grudge_open
+			}
+			else_if = {
+				limit = { had_country_flag = { flag = utm_lore_grudge_running days = 3650 } }
+				clr_country_flag = utm_lore_grudge_running
+				set_country_flag = utm_lore_grudge_running
+				if = {
+					limit = { event_target:utm_grudge_target = { culture_group = dwarven } NOT = { has_country_flag = utm_lore_kin_asked } }
+					set_country_flag = utm_lore_kin_asked
+					country_event = { id = utm_lore.13 }
+				}
+				else = { country_event = { id = utm_lore.11 } }
+			}
+		}
+		if = {
+			limit = { has_country_flag = utm_grudge_goblins is_at_war = yes any_country = { war_with = ROOT culture_group = goblin } }
+			country_event = { id = utm_lore.14 }
+		}
+		# 2. Le Mal de l'Or : trésor de 3 ans de revenus, monarque adulte
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_gold_done } years_of_income = 3 has_regency = no }
+			random = {
+				chance = 3
+				set_country_flag = utm_lore_gold_done
+				set_country_flag = utm_lore_gold_running
+				
+				country_event = { id = utm_lore.20 }
+			}
+		}
+
+		if = {
+			limit = { has_country_flag = utm_lore_gold_running NOT = { has_ruler_flag = utm_gold_sick } has_country_modifier = utm_lore_gold_sick }
+			country_event = { id = utm_lore.23 }
+		}
+		# 3. Ce qui dort sous la mine : un hold riche (gemmes, or, mithril), assez développé
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_mine_done } any_owned_province = { province_group = hold_province OR = { trade_goods = gems trade_goods = gold trade_goods = mithril } development = 15 } }
+			random = {
+				chance = 2
+				set_country_flag = utm_lore_mine_done
+				set_country_flag = utm_lore_mine_running
+				random_owned_province = { limit = { province_group = hold_province OR = { trade_goods = gems trade_goods = gold trade_goods = mithril } development = 15 } set_province_flag = utm_lore_mine }
+				country_event = { id = utm_lore.30 }
+			}
+		}
+
+		# 4. Le Dormeur de pierre
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_sleeper_done } any_owned_province = { province_group = hold_province } is_year = 1460 }
+			random = {
+				chance = 1
+				set_country_flag = utm_lore_sleeper_done
+				set_country_flag = utm_lore_sleeper_running
+				
+				country_event = { id = utm_lore.40 }
+			}
+		}
+
+		# 5. Le Pari des Forges
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_wager_done } stability = 1 num_of_owned_provinces_with = { value = 2 province_group = hold_province } }
+			random = {
+				chance = 1
+				set_country_flag = utm_lore_wager_done
+				set_country_flag = utm_lore_wager_running
+				
+				country_event = { id = utm_lore.50 }
+			}
+		}
+
+		# 6. La Guerre Gelée (Krakdhûmvror et nains de quartz)
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_frozen_done } OR = { culture = quartz_dwarf tag = I02 } is_at_war = no }
+			random = {
+				chance = 4
+				set_country_flag = utm_lore_frozen_done
+				set_country_flag = utm_lore_frozen_running
+				
+				country_event = { id = utm_lore.60 }
+			}
+		}
+
+		# 7. La Porte des Lettres de Lune : chaque automne tant qu'elle court
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_moon_done } any_owned_province = { province_group = hold_province } is_year = 1450 }
+			random = {
+				chance = 1
+				set_country_flag = utm_lore_moon_done
+				set_country_flag = utm_lore_moon_running
+				
+				country_event = { id = utm_lore.70 }
+			}
+		}
+
+		if = {
+			limit = { has_country_flag = utm_lore_moon_running had_country_flag = { flag = utm_lore_moon_running days = 200 } is_month = 9 NOT = { has_country_flag = utm_lore_moon_this_year } }
+			set_country_flag = utm_lore_moon_this_year
+			country_event = { id = utm_lore.71 }
+		}
+		if = { limit = { has_country_flag = utm_lore_moon_this_year is_month = 11 } clr_country_flag = utm_lore_moon_this_year }
+		# 8. Les Portes du Deuil : guerre contre des orques ; renforts nains si la guerre tourne mal
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_gates_done } is_at_war = yes any_country = { war_with = ROOT culture_group = orcish } war_exhaustion = 4 }
+			random = {
+				chance = 5
+				set_country_flag = utm_lore_gates_done
+				set_country_flag = utm_lore_gates_running
+				
+				country_event = { id = utm_lore.80 }
+			}
+		}
+
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_cousins_done } is_at_war = yes war_exhaustion = 8 any_ally = { culture_group = dwarven } }
+			random = {
+				chance = 10
+				set_country_flag = utm_lore_cousins_done
+				set_country_flag = utm_lore_cousins_running
+				
+				country_event = { id = utm_lore.82 }
+			}
+		}
+
+		# 9. Les Tables de Gimron
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_gimron_done } is_year = 1470 stability = 0 }
+			random = {
+				chance = 1
+				set_country_flag = utm_lore_gimron_done
+				set_country_flag = utm_lore_gimron_running
+				
+				country_event = { id = utm_lore.90 }
+			}
+		}
+
+		# 10. Le Débat de l'Aube : après The Children of the Sun, ou plus tard
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_dawn_done } OR = { has_country_flag = utm_story_a_left is_year = 1520 } }
+			random = {
+				chance = 1
+				set_country_flag = utm_lore_dawn_done
+				set_country_flag = utm_lore_dawn_running
+				
+				country_event = { id = utm_lore.100 }
+			}
+		}
+
+		# 11. Le Dernier Électricien : nains de dagrite, ou après le Last Train
+		if = {
+			limit = { NOT = { has_country_flag = utm_lore_spark_done } OR = { OR = { culture = dagrite_dwarf  } has_country_modifier = utm_last_train } }
+			random = {
+				chance = 2
+				set_country_flag = utm_lore_spark_done
+				set_country_flag = utm_lore_spark_running
+				
+				country_event = { id = utm_lore.110 }
+			}
+		}
+
+	}
+}
+
+country_event = {
+	id = utm_lore.10
+	title = utm_lore.10.t
+	desc = utm_lore.10.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.10.a
+		ai_chance = { factor = 1 }
+		event_target:utm_grudge_target = { add_opinion = { who = ROOT modifier = utm_lore_grudge_written } }
+		add_casus_belli = { target = event_target:utm_grudge_target type = cb_insult months = 300 }
+		custom_tooltip = utm_lore.10.tt
+	}
+	option = {
+		name = utm_lore.10.b
+		ai_chance = { factor = 0 }
+		add_prestige = 10
+		event_target:utm_grudge_target = { add_opinion = { who = ROOT modifier = utm_lore_grudge_written } }
+		add_casus_belli = { target = event_target:utm_grudge_target type = cb_insult months = 300 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 } }
+		custom_tooltip = utm_lore.10.tt
+	}
+	option = {
+		name = utm_lore.10.c
+		ai_chance = { factor = 0 }
+		clr_country_flag = utm_grudge_open
+		add_prestige = -10
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 } }
+	}
+}
+
+country_event = {
+	id = utm_lore.11
+	title = utm_lore.11.t
+	desc = utm_lore.11.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.11.a
+		ai_chance = { factor = 1 }
+		if = { limit = { has_country_modifier = utm_lore_grudge_open_2 } remove_country_modifier = utm_lore_grudge_open_2 add_country_modifier = { name = utm_lore_grudge_open_3 duration = -1 } }
+		else_if = { limit = { has_country_modifier = utm_lore_grudge_open_1 } remove_country_modifier = utm_lore_grudge_open_1 add_country_modifier = { name = utm_lore_grudge_open_2 duration = -1 } }
+		else_if = { limit = { NOT = { has_country_modifier = utm_lore_grudge_open_3 } } add_country_modifier = { name = utm_lore_grudge_open_1 duration = -1 } }
+	}
+	option = {
+		name = utm_lore.11.b
+		trigger = { prestige = 25 }
+		ai_chance = { factor = 0 }
+		add_prestige = -25
+		clr_country_flag = utm_grudge_open
+		remove_country_modifier = utm_lore_grudge_open_1
+		remove_country_modifier = utm_lore_grudge_open_2
+		remove_country_modifier = utm_lore_grudge_open_3
+	}
+}
+
+country_event = {
+	id = utm_lore.12
+	title = utm_lore.12.t
+	desc = utm_lore.12.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.12.a
+		ai_chance = { factor = 1 }
+		clr_country_flag = utm_grudge_open
+		remove_country_modifier = utm_lore_grudge_open_1
+		remove_country_modifier = utm_lore_grudge_open_2
+		remove_country_modifier = utm_lore_grudge_open_3
+		add_country_modifier = { name = utm_lore_grudge_settled duration = 9125 }
+		add_prestige = 15
+	}
+}
+
+country_event = {
+	id = utm_lore.13
+	title = utm_lore.13.t
+	desc = utm_lore.13.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.13.a
+		ai_chance = { factor = 1 }
+		clr_country_flag = utm_grudge_open
+		remove_country_modifier = utm_lore_grudge_open_1
+		remove_country_modifier = utm_lore_grudge_open_2
+		remove_country_modifier = utm_lore_grudge_open_3
+		event_target:utm_grudge_target = { add_opinion = { who = ROOT modifier = utm_lore_page_torn } }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 } }
+	}
+	option = {
+		name = utm_lore.13.b
+		ai_chance = { factor = 0 }
+		add_prestige = 5
+	}
+}
+
+country_event = {
+	id = utm_lore.14
+	title = utm_lore.14.t
+	desc = utm_lore.14.d
+	picture = BATTLE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.14.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_goblin_rent duration = 1825 }
+		clr_country_flag = utm_grudge_goblins
+	}
+}
+
+country_event = {
+	id = utm_lore.20
+	title = utm_lore.20.t
+	desc = utm_lore.20.d
+	picture = BAD_WITH_MONARCH_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.20.a
+		ai_chance = { factor = 1 }
+		set_ruler_flag = utm_gold_sick
+		add_country_modifier = { name = utm_lore_gold_sick duration = -1 }
+		country_event = { id = utm_lore.21 days = 365 random = 365 }
+	}
+	option = {
+		name = utm_lore.20.b
+		ai_chance = { factor = 0 }
+		if = { limit = { government = republic } add_republican_tradition = -10 } else = { add_legitimacy = -10 }
+		add_stability = 1
+		clr_country_flag = utm_lore_gold_running
+	}
+}
+
+country_event = {
+	id = utm_lore.21
+	title = utm_lore.21.t
+	desc = { trigger = { OR = { culture = diamond_dwarf  } } desc = utm_lore.21.d0 }
+	desc = { trigger = { NOT = { OR = { culture = diamond_dwarf  } } } desc = utm_lore.21.d1 }
+	picture = FAT_LOOT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.21.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_ring_kept duration = -1 }
+		add_years_of_income = 0.5
+		set_country_flag = utm_ring_kept
+		country_event = { id = utm_lore.22 days = 730 random = 365 }
+	}
+	option = {
+		name = utm_lore.21.b
+		ai_chance = { factor = 0 }
+		add_prestige = -10
+		add_country_modifier = { name = utm_lore_forge_cleansed duration = 7300 }
+		country_event = { id = utm_lore.22 days = 730 random = 365 }
+	}
+	option = {
+		name = utm_lore.21.c
+		trigger = { OR = { culture = gold_dwarf  } years_of_income = 0.5 }
+		ai_chance = { factor = 0 }
+		add_years_of_income = -0.5
+		add_country_modifier = { name = utm_lore_forge_cleansed duration = 7300 }
+		remove_country_modifier = utm_lore_gold_sick
+		clr_ruler_flag = utm_gold_sick
+		clr_country_flag = utm_lore_gold_running
+	}
+}
+
+country_event = {
+	id = utm_lore.22
+	title = utm_lore.22.t
+	desc = utm_lore.22.d
+	picture = ANGRY_MOB_eventPicture
+	is_triggered_only = yes
+	trigger = { has_ruler_flag = utm_gold_sick }
+	option = {
+		name = utm_lore.22.a
+		ai_chance = { factor = 1 }
+		add_stability = -1
+		add_years_of_income = -0.25
+	}
+	option = {
+		name = utm_lore.22.b
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_unpaid_host duration = 1825 }
+	}
+	option = {
+		name = utm_lore.22.c
+		trigger = { government = monarchy }
+		ai_chance = { factor = 0 }
+		if = { limit = { government = republic } add_republican_tradition = -20 } else = { add_legitimacy = -20 }
+		remove_country_modifier = utm_lore_gold_sick
+		clr_ruler_flag = utm_gold_sick
+		clr_country_flag = utm_lore_gold_running
+	}
+}
+
+country_event = {
+	id = utm_lore.23
+	title = utm_lore.23.t
+	desc = utm_lore.23.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.23.a
+		ai_chance = { factor = 1 }
+		remove_country_modifier = utm_lore_gold_sick
+		if = { limit = { government = republic } add_republican_tradition = 10 } else = { add_legitimacy = 10 }
+		clr_country_flag = utm_lore_gold_running
+	}
+	option = {
+		name = utm_lore.23.b
+		trigger = { has_country_flag = utm_ring_kept }
+		ai_chance = { factor = 0 }
+		remove_country_modifier = utm_lore_gold_sick
+		remove_country_modifier = utm_lore_ring_kept
+		clr_country_flag = utm_ring_kept
+		add_years_of_income = -0.25
+		add_country_modifier = { name = utm_lore_forge_cleansed duration = 7300 }
+		clr_country_flag = utm_lore_gold_running
+	}
+}
+
+country_event = {
+	id = utm_lore.30
+	goto = utm_lore_mine   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_lore.30.t
+	desc = utm_lore.30.d
+	picture = TRADE_GOODS_METALS_AND_MINING_EQUIPENT_eventPicture
+	is_triggered_only = yes
+	immediate = { hidden_effect = { random_owned_province = { limit = { has_province_flag = utm_lore_mine } save_event_target_as = utm_lore_mine } } }
+	option = {
+		name = utm_lore.30.a
+		ai_chance = { factor = 1 }
+		add_years_of_income = 1
+		country_event = { id = utm_lore.31 days = 365 random = 730 }
+	}
+	option = {
+		name = utm_lore.30.b
+		ai_chance = { factor = 0 }
+		event_target:utm_lore_mine = { add_province_modifier = { name = utm_lore_sealed_deep duration = 3650 } }
+		add_prestige = 5
+		clr_country_flag = utm_lore_mine_running
+	}
+}
+
+country_event = {
+	id = utm_lore.31
+	goto = utm_lore_mine   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_lore.31.t
+	desc = utm_lore.31.d
+	picture = TRADE_GOODS_METALS_AND_MINING_EQUIPENT_eventPicture
+	is_triggered_only = yes
+	immediate = { hidden_effect = { random_owned_province = { limit = { has_province_flag = utm_lore_mine } save_event_target_as = utm_lore_mine } } }
+	option = {
+		name = utm_lore.31.a
+		ai_chance = { factor = 1 }
+		event_target:utm_lore_mine = { add_province_modifier = { name = utm_lore_sealed_deep duration = 18250 } }
+		clr_country_flag = utm_lore_mine_running
+	}
+	option = {
+		name = utm_lore.31.b
+		trigger = { mil_power = 100 }
+		ai_chance = { factor = 0 }
+		add_mil_power = -100
+		add_manpower = -2
+		custom_tooltip = utm_lore.31.b.tt
+		random_list = {
+		60 = { add_prestige = 30 add_country_modifier = { name = utm_lore_deep_slayer duration = 9125 } }
+		40 = { event_target:utm_lore_mine = { add_province_modifier = { name = utm_lore_haunted_deep duration = 10950 } add_devastation = 30 } add_prestige = -15 }
+		}
+		clr_country_flag = utm_lore_mine_running
+	}
+	option = {
+		name = utm_lore.31.c
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_whispering_deep duration = -1 }
+		change_innovativeness = 10
+		clr_country_flag = utm_lore_mine_running
+	}
+	option = {
+		name = utm_lore.31.d
+		ai_chance = { factor = 0 }
+		event_target:utm_lore_mine = { add_province_modifier = { name = utm_lore_haunted_deep duration = 10950 } add_devastation = 50 }
+		add_yearly_manpower = 0.5
+		clr_country_flag = utm_lore_mine_running
+	}
+	option = {
+		name = utm_lore.31.e
+		trigger = { OR = { culture = dagrite_dwarf  } }
+		ai_chance = { factor = 0 }
+		add_adm_power = -50
+		change_innovativeness = -5
+		add_prestige = 15
+		clr_country_flag = utm_lore_mine_running
+	}
+	option = {
+		name = utm_lore.31.f
+		trigger = { OR = { culture = quartz_dwarf  } }
+		ai_chance = { factor = 0 }
+		add_adm_power = -75
+		add_prestige = 20
+		clr_country_flag = utm_lore_mine_running
+	}
+	option = {
+		name = utm_lore.31.g
+		trigger = { OR = { culture = titanium_dwarf  } }
+		ai_chance = { factor = 0 }
+		add_mil_power = -50
+		add_prestige = 30
+		add_country_modifier = { name = utm_lore_deep_slayer duration = 9125 }
+		clr_country_flag = utm_lore_mine_running
+	}
+}
+
+country_event = {
+	id = utm_lore.40
+	title = utm_lore.40.t
+	desc = utm_lore.40.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.40.a
+		ai_chance = { factor = 1 }
+		country_event = { id = utm_lore.41 days = 30 }
+	}
+	option = {
+		name = utm_lore.40.b
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_sleeper_shrine duration = -1 }
+		add_prestige = 10
+	}
+}
+
+country_event = {
+	id = utm_lore.41
+	title = utm_lore.41.t
+	desc = { trigger = { OR = { culture = jade_dwarf tag = I24 } } desc = utm_lore.41.d0 }
+	desc = { trigger = { NOT = { OR = { culture = jade_dwarf tag = I24 } } } desc = utm_lore.41.d1 }
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.41.a
+		ai_chance = { factor = 1 }
+		create_general = { tradition = 90 }
+		country_event = { id = utm_lore.42 days = 1095 }
+	}
+	option = {
+		name = utm_lore.41.b
+		ai_chance = { factor = 0 }
+		change_innovativeness = 10
+		add_adm_power = 50
+		country_event = { id = utm_lore.42 days = 1095 }
+	}
+	option = {
+		name = utm_lore.41.c
+		trigger = { OR = { culture = jade_dwarf tag = I24 } }
+		ai_chance = { factor = 0 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 15 } }
+		if = { limit = { government = republic } add_republican_tradition = 10 } else = { add_legitimacy = 10 }
+		country_event = { id = utm_lore.42 days = 1095 }
+	}
+}
+
+country_event = {
+	id = utm_lore.42
+	title = utm_lore.42.t
+	desc = utm_lore.42.d
+	picture = ADVISOR_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.42.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_old_ways duration = 9125 }
+		add_stability = -1
+	}
+	option = {
+		name = utm_lore.42.b
+		ai_chance = { factor = 0 }
+		add_prestige = -10
+	}
+	option = {
+		name = utm_lore.42.c
+		ai_chance = { factor = 0 }
+		add_adm_power = -50
+	}
+}
+
+country_event = {
+	id = utm_lore.50
+	title = utm_lore.50.t
+	desc = utm_lore.50.d
+	picture = FORGE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.50.a
+		ai_chance = { factor = 1 }
+		country_event = { id = utm_lore.51 days = 180 }
+	}
+	option = {
+		name = utm_lore.50.b
+		ai_chance = { factor = 0 }
+		add_prestige = -5
+		clr_country_flag = utm_lore_wager_running
+	}
+}
+
+country_event = {
+	id = utm_lore.51
+	title = utm_lore.51.t
+	desc = utm_lore.51.d
+	picture = FORGE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.51.a
+		ai_chance = { factor = 1 }
+		add_adm_power = -25
+		set_country_flag = utm_lore_wager_clean
+		country_event = { id = utm_lore.52 days = 120 }
+	}
+	option = {
+		name = utm_lore.51.b
+		ai_chance = { factor = 0 }
+		country_event = { id = utm_lore.52 days = 120 }
+	}
+}
+
+country_event = {
+	id = utm_lore.52
+	title = utm_lore.52.t
+	desc = utm_lore.52.d
+	picture = FORGE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.52.a
+		ai_chance = { factor = 1 }
+		if = { limit = { has_country_flag = utm_lore_wager_clean } add_country_modifier = { name = utm_lore_true_hammer duration = 18250 } }
+		else = { add_country_modifier = { name = utm_lore_short_hammer duration = 18250 } }
+		country_event = { id = utm_lore.53 days = 30 }
+	}
+	option = {
+		name = utm_lore.52.b
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_birthing_ring duration = 18250 }
+		country_event = { id = utm_lore.53 days = 30 }
+	}
+	option = {
+		name = utm_lore.52.c
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_golden_engine duration = 18250 }
+		country_event = { id = utm_lore.53 days = 30 }
+	}
+	option = {
+		name = utm_lore.52.d
+		trigger = { OR = { culture = amber_dwarf  } }
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_wager_cannon duration = 18250 }
+		country_event = { id = utm_lore.53 days = 30 }
+	}
+}
+
+country_event = {
+	id = utm_lore.53
+	title = utm_lore.53.t
+	desc = utm_lore.53.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.53.a
+		ai_chance = { factor = 1 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 } }
+		add_prestige = 10
+		clr_country_flag = utm_lore_wager_running
+	}
+	option = {
+		name = utm_lore.53.b
+		ai_chance = { factor = 0 }
+		add_prestige = -10
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 } }
+		clr_country_flag = utm_lore_wager_running
+	}
+}
+
+country_event = {
+	id = utm_lore.60
+	title = utm_lore.60.t
+	desc = utm_lore.60.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.60.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_frozenforge duration = 9125 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 } }
+		country_event = { id = utm_lore.61 days = 730 random = 730 }
+	}
+	option = {
+		name = utm_lore.60.b
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_five_equal duration = 9125 }
+		add_adm_power = -25
+		country_event = { id = utm_lore.61 days = 730 random = 730 }
+	}
+	option = {
+		name = utm_lore.60.c
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_clan_rivalry duration = 9125 }
+		country_event = { id = utm_lore.61 days = 730 random = 730 }
+	}
+}
+
+country_event = {
+	id = utm_lore.61
+	title = utm_lore.61.t
+	desc = utm_lore.61.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.61.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_convict_pride duration = 9125 }
+		add_prestige = 10
+		country_event = { id = utm_lore.62 days = 1095 random = 730 }
+	}
+	option = {
+		name = utm_lore.61.b
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_convict_shame duration = 9125 }
+		add_prestige = -5
+		country_event = { id = utm_lore.62 days = 1095 random = 730 }
+	}
+}
+
+country_event = {
+	id = utm_lore.62
+	title = utm_lore.62.t
+	desc = utm_lore.62.d
+	picture = SIEGE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.62.a
+		ai_chance = { factor = 1 }
+		add_manpower = -3
+		add_prestige = 15
+		add_country_modifier = { name = utm_lore_giant_breakers duration = 9125 }
+		country_event = { id = utm_lore.63 days = 730 random = 730 }
+	}
+	option = {
+		name = utm_lore.62.b
+		trigger = { years_of_income = 0.5 }
+		ai_chance = { factor = 0 }
+		add_years_of_income = -0.5
+		country_event = { id = utm_lore.63 days = 730 random = 730 }
+	}
+	option = {
+		name = utm_lore.62.c
+		ai_chance = { factor = 0 }
+		add_adm_power = -75
+		add_prestige = 10
+		country_event = { id = utm_lore.63 days = 730 random = 730 }
+	}
+}
+
+country_event = {
+	id = utm_lore.63
+	title = utm_lore.63.t
+	desc = utm_lore.63.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.63.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_icecraft duration = 9125 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 } }
+		country_event = { id = utm_lore.64 days = 1095 }
+	}
+	option = {
+		name = utm_lore.63.b
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_old_runes duration = 9125 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 } }
+		country_event = { id = utm_lore.64 days = 1095 }
+	}
+	option = {
+		name = utm_lore.63.c
+		trigger = { adm_power = 50 }
+		ai_chance = { factor = 0 }
+		add_adm_power = -50
+		add_country_modifier = { name = utm_lore_icecraft duration = 9125 }
+		add_country_modifier = { name = utm_lore_old_runes duration = 9125 }
+		country_event = { id = utm_lore.64 days = 1095 }
+	}
+}
+
+country_event = {
+	id = utm_lore.64
+	title = utm_lore.64.t
+	desc = utm_lore.64.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.64.a
+		ai_chance = { factor = 1 }
+		west_dwarovar_region = {
+		limit = { province_group = hold_province NOT = { owned_by = ROOT } NOT = { is_core = ROOT } }
+		add_permanent_claim = ROOT
+		}
+		add_prestige = 10
+		clr_country_flag = utm_lore_frozen_running
+	}
+}
+
+country_event = {
+	id = utm_lore.70
+	title = utm_lore.70.t
+	desc = utm_lore.70.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.70.a
+		ai_chance = { factor = 1 }
+		set_variable = { which = utm_lore_moon_tries value = 0 }
+		custom_tooltip = utm_lore.70.tt
+	}
+	option = {
+		name = utm_lore.70.b
+		ai_chance = { factor = 0 }
+		clr_country_flag = utm_lore_moon_running
+	}
+}
+
+country_event = {
+	id = utm_lore.71
+	title = utm_lore.71.t
+	desc = utm_lore.71.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.71.a
+		ai_chance = { factor = 1 }
+		change_variable = { which = utm_lore_moon_tries value = 1 }
+		random_list = {
+		45 = { modifier = { factor = 1.5 adm = 4 } country_event = { id = utm_lore.72 } }
+		55 = { country_event = { id = utm_lore.73 } }
+		}
+	}
+}
+
+country_event = {
+	id = utm_lore.72
+	title = utm_lore.72.t
+	desc = utm_lore.72.d
+	picture = FAT_LOOT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.72.a
+		ai_chance = { factor = 1 }
+		add_years_of_income = 1.5
+		clr_country_flag = utm_lore_moon_running
+	}
+	option = {
+		name = utm_lore.72.b
+		ai_chance = { factor = 0 }
+		random_owned_province = { limit = { province_group = hold_province } add_base_tax = 1 add_base_production = 1 add_base_manpower = 1 }
+		add_country_modifier = { name = utm_lore_found_hall duration = 9125 }
+		clr_country_flag = utm_lore_moon_running
+	}
+}
+
+country_event = {
+	id = utm_lore.73
+	title = utm_lore.73.t
+	desc = utm_lore.73.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.73.a
+		ai_chance = { factor = 1 }
+		if = { limit = { check_variable = { which = utm_lore_moon_tries value = 3 } } clr_country_flag = utm_lore_moon_running custom_tooltip = utm_lore.73.tt }
+	}
+}
+
+country_event = {
+	id = utm_lore.80
+	title = utm_lore.80.t
+	desc = utm_lore.80.d
+	picture = BATTLE_eventPicture
+	is_triggered_only = yes
+	immediate = { hidden_effect = { add_manpower = -2 } }
+	option = {
+		name = utm_lore.80.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_mourning_fires duration = 1825 }
+		country_event = { id = utm_lore.81 days = 1825 }
+	}
+	option = {
+		name = utm_lore.80.b
+		trigger = { years_of_income = 1 }
+		ai_chance = { factor = 0 }
+		add_years_of_income = -1
+		add_country_modifier = { name = utm_lore_halls_fallen duration = 7300 }
+	}
+	option = {
+		name = utm_lore.80.c
+		ai_chance = { factor = 0 }
+		add_war_exhaustion = -2
+		add_prestige = -10
+	}
+}
+
+country_event = {
+	id = utm_lore.81
+	title = utm_lore.81.t
+	desc = utm_lore.81.d
+	picture = BATTLE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.81.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_hardened_ranks duration = 7300 }
+	}
+}
+
+country_event = {
+	id = utm_lore.82
+	title = utm_lore.82.t
+	desc = utm_lore.82.d
+	picture = BATTLE_eventPicture
+	is_triggered_only = yes
+	immediate = { hidden_effect = { random_ally = { limit = { culture_group = dwarven } save_event_target_as = utm_lore_cousins } } }
+	option = {
+		name = utm_lore.82.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_cousins_host duration = 730 }
+		add_manpower = 3
+		event_target:utm_lore_cousins = { add_opinion = { who = ROOT modifier = utm_lore_cousins_came } }
+	}
+}
+
+country_event = {
+	id = utm_lore.90
+	title = utm_lore.90.t
+	desc = utm_lore.90.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.90.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_gimron_strict duration = 9125 }
+		country_event = { id = utm_lore.91 days = 1825 }
+	}
+	option = {
+		name = utm_lore.90.b
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_gimron_clans duration = 9125 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 } }
+		country_event = { id = utm_lore.91 days = 1825 }
+	}
+	option = {
+		name = utm_lore.90.c
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_gimron_surface duration = 9125 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 } }
+		country_event = { id = utm_lore.91 days = 1825 }
+	}
+}
+
+country_event = {
+	id = utm_lore.91
+	title = utm_lore.91.t
+	desc = utm_lore.91.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.91.a
+		ai_chance = { factor = 1 }
+		add_stability = 1
+		country_event = { id = utm_lore.92 days = 1825 }
+	}
+	option = {
+		name = utm_lore.91.b
+		ai_chance = { factor = 0 }
+		add_adm_power = 50
+		add_stability = -1
+		country_event = { id = utm_lore.92 days = 1825 }
+	}
+}
+
+country_event = {
+	id = utm_lore.92
+	title = utm_lore.92.t
+	desc = utm_lore.92.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.92.a
+		ai_chance = { factor = 1 }
+		add_adm_power = -50
+		add_country_modifier = { name = utm_lore_gimron_code duration = 18250 }
+		clr_country_flag = utm_lore_gimron_running
+	}
+}
+
+country_event = {
+	id = utm_lore.100
+	title = utm_lore.100.t
+	desc = utm_lore.100.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.100.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_dawn_court duration = 7300 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 } }
+	}
+	option = {
+		name = utm_lore.100.b
+		ai_chance = { factor = 0 }
+		add_country_modifier = { name = utm_lore_shuttered_court duration = 7300 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 } }
+	}
+	option = {
+		name = utm_lore.100.c
+		ai_chance = { factor = 0 }
+		add_prestige = -5
+		add_dip_power = 50
+	}
+}
+
+country_event = {
+	id = utm_lore.110
+	title = utm_lore.110.t
+	desc = utm_lore.110.d
+	picture = DWARVEN_RAIL_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.110.a
+		ai_chance = { factor = 1 }
+		add_adm_power = -50
+		add_country_modifier = { name = utm_lore_spark_apprentices duration = 3650 }
+		country_event = { id = utm_lore.111 days = 3650 }
+	}
+	option = {
+		name = utm_lore.110.b
+		ai_chance = { factor = 0 }
+		change_innovativeness = 10
+		add_country_modifier = { name = utm_lore_lost_craft duration = 9125 }
+		clr_country_flag = utm_lore_spark_running
+	}
+}
+
+country_event = {
+	id = utm_lore.111
+	title = utm_lore.111.t
+	desc = utm_lore.111.d
+	picture = DWARVEN_RAIL_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_lore.111.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = utm_lore_spark_guild duration = -1 }
+		clr_country_flag = utm_lore_spark_running
+	}
+}

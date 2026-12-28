@@ -1,0 +1,41 @@
+# GENERE par docs/generer_coup.py : Coup of the Holds
+# Tous nos vassaux nains deviennent indépendants, puis chaque hold que nous possédons (hors capitale) reprend sa liberté
+utm_holds_coup_effect = {
+	every_subject_country = {
+		limit = { culture_group = dwarven }
+		grant_independence = yes
+	}
+	4208 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I02 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I02 ROOT = { release = I02 } } }
+	4020 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I03 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I03 ROOT = { release = I03 } } }
+	4147 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I04 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I04 ROOT = { release = I04 } } }
+	4236 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I05 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I05 ROOT = { release = I05 } } }
+	2931 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I06 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I06 ROOT = { release = I06 } } }
+	2863 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I07 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I07 ROOT = { release = I07 } } }
+	2868 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I08 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I08 ROOT = { release = I08 } } }
+	4056 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I09 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I09 ROOT = { release = I09 } } }
+	2963 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I10 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I10 ROOT = { release = I10 } } }
+	2942 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I11 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I11 ROOT = { release = I11 } } }
+	4238 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I12 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I12 ROOT = { release = I12 } } }
+	4100 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I13 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I13 ROOT = { release = I13 } } }
+	4217 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I14 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I14 ROOT = { release = I14 } } }
+	4078 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I15 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I15 ROOT = { release = I15 } } }
+	4039 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I16 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I16 ROOT = { release = I16 } } }
+	4218 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I17 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I17 ROOT = { release = I17 } } }
+	4265 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I18 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I18 ROOT = { release = I18 } } }
+	4284 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I19 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I19 ROOT = { release = I19 } } }
+	4266 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I20 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I20 ROOT = { release = I20 } } }
+	4350 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I21 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I21 ROOT = { release = I21 } } }
+	4311 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I22 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I22 ROOT = { release = I22 } } }
+	4323 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = I25 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = I25 ROOT = { release = I25 } } }
+	4093 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = H76 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = H76 ROOT = { release = H76 } } }
+	2973 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = H77 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = H77 ROOT = { release = H77 } } }
+	4124 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = H78 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = H78 ROOT = { release = H78 } } }
+	2914 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = F47 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = F47 ROOT = { release = F47 } } }
+	4247 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = H79 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = H79 ROOT = { release = H79 } } }
+	4097 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = B36 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = B36 ROOT = { release = B36 } } }
+	526 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = F23 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = F23 ROOT = { release = F23 } } }
+	62 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = A20 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = A20 ROOT = { release = A20 } } }
+	912 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = A73 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = A73 ROOT = { release = A73 } } }
+	5424 = { if = { limit = { owned_by = ROOT is_capital = no NOT = { exists = Y63 } NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } add_core = Y63 ROOT = { release = Y63 } } }
+	set_country_flag = utm_holds_coup_struck
+}

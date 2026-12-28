@@ -1,0 +1,154 @@
+# Nain sous la Montagne, phase 4 (genere par docs/generer_ovdal.py)
+# Les navires apparaissent dans le port d'Ovdal Tungr
+utm_ovdal_fleet_small = {
+	526 = {
+		heavy_ship = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+	}
+}
+utm_ovdal_fleet_medium = {
+	526 = {
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+	}
+}
+utm_ovdal_fleet_large = {
+	526 = {
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		heavy_ship = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+		transport = ROOT
+	}
+}
+
+# Debut du contrat : drapeau, modificateur (duree visible) et echeances
+utm_ovdal_start = {
+	set_country_flag = utm_ovdal_contract
+	add_country_modifier = { name = utm_ovdal_contract duration = 365 }
+	country_event = { id = utm.11 days = 335 }
+	country_event = { id = utm.12 days = 365 }
+}
+
+# Fin du contrat : un nain Under the Mountain n'a pas d'autre navire, donc tous ses navires sont retires
+utm_ovdal_end = {
+	utm_destroy_fleet = yes
+	clr_country_flag = utm_ovdal_contract
+	remove_country_modifier = utm_ovdal_contract
+	remove_country_modifier = utm_ovdal_grace
+	clr_country_flag = utm_ovdal_grace_1
+	clr_country_flag = utm_ovdal_grace_2
+	clr_country_flag = utm_ovdal_grace_3
+	clr_country_flag = utm_ovdal_grace_4
+	clr_country_flag = utm_ovdal_grace_5
+	clr_country_flag = utm_ovdal_grace_6
+	clr_country_flag = utm_ovdal_grace_7
+	clr_country_flag = utm_ovdal_grace_8
+}

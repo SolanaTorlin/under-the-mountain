@@ -1,0 +1,51 @@
+# GENERE par docs/generer_holds.py : domaine Holds (import d'Amldihr corrige)
+
+has_estate_agenda_of_utm_estate_holds = {
+	OR = {
+		has_active_estate_agenda = utm_estate_holds_develop_x
+		has_active_estate_agenda = utm_estate_holds_build_army_building_in_y
+		has_active_estate_agenda = utm_estate_holds_build_fort_building_in_y
+		has_active_estate_agenda = utm_estate_holds_build_university_in_y
+		has_active_estate_agenda = utm_estate_holds_build_manufactory_in_y
+		has_active_estate_agenda = utm_estate_holds_get_allies
+		has_active_estate_agenda = utm_estate_holds_befriend_rival_of_rival
+		has_active_estate_agenda = utm_estate_holds_restore_legitimacy
+		has_active_estate_agenda = utm_estate_holds_relations_with_X
+		has_active_estate_agenda = utm_estate_holds_break_coalition
+		has_active_estate_agenda = utm_estate_holds_condottieri_rivals
+		has_active_estate_agenda = utm_estate_holds_support_independence
+		has_active_estate_agenda = utm_estate_holds_retake_core
+		has_active_estate_agenda = utm_estate_holds_crush_revolts
+		has_active_estate_agenda = utm_estate_holds_regain_liberty
+		has_active_estate_agenda = utm_estate_holds_convert_province_culture
+		has_active_estate_agenda = utm_estate_holds_protect_our_culture
+		has_active_estate_agenda = utm_estate_holds_vassalise_vulnerable_country
+		has_active_estate_agenda = utm_estate_holds_expand_into_x
+		has_active_estate_agenda = utm_estate_holds_complete_conquest_of_x
+		has_active_estate_agenda = utm_estate_holds_annex_subject
+		has_active_estate_agenda = utm_estate_holds_build_an_army
+		has_active_estate_agenda = utm_estate_holds_bigger_army_than_rival
+		has_active_estate_agenda = utm_estate_holds_build_up_manpower_reserves
+		has_active_estate_agenda = utm_estate_holds_recover_abysmal_prestige
+		has_active_estate_agenda = utm_estate_holds_improve_prestige
+		has_active_estate_agenda = utm_estate_holds_hire_advisor
+		has_active_estate_agenda = utm_estate_holds_fire_advisor
+	}
+}
+
+has_exempt_from_seize_land_for_utm_estate_holds = {
+	has_estate_privilege = utm_estate_holds_protected_rights
+}
+
+has_holds_trade_good_trigger = {
+	OR = {
+		trade_goods = iron
+		trade_goods = copper
+		trade_goods = gold
+		trade_goods = gems
+		trade_goods = coal
+		trade_goods = mithril
+		trade_goods = damestear
+		trade_goods = fungi
+	}
+}

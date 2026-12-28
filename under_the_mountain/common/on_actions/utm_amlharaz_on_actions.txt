@@ -1,0 +1,13 @@
+# GENERE par docs/generer_amlharaz.py : branchements de l'Amlharaz
+# Chaque mois : autorite du High King (utm.132)
+on_monthly_pulse = {
+	events = { utm.132 }
+}
+# Fin de guerre : les membres sortis pendant la guerre redeviennent sujets (utm.140, pour les deux camps)
+on_war_ended = {
+	events = { utm.199 }
+}
+# Changement de proprietaire : -5 d'autorite si un membre perd une ville contre un pays hors de l'Amlharaz
+on_province_owner_change = {
+	events = { utm.198 }
+}

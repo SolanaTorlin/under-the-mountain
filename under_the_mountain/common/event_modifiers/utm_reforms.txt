@@ -1,0 +1,153 @@
+# GENERE par docs/generer_reformes.py : repris du mod Hold of Amldihr, renomme en utm_
+utm_ancestor_architectural_visionary = {
+	build_cost = -0.1
+}
+
+utm_ancestor_benevolent = {
+	reduced_liberty_desire = 5
+}
+
+utm_ancestor_bold_fighter = {
+	leader_land_shock = 1
+}
+
+utm_ancestor_calm = {
+	stability_cost_modifier = -0.1
+}
+
+utm_ancestor_careful = {
+	ae_impact = -0.1
+}
+
+utm_ancestor_charismatic_negotiator = {
+	diplomatic_reputation = 1
+}
+
+utm_ancestor_conqueror = {
+	years_of_nationalism = -5
+}
+
+utm_ancestor_entrepreneur = {
+	trade_efficiency = 0.1
+}
+
+utm_ancestor_expansionist = {
+	global_colonial_growth = 15
+}
+
+utm_ancestor_fierce_negotiator = {
+	merc_maintenance_modifier = -0.25
+}
+
+utm_ancestor_free_thinker = {
+	idea_cost = -0.05
+}
+
+utm_ancestor_humane = {
+	imperial_mandate = 0.05
+}
+
+utm_ancestor_incorruptible = {
+	yearly_corruption = -0.05
+}
+
+utm_ancestor_industrious = {
+	global_trade_goods_size_modifier = 0.1
+}
+
+utm_ancestor_inspiring_leader = {
+	land_morale = 0.05
+}
+
+utm_ancestor_intricate_web_weaver = {
+	spy_offence = 0.3
+}
+
+utm_ancestor_just = {
+	global_unrest = -2
+}
+
+utm_ancestor_kind_hearted = {
+	war_exhaustion = -0.05
+}
+
+utm_ancestor_lawgiver = {
+	global_autonomy = -0.05
+}
+
+utm_ancestor_martial_educator = {
+	army_tradition_decay = -0.01
+}
+
+utm_ancestor_midas_touched = {
+	global_tax_modifier = 0.1
+}
+
+utm_ancestor_navigator = {
+	ship_durability = 0.1
+}
+
+utm_ancestor_patron_of_arts = {
+	idea_cost = -0.05
+	technology_cost = -0.05
+}
+
+utm_ancestor_pious = {
+	devotion = 1
+}
+
+utm_ancestor_reformist = {
+	reform_progress_growth = 0.25
+}
+
+utm_ancestor_renowned_adventurer = {
+	may_recruit_female_generals = yes
+	mercenary_discipline = 0.05
+	adventurers_loyalty_modifier = 0.05
+}
+
+utm_ancestor_righteous = {
+	legitimacy = 1
+	republican_tradition = 0.25
+}
+
+utm_ancestor_scholar  = {
+	technology_cost = -0.05
+}
+
+utm_ancestor_secretive = {
+	global_spy_defence = 0.2
+}
+
+utm_ancestor_silver_tongue = {
+	improve_relation_modifier = 0.2
+}
+
+utm_ancestor_strict = {
+	discipline = 0.05
+}
+
+utm_ancestor_tactical_genius = {
+	leader_land_manuever = 1
+}
+
+utm_ancestor_well_advised  = {
+	advisor_pool = 1
+}
+
+utm_ancestor_well_connected = {
+	advisor_cost = -0.2
+}
+
+utm_ancestor_zealot = {
+	global_missionary_strength = 0.01
+}
+
+utm_food_bonus_prod = {
+	local_production_efficiency = 0.5
+}
+
+utm_paragon = {
+	global_missionary_strength = 0.02
+	global_tax_modifier = 0.2
+}

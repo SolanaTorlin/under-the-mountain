@@ -1,0 +1,28 @@
+# GENERE par docs/variantes_races.py : variantes par race naine
+utm_var_gold_hunger = {
+	global_corruption = 0.1
+	stability_cost_modifier = 0.1
+}
+utm_var_lapidary_seal = {
+	trade_efficiency = 0.1
+}
+utm_var_runelocked_breeches = {
+	artillery_power = 0.05
+}
+utm_var_honest_vaults = {
+	inflation_reduction = 0.05
+}
+utm_var_segbandal_table = {
+	diplomatic_upkeep = 1
+	improve_relation_modifier = 0.15
+}
+utm_var_surface_born = {
+	global_trade_power = 0.05
+}
+utm_var_balgar_forgiveness = {
+	build_cost = -0.1
+}
+utm_var_true_crown = {
+	legitimacy = 1
+	prestige = 0.5
+}

@@ -1,0 +1,9 @@
+﻿l_english:
+ cb_utm_shield_of_kin:0 "Shield of the Kin"
+ cb_utm_shield_of_kin_desc:0 "Orcs and goblins hold a dwarven hold. We will free it and give it back to its people, under our crown."
+ utm_war_goal_liberate_kin_hold:0 "Liberate the hold"
+ utm_war_goal_liberate_kin_hold_desc:0 "Wargoal is to free the hold from orcs and goblins."
+ CB_ALLOWED_po_utm_liberate_kin_hold:0 "Liberate Kin Hold"
+ PEACE_po_utm_liberate_kin_hold:0 "§YLiberate Kin Hold§!"
+ po_utm_liberate_kin_hold_desc:0 "The dwarven nation of the hold is restored and enters a personal union with us. If their capital is outside the Dwarovar, they also lose all their remaining provinces in the Dwarovar."
+ UTM_LIBERATE_KIN_HOLD_WAR_NAME:0 "$ORDER$War for the Liberation of $SECOND_ADJ$ Holds"

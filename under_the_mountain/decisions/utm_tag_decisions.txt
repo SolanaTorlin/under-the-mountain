@@ -1,0 +1,38 @@
+# GENERE par docs/generer_tag.py : Heirs of Aul-Dwarov, devenir un des 4 holds les plus legitimes pour refonder l'empire nain
+country_decisions = {
+	utm_heirs_of_aul_dwarov = {
+		major = yes
+		potential = {
+			has_country_flag = utm_under_mountain
+			NOT = { has_country_flag = utm_tag_switched }
+		}
+		allow = {
+			is_subject = no
+			is_at_war = no
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = utm_can_become_i01_tt
+					utm_can_become_i01 = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = utm_can_become_h76_tt
+					utm_can_become_h76 = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = utm_can_become_h78_tt
+					utm_can_become_h78 = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = utm_can_become_i22_tt
+					utm_can_become_i22 = yes
+				}
+			}
+		}
+		effect = {
+			country_event = { id = utm.170 }
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

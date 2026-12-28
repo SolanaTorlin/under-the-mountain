@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in Under the Mountain does not work as it should.
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+      description: The version you downloaded, for example v1.00.6.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got instead. The event or window name helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country and date
+      description: For example "Arg-Ôrdstun, 1503".
+  - type: textarea
+    id: playset
+    attributes:
+      label: Playset
+      description: Every mod in your playset, in load order.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: error.log
+      description: Lines from Documents/Paradox Interactive/Europa Universalis IV/logs/error.log that mention utm, if any. Screenshots are welcome too.

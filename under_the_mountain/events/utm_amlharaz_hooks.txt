@@ -1,0 +1,42 @@
+# GENERE par docs/generer_amlharaz.py : relais des on_actions de l'Amlharaz
+namespace = utm
+
+# Fin de guerre : ROOT et FROM (les deux camps)
+country_event = {
+	id = utm.199
+	title = utm.199.t
+	desc = utm.199.d
+	picture = DIPLOMAT_INTERROGATION_eventPicture
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		country_event = { id = utm.140 }
+		FROM = { country_event = { id = utm.140 } }
+	}
+	option = { name = utm.199.a }
+}
+
+# Changement de proprietaire d'une province (FROM = ancien proprietaire)
+province_event = {
+	id = utm.198
+	title = utm.198.t
+	desc = utm.198.d
+	picture = DIPLOMAT_INTERROGATION_eventPicture
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+		FROM = { is_subject_of_type = utm_amlharaz_independent_hold }
+		is_city = yes
+		owner = {
+			NOT = {
+				is_subject_of_type = utm_amlharaz_independent_hold
+				has_country_flag = utm_amlharaz_leader
+				overlord = { has_country_flag = utm_amlharaz_leader }
+			}
+		}
+	}
+	immediate = {
+		utm_change_high_king_auhority_effect = { number = -5 }
+	}
+	option = { name = utm.198.a }
+}

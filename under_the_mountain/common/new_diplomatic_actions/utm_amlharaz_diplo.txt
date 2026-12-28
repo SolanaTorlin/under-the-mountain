@@ -1,0 +1,1068 @@
+# GENERE par docs/generer_amlharaz.py (actions diplomatiques de l'Amlharaz) : repris du mod Hold of Amldihr, renomme en utm_
+utm_enforce_internal_peace =  {
+	category = influence
+	require_acceptance = no
+	alert_index = 10
+    alert_tooltip = utm_amlharaz_give_region_control_tt
+	is_visible = {
+		has_global_flag = utm_amlharaz_enforce_peace
+		FROM = {
+			is_subject_of_type = utm_amlharaz_independent_hold
+		}
+	}
+	is_allowed = {
+		any_country = {
+			is_subject_of_type = utm_amlharaz_independent_hold
+			defensive_war_with = from
+		}
+	}
+	on_accept = {
+		from = { add_liberty_desire = 25 }
+		every_country = {
+				limit = {
+					defensive_war_with = from
+					is_subject_of_type = utm_amlharaz_independent_hold
+				}
+			white_peace = from
+		}
+	}
+	ai_will_do = {
+		always = yes
+	}
+}
+
+utm_make_into_independent_amlharaz_vassal = {
+	category = influence
+	require_acceptance = no
+	is_visible = {
+		has_country_flag = utm_amlharaz_leader
+		FROM = {
+			or = {
+				is_subject_of_type_with_overlord = {
+					who = root
+					type = utm_dwarven_vassal
+				}
+				is_subject_of_type_with_overlord = {
+					who = root
+					type = vassal
+				}
+				is_subject_of_type_with_overlord = {
+					type = client_vassal
+					who = root
+				}
+			}
+		}
+	}
+	is_allowed = {
+		is_at_war = no
+		FROM = { is_at_war = no }
+		FROM = { capital_scope = {province_group = hold_province} }
+		custom_trigger_tooltip = {
+			tooltip = utm_60_limit_tt
+			not = {
+				calc_true_if = {
+					all_subject_country = {
+						is_subject_of_type = utm_amlharaz_independent_hold
+					}
+					amount = 59
+				}
+			}
+		}
+		not = { has_country_modifier = monstrous_nation }
+		custom_trigger_tooltip = {
+			tooltip = utm_has_integrated_race_tt
+			or = {
+				from = { culture_is_dwarven = yes }
+				and = {
+					high_tolerance_elven_race_trigger = yes
+					from = { culture_is_elven = yes }
+				}
+				and = {
+					high_tolerance_gnollish_race_trigger = yes
+					from = { culture_is_gnollish = yes }
+				}
+				and = {
+					high_tolerance_goblin_race_trigger = yes
+					from = { culture_is_goblin = yes }
+				}
+				and = {
+					high_tolerance_half_elven_race_trigger = yes
+					from = { culture_is_half_elven = yes }
+				}
+				and = {
+					high_tolerance_half_orcish_race_trigger = yes
+					from = { culture_is_half_orcish = yes }
+				}
+				and = {
+					high_tolerance_halfling_race_trigger = yes
+					from = { culture_is_halfling = yes }
+				}
+				and = {
+					high_tolerance_harpy_race_trigger = yes
+					from = { culture_is_harpy = yes }
+				}
+				and = {
+					high_tolerance_human_race_trigger = yes
+					from = { culture_is_human = yes }
+				}
+				and = {
+					high_tolerance_kobold_race_trigger = yes
+					from = { culture_is_kobold = yes }
+				}
+				and = {
+					high_tolerance_orcish_race_trigger = yes
+					from = { culture_is_orcish = yes }
+				}
+				and = {
+					high_tolerance_ruinborn_race_trigger = yes
+					from = { culture_is_ruinborn = yes }
+				}
+				and = {
+					high_tolerance_troll_race_trigger = yes
+					from = { culture_is_troll = yes }
+				}
+				and = {
+					high_tolerance_harimari_race_trigger = yes
+					from = { culture_is_harimari = yes }
+				}
+				and = {
+					high_tolerance_hobgoblin_race_trigger = yes
+					from = { culture_is_hobgoblin = yes }
+				}
+				and = {
+					high_tolerance_centaur_race_trigger = yes
+					from = { culture_is_centaur = yes }
+				}
+				and = {
+					high_tolerance_ogre_race_trigger = yes
+					from = { culture_is_ogre = yes }
+				}
+				and = {
+					high_tolerance_lizardfolk_race_trigger = yes
+					from = { culture_is_lizardfolk = yes }
+				}
+			}
+		}
+	}
+	on_accept = {
+		from = {
+			set_country_flag = utm_amlharaz_member
+			if = {
+				limit = {government_rank = 3}
+				set_government_rank = 2
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = utm_not_yes_formed_amlharaz
+			}
+			clr_country_flag = utm_not_yes_formed_amlharaz
+			set_variable = {
+				which = utm_high_king_authority
+				value = 50
+			}
+			country_event = { id = utm.128 days = 3650 } set_variable = { which = utm_election_months value = 120 } set_country_flag = utm_election_timed
+		}
+		create_subject = {
+			subject_type = utm_amlharaz_independent_hold
+			subject = from
+		}
+	}
+}
+
+utm_make_into_loyal_amlharaz_vassal = {
+	category = influence
+	require_acceptance = no
+	is_visible = {
+		has_country_flag = utm_amlharaz_leader
+		has_global_flag = utm_amlharaz_absolute_authority
+		FROM = {
+			or = {
+				is_subject_of_type_with_overlord = {
+					who = root
+					type = utm_dwarven_vassal
+				}
+				is_subject_of_type_with_overlord = {
+					who = root
+					type = utm_amlharaz_independent_hold
+				}
+			}
+		}
+	}
+	is_allowed = {
+		is_at_war = no
+		FROM = { is_at_war = no }
+		FROM = {
+			has_opinion = {
+				who = ROOT
+				value = 100
+			}
+		}
+		FROM = { not = { liberty_desire = 50 } }
+	}
+	on_accept = {
+		create_subject = {
+			subject_type = utm_amlharaz_loyal_hold
+			subject = from
+		}
+	}
+}
+
+utm_amlharaz_give_region_control =  {
+	category = influence
+	require_acceptance = no
+	alert_index = 10
+    alert_tooltip = utm_amlharaz_give_region_control_tt
+	is_visible = {
+		has_country_flag = utm_amlharaz_leader
+		from = {
+			or = {
+				is_subject_of_type = utm_amlharaz_independent_hold
+				is_subject_of_type = utm_amlharaz_loyal_hold
+				is_subject_of_type = utm_dwarven_vassal
+			}
+		}
+		not = {
+			and = {
+				from = {
+					capital_scope = { region = serpentreach_region }
+				}
+				any_subject_country = {
+					capital_scope = { region = serpentreach_region }
+					or = {
+						has_subject_of_type = tributary_state
+						has_subject_of_type = utm_dwarven_vassal
+					}
+				}
+			}
+			and = {
+				from = {
+					capital_scope = { region = middle_dwarovar_region }
+				}
+				any_subject_country = {
+					capital_scope = { region = middle_dwarovar_region }
+					or = {
+						has_subject_of_type = tributary_state
+						has_subject_of_type = utm_dwarven_vassal
+					}
+				}
+			}
+			and = {
+				from = {
+					capital_scope = { region = tree_of_stone_region }
+				}
+				any_subject_country = {
+					capital_scope = { region = tree_of_stone_region }
+					or = {
+						has_subject_of_type = tributary_state
+						has_subject_of_type = utm_dwarven_vassal
+					}
+				}
+			}
+			and = {
+				from = {
+					capital_scope = { region = jade_mines_region }
+				}
+				any_subject_country = {
+					capital_scope = { region = jade_mines_region }
+					or = {
+						has_subject_of_type = tributary_state
+						has_subject_of_type = utm_dwarven_vassal
+					}
+				}
+			}
+		}
+	}
+	is_allowed = {
+		or = {
+			and = {
+				any_subject_country = { 
+					or = {
+						is_subject_of_type = utm_amlharaz_loyal_hold
+						is_subject_of_type = utm_dwarven_vassal
+					}
+					capital_scope = { region = serpentreach_region	}
+					not = {tag = from}
+				}
+				from = {
+					capital_scope = { region = serpentreach_region	}
+				}
+			}
+			and = {
+				any_subject_country = { 
+					or = {
+						is_subject_of_type = utm_amlharaz_loyal_hold
+						is_subject_of_type = utm_dwarven_vassal
+					}
+					capital_scope = { region = middle_dwarovar_region	}
+					not = {tag = from}
+				}
+				from = {
+					capital_scope = { region = middle_dwarovar_region	}
+				}
+			}
+			and = {
+				any_subject_country = { 
+					or = {
+						is_subject_of_type = utm_amlharaz_loyal_hold
+						is_subject_of_type = utm_dwarven_vassal
+					}
+					capital_scope = { region = tree_of_stone_region	}
+					not = {tag = from}
+				}
+				from = {
+					capital_scope = { region = tree_of_stone_region	}
+				}
+			}
+			and = {
+				any_subject_country = { 
+					or = {
+						is_subject_of_type = utm_amlharaz_loyal_hold
+						is_subject_of_type = utm_dwarven_vassal
+					}
+					capital_scope = { region = jade_mines_region}
+					not = {tag = from}
+				}
+				from = {
+					capital_scope = { region = jade_mines_region}
+				}
+			}
+		}
+	}
+	on_accept = {
+		if = {
+			limit = {
+				from = {capital_scope = {region = serpentreach_region}}
+			}
+			every_subject_country = {
+				limit = {
+					or = {
+						is_subject_of_type = utm_amlharaz_loyal_hold
+						is_subject_of_type = utm_dwarven_vassal
+					}
+					not = {tag = from}
+					capital_scope = {region = serpentreach_region}
+				}
+				from = {
+					create_subject = {
+						subject_type = utm_dwarven_vassal
+						subject = prev
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {capital_scope = {region = middle_dwarovar_region}}
+			}
+			every_subject_country = {
+				limit = {
+					or = {
+						is_subject_of_type = utm_amlharaz_loyal_hold
+						is_subject_of_type = utm_dwarven_vassal
+					}
+					not = {tag = from}
+					capital_scope = {region = middle_dwarovar_region}
+				}
+				from = {
+					create_subject = {
+						subject_type = utm_dwarven_vassal
+						subject = prev
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {capital_scope = {region = tree_of_stone_region}}
+			}
+			every_subject_country = {
+				limit = {
+					or = {
+						is_subject_of_type = utm_amlharaz_loyal_hold
+						is_subject_of_type = utm_dwarven_vassal
+					}
+					not = {tag = from}
+					capital_scope = {region = tree_of_stone_region}
+				}
+				from = {
+					create_subject = {
+						subject_type = utm_dwarven_vassal
+						subject = prev
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {capital_scope = {region = jade_mines_region}}
+			}
+			every_subject_country = {
+				limit = {
+					or = {
+						is_subject_of_type = utm_amlharaz_loyal_hold
+						is_subject_of_type = utm_dwarven_vassal
+					}
+					not = {tag = from}
+					capital_scope = {region = jade_mines_region}
+				}
+				from = {
+					create_subject = {
+						subject_type = utm_dwarven_vassal
+						subject = prev
+					}
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+
+utm_amlharaz_request_agenda_support =  {
+	category = favors
+	require_acceptance = yes
+	alert_index = 10
+    alert_tooltip = utm_amlharaz_request_agenda_support_tt
+	is_visible = {
+		has_country_flag = utm_amlharaz_leader
+		from = {is_subject_of_type = utm_amlharaz_independent_hold}
+	}
+	is_allowed = {
+		from = { 
+			owes_favors = { 
+				 who = root
+				 value = 25 
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = utm_not_pledged_agenda_support_tt
+			not = { has_country_flag = utm_pledged_agenda_support}
+		}
+	}
+	on_accept = {
+		change_variable = {
+			which = PledgedAgendaSupporters
+			value = 1
+		}
+		add_favors = {
+		   who = from
+		   amount = -25
+		}
+		from = {
+			set_country_flag = utm_pledged_agenda_support
+		}
+	}
+	ai_will_do = {
+		from = {ai = yes}
+	}
+	ai_acceptance = {
+		add_entry = {
+			name = BASE_REJECTION
+			limit = {
+				always = yes
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 1
+			}
+		}
+	}
+}
+
+utm_amlharaz_request_candidate_support =  {
+	category = favors
+	alert_index = 10
+    alert_tooltip = utm_amlharaz_request_candidate_support_tt
+	require_acceptance = yes
+	is_visible = {
+		or = {
+			has_country_flag = utm_amlharaz_leader
+			is_subject_of_type = utm_amlharaz_independent_hold
+		}
+		from = {
+			or = {
+				has_country_flag = utm_amlharaz_leader
+				is_subject_of_type = utm_amlharaz_independent_hold
+			}
+		}
+	}
+	is_allowed = {
+		from = { 
+			owes_favors = { 
+				 who = root
+				 value = 25 
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = utm_not_pledged_agenda_support_tt
+			not = { has_country_flag = utm_pledged_agenda_support}
+		}
+	}
+	on_accept = {
+		change_variable = {
+			which = utm_votes_for
+			value = 1
+		}
+		add_favors = {
+		   who = from
+		   amount = -25
+		}
+		from = {
+			set_country_flag = utm_pledged_candidate_support
+		}
+	}
+	ai_will_do = {
+		from = {ai = yes}
+	}
+	ai_acceptance = {
+		add_entry = {
+			name = BASE_REJECTION
+			limit = {
+				always = yes
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 1
+			}
+		}
+	}
+}
+
+utm_amlharaz_revoke_vassal =  {
+	category = influence
+	require_acceptance = no
+	alert_index = 10
+    alert_tooltip = utm_amlharaz_give_region_control_tt
+	is_visible = {
+		has_country_flag = utm_amlharaz_leader
+		from = {
+			overlord = {is_subject_of = root}
+			or = {
+				is_subject_of_type = utm_amlharaz_loyal_hold
+				is_subject_of_type = utm_dwarven_vassal
+			}
+		}
+	}
+	is_allowed = {
+	}
+	on_accept = {
+		create_subject = {
+			subject_type = utm_amlharaz_loyal_hold
+			subject = from
+		}
+	}
+	ai_will_do = {
+		always = yes
+	}
+}
+
+utm_cancel_amlharaz =  {
+	category = influence
+	require_acceptance = no
+	is_visible = {
+		not = { has_global_flag = utm_amlharaz_permanent_union }
+		utm_amlharaz_independent_hold = 1
+		overlord_of = FROM
+		FROM = {
+			is_subject_of_type = utm_amlharaz_independent_hold
+		}
+	}
+	is_allowed = {
+		is_at_war = no
+		not = { war_with = from }
+		not = { truce_with = from }
+		hidden_trigger = {
+			overlord_of = FROM
+			FROM = { is_subject_of_type = utm_amlharaz_independent_hold }
+		}
+		FROM = {
+			is_subject_of_type = utm_amlharaz_independent_hold
+			is_subject_of = ROOT		
+		}
+	}
+	on_accept = {
+		add_truce_with = FROM
+		FROM = { 
+			grant_independence = yes 
+			add_opinion = {
+				who = ROOT
+				modifier = utm_amlharaz_subject_abandoned
+			}
+		}
+	}
+	ai_will_do = {
+		FROM = {liberty_desire = 100}
+		FROM = { ai = yes }
+	}
+}
+
+utm_cancel_amlharaz_subject =  {
+	category = influence
+	require_acceptance = no
+	is_visible = {
+		is_subject_of_type = utm_amlharaz_independent_hold
+		FROM = { overlord_of = ROOT }
+		not = { has_global_flag = utm_amlharaz_permanent_union }
+	}
+	is_allowed = {
+		not = { war_with = from }
+		not = { truce_with = from }
+		is_at_war = no
+		hidden_trigger = {
+			is_subject_of_type = utm_amlharaz_independent_hold
+			FROM = { overlord_of = ROOT }
+		}
+	}
+	on_accept = {
+		grant_independence = yes 
+		FROM = { 
+			add_opinion = {
+				who = ROOT
+				modifier = utm_amlharaz_subject_broke_free 
+			}
+		}
+		add_opinion = {
+			who = FROM
+			modifier = utm_amlharaz_subject_broke_free 
+		}
+		clr_country_flag = utm_amlharaz_member
+	}
+	ai_will_do = {
+		liberty_desire = 75
+	}
+	ai_acceptance = {
+        always = yes
+	}
+}
+
+utm_invite_amlharaz_subject =  {
+	category = influence
+	alert_index = 10
+    alert_tooltip = utm_amlharaz_invite_tt
+	require_acceptance = yes
+	is_visible = {
+		from = { OR = { capital_scope = {province_group = hold_province} has_country_flag = utm_surface_hold } }
+		capital_scope = {province_group = hold_province continent = serpentspine}
+		is_subject = no
+		from = { is_subject = no }
+		from = {
+			not = {is_subject_of_type = utm_amlharaz_independent_hold}
+		}
+		has_country_flag = utm_amlharaz_leader
+	}
+	is_allowed = {
+		alliance_with = from
+		is_at_war = no
+		from = {is_at_war = no}		
+		custom_trigger_tooltip = {
+			tooltip = utm_has_integrated_race_tt
+			or = {
+				from = { culture_is_dwarven = yes }
+				and = {
+					high_tolerance_elven_race_trigger = yes
+					from = { culture_is_elven = yes }
+				}
+				and = {
+					high_tolerance_gnollish_race_trigger = yes
+					from = { culture_is_gnollish = yes }
+				}
+				and = {
+					high_tolerance_goblin_race_trigger = yes
+					from = { culture_is_goblin = yes }
+				}
+				and = {
+					high_tolerance_half_elven_race_trigger = yes
+					from = { culture_is_half_elven = yes }
+				}
+				and = {
+					high_tolerance_half_orcish_race_trigger = yes
+					from = { culture_is_half_orcish = yes }
+				}
+				and = {
+					high_tolerance_halfling_race_trigger = yes
+					from = { culture_is_halfling = yes }
+				}
+				and = {
+					high_tolerance_harpy_race_trigger = yes
+					from = { culture_is_harpy = yes }
+				}
+				and = {
+					high_tolerance_human_race_trigger = yes
+					from = { culture_is_human = yes }
+				}
+				and = {
+					high_tolerance_kobold_race_trigger = yes
+					from = { culture_is_kobold = yes }
+				}
+				and = {
+					high_tolerance_orcish_race_trigger = yes
+					from = { culture_is_orcish = yes }
+				}
+				and = {
+					high_tolerance_ruinborn_race_trigger = yes
+					from = { culture_is_ruinborn = yes }
+				}
+				and = {
+					high_tolerance_troll_race_trigger = yes
+					from = { culture_is_troll = yes }
+				}
+				and = {
+					high_tolerance_harimari_race_trigger = yes
+					from = { culture_is_harimari = yes }
+				}
+				and = {
+					high_tolerance_hobgoblin_race_trigger = yes
+					from = { culture_is_hobgoblin = yes }
+				}
+				and = {
+					high_tolerance_centaur_race_trigger = yes
+					from = { culture_is_centaur = yes }
+				}
+				and = {
+					high_tolerance_ogre_race_trigger = yes
+					from = { culture_is_ogre = yes }
+				}
+				and = {
+					high_tolerance_lizardfolk_race_trigger = yes
+					from = { culture_is_lizardfolk = yes }
+				}
+			}
+		}
+	}
+	on_accept = {
+		from = {
+			set_country_flag = utm_amlharaz_member
+			if = {
+				limit = {government_rank = 3}
+				set_government_rank = 2
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = utm_not_yes_formed_amlharaz
+			}
+			clr_country_flag = utm_not_yes_formed_amlharaz
+			country_event = { id = utm.128 days = 3650 } set_variable = { which = utm_election_months value = 120 } set_country_flag = utm_election_timed
+			set_variable = {
+				which = utm_high_king_authority
+				value = 50
+			}
+		}
+		create_subject = {
+			subject_type = utm_amlharaz_independent_hold
+			subject = from
+		}
+	}
+	ai_will_do = {
+		always = yes
+	}
+	ai_acceptance = { #This is slightly modified from the Protectorate acceptance as a base
+		add_entry = {
+			name = BASE_REJECTION
+			limit = {
+				always = yes
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -50
+			}
+		}
+		add_entry = {
+			name = utm_number_of_amlharaz_reforms_passed
+			limit = {
+				has_global_flag = utm_amlharaz_absolute_authority
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -1000
+			}
+		}
+		add_entry = {
+			name = utm_number_of_amlharaz_reforms_passed
+			limit = {
+				not = {
+					has_global_flag = utm_amlharaz_absolute_authority
+				}
+				calc_true_if = {
+					has_global_flag = utm_amlharaz_enforce_peace
+					has_global_flag = utm_amlharaz_permanent_union
+					has_global_flag = utm_amlharaz_high_king_priviledges
+					has_global_flag = utm_amlharaz_expand_amlharaz
+					has_global_flag = utm_amlharaz_defence_contribution
+					has_global_flag = utm_amlharaz_funding_contribution
+					amount = 1
+				}
+				not = {
+					calc_true_if = {
+						has_global_flag = utm_amlharaz_enforce_peace
+						has_global_flag = utm_amlharaz_permanent_union
+						has_global_flag = utm_amlharaz_high_king_priviledges
+						has_global_flag = utm_amlharaz_expand_amlharaz
+						has_global_flag = utm_amlharaz_defence_contribution
+						has_global_flag = utm_amlharaz_funding_contribution
+						amount = 2
+					}
+				}
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -25
+			}
+		}
+		add_entry = {
+			name = utm_number_of_amlharaz_reforms_passed
+			limit = {
+				not = {
+					has_global_flag = utm_amlharaz_absolute_authority
+				}
+				calc_true_if = {
+					has_global_flag = utm_amlharaz_enforce_peace
+					has_global_flag = utm_amlharaz_permanent_union
+					has_global_flag = utm_amlharaz_high_king_priviledges
+					has_global_flag = utm_amlharaz_expand_amlharaz
+					has_global_flag = utm_amlharaz_defence_contribution
+					has_global_flag = utm_amlharaz_funding_contribution
+					amount = 2
+				}
+				not = {
+					calc_true_if = {
+						has_global_flag = utm_amlharaz_enforce_peace
+						has_global_flag = utm_amlharaz_permanent_union
+						has_global_flag = utm_amlharaz_high_king_priviledges
+						has_global_flag = utm_amlharaz_expand_amlharaz
+						has_global_flag = utm_amlharaz_defence_contribution
+						has_global_flag = utm_amlharaz_funding_contribution
+						amount = 3
+					}
+				}
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -50
+			}
+		}
+		add_entry = {
+			name = utm_number_of_amlharaz_reforms_passed
+			limit = {
+				not = {
+					has_global_flag = utm_amlharaz_absolute_authority
+				}
+				calc_true_if = {
+					has_global_flag = utm_amlharaz_enforce_peace
+					has_global_flag = utm_amlharaz_permanent_union
+					has_global_flag = utm_amlharaz_high_king_priviledges
+					has_global_flag = utm_amlharaz_expand_amlharaz
+					has_global_flag = utm_amlharaz_defence_contribution
+					has_global_flag = utm_amlharaz_funding_contribution
+					amount = 3
+				}
+				not = {
+					calc_true_if = {
+						has_global_flag = utm_amlharaz_enforce_peace
+						has_global_flag = utm_amlharaz_permanent_union
+						has_global_flag = utm_amlharaz_high_king_priviledges
+						has_global_flag = utm_amlharaz_expand_amlharaz
+						has_global_flag = utm_amlharaz_defence_contribution
+						has_global_flag = utm_amlharaz_funding_contribution
+						amount = 4
+					}
+				}
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -75
+			}
+		}
+		add_entry = {
+			name = utm_number_of_amlharaz_reforms_passed
+			limit = {
+				not = {
+					has_global_flag = utm_amlharaz_absolute_authority
+				}
+				calc_true_if = {
+					has_global_flag = utm_amlharaz_enforce_peace
+					has_global_flag = utm_amlharaz_permanent_union
+					has_global_flag = utm_amlharaz_high_king_priviledges
+					has_global_flag = utm_amlharaz_expand_amlharaz
+					has_global_flag = utm_amlharaz_defence_contribution
+					has_global_flag = utm_amlharaz_funding_contribution
+					amount = 4
+				}
+				not = {
+					calc_true_if = {
+						has_global_flag = utm_amlharaz_enforce_peace
+						has_global_flag = utm_amlharaz_permanent_union
+						has_global_flag = utm_amlharaz_high_king_priviledges
+						has_global_flag = utm_amlharaz_expand_amlharaz
+						has_global_flag = utm_amlharaz_defence_contribution
+						has_global_flag = utm_amlharaz_funding_contribution
+						amount = 5
+					}
+				}
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -125
+			}
+		}
+		add_entry = {
+			name = utm_number_of_amlharaz_reforms_passed
+			limit = {
+				not = {
+					has_global_flag = utm_amlharaz_absolute_authority
+				}
+				calc_true_if = {
+					has_global_flag = utm_amlharaz_enforce_peace
+					has_global_flag = utm_amlharaz_permanent_union
+					has_global_flag = utm_amlharaz_high_king_priviledges
+					has_global_flag = utm_amlharaz_expand_amlharaz
+					has_global_flag = utm_amlharaz_defence_contribution
+					has_global_flag = utm_amlharaz_funding_contribution
+					amount = 5
+				}
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -250
+			}
+		}
+		add_entry = {
+			name = AmldEmpire
+			limit = {
+				from = { government_rank = 3 }
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -100
+			}
+		}
+        add_entry = { #+1 per 8 opinion
+            name = DIPLO_OPPINION
+			export_to_variable = {
+				variable_name = ai_value
+				value = opinion
+				who = FROM
+				with = ROOT
+			}
+			multiply_variable = {
+				which = ai_value 
+				value = 0.125
+			}
+        }
+		add_entry = { # +1 per 1 trust above 40
+			name = AI_TRUST_TOWARDS_ROOT
+			limit = {
+				always = yes
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = trust
+				who = FROM
+				with = ROOT
+			}			
+			subtract_variable = { 
+				which = ai_value
+				value = 40
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 1
+			}
+		}
+		add_entry = { #+5 Per Dip Rep
+			name = AI_DIPLOMATIC_REPUTATION
+			limit = {
+				always = yes
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = trigger_value:diplomatic_reputation
+			}
+			#1 rep = 5
+			multiply_variable = {
+				which = ai_value
+				value = 5
+			}
+		}
+		add_entry = { #1 per 40 dev
+			name = TOTAL_DEVELOPMENT
+			export_to_variable = {
+				variable_name = ai_value
+				value = total_development
+				who = root
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 0.025
+			}
+		}
+		add_entry = { #-1 per 10 dev
+			name = AI_TOTAL_DEVELOPMENT
+			export_to_variable = {
+				variable_name = ai_value
+				value = total_development
+				who = FROM
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -0.1
+			}
+		}
+		add_entry = { #Border Distance
+			name = DIPLO_BORDER_DISTANCE_TT
+			export_to_variable = {
+				variable_name = ai_value
+				value = border_distance
+				who = FROM
+				with = ROOT
+			}
+			#10 unit = -1
+			multiply_variable = {
+				which = ai_value
+				value = -0.1
+			}
+		}
+	}
+}

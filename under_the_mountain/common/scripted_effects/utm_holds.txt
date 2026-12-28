@@ -1,0 +1,38 @@
+# GENERE par docs/generer_holds.py : domaine Holds (import d'Amldihr corrige)
+
+estate_action_CALL_DIET_HOLDS = {
+	utm_holds_heal_grief = yes
+	add_prestige = -5
+	add_estate_loyalty = {
+		estate = utm_estate_holds
+		loyalty = 15
+	}
+	add_estate_influence_modifier = {
+		estate = utm_estate_holds
+		desc = EST_VAL_HOLD_DIET_HELD
+		influence = 10
+		duration = 7300
+	}
+	auto_complete_estate_agenda = {
+		estate = utm_estate_holds
+	}
+}
+
+estate_action_RECRUIT_MINISTER_HOLDS = {
+	generate_estate_advisor = {
+		estate = utm_estate_holds
+		type = statesman
+	}
+	#add_estate_influence_modifier = {
+	#	estate = estate_nobles
+	#	desc = EST_VAL_NOBLES_MINISTER
+	#	influence = 15
+	#	duration = 10950
+	#}
+	add_estate_loyalty = {
+		estate = utm_estate_holds
+		loyalty = -10
+	}
+}
+
+on_completed_agenda_effect_utm_estate_holds = {}

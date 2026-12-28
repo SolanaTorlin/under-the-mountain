@@ -1,0 +1,61 @@
+# GENERE par docs/generer_saga_griffon.py : saga The Griffon and the Hammer
+utm_saga_letter = {
+	opinion = 50
+	yearly_decay = 1
+}
+utm_saga_prying = {
+	opinion = -25
+	yearly_decay = 1
+}
+utm_saga_masons = {
+	opinion = 50
+	yearly_decay = 1
+}
+utm_saga_keys_found = {
+	opinion = -100
+	yearly_decay = 1
+}
+utm_saga_ledger_taken = {
+	opinion = -25
+	yearly_decay = 1
+}
+utm_saga_ledger_left = {
+	opinion = 25
+	yearly_decay = 1
+}
+utm_saga_balgar_copies = {
+	opinion = 75
+	yearly_decay = 1
+}
+utm_saga_balgar_sold = {
+	opinion = -25
+	yearly_decay = 1
+}
+utm_saga_balgar_kept = {
+	opinion = -50
+	yearly_decay = 1
+}
+utm_saga_vote_failed = {
+	opinion = -50
+	yearly_decay = 1
+}
+utm_saga_peace_imposed = {
+	opinion = -50
+	yearly_decay = 1
+}
+utm_saga_backed = {
+	opinion = 75
+	yearly_decay = 1
+}
+utm_saga_abandoned = {
+	opinion = -100
+	yearly_decay = 1
+}
+utm_saga_balgar_defended = {
+	opinion = 50
+	yearly_decay = 1
+}
+utm_saga_grudge = {
+	opinion = -25
+	yearly_decay = 1
+}

@@ -1,0 +1,19 @@
+# Armoured Cave Troll
+# Deals less damage than large cannon, but propagates 1 morale defense to front row in both phases
+
+type = artillery
+unit_type = tech_mechanim
+
+maneuver = 2
+offensive_morale = 1
+defensive_morale = 1
+offensive_fire = 1
+defensive_fire = 1
+offensive_shock = 0
+defensive_shock = 2
+
+trigger = {
+		NOT = {
+			religion = foundationism
+				}
+}

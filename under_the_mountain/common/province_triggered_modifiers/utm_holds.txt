@@ -1,0 +1,117 @@
+# GENERE par docs/generer_holds.py : domaine Holds (import d'Amldihr corrige) : cout de developpement des holds selon la loyaute et l'influence du domaine
+
+utm_holds_dev_loyal_1 = {
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = {
+		owner = {
+			has_estate = utm_estate_holds
+			estate_loyalty = { estate = utm_estate_holds loyalty = 60 }
+			NOT = { estate_influence = { estate = utm_estate_holds influence = 20 } }
+		}
+	}
+	local_development_cost = -0.025
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_holds_dev_loyal_2 = {
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = {
+		owner = {
+			has_estate = utm_estate_holds
+			estate_loyalty = { estate = utm_estate_holds loyalty = 60 }
+			estate_influence = { estate = utm_estate_holds influence = 20 }
+			NOT = { estate_influence = { estate = utm_estate_holds influence = 40 } }
+		}
+	}
+	local_development_cost = -0.05
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_holds_dev_loyal_3 = {
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = {
+		owner = {
+			has_estate = utm_estate_holds
+			estate_loyalty = { estate = utm_estate_holds loyalty = 60 }
+			estate_influence = { estate = utm_estate_holds influence = 40 }
+			NOT = { estate_influence = { estate = utm_estate_holds influence = 60 } }
+		}
+	}
+	local_development_cost = -0.075
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_holds_dev_loyal_4 = {
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = {
+		owner = {
+			has_estate = utm_estate_holds
+			estate_loyalty = { estate = utm_estate_holds loyalty = 60 }
+			estate_influence = { estate = utm_estate_holds influence = 60 }
+		}
+	}
+	local_development_cost = -0.1
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_holds_dev_disloyal_1 = {
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = {
+		owner = {
+			has_estate = utm_estate_holds
+			NOT = { estate_loyalty = { estate = utm_estate_holds loyalty = 30 } }
+			NOT = { estate_influence = { estate = utm_estate_holds influence = 20 } }
+		}
+	}
+	local_development_cost = 0.025
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_holds_dev_disloyal_2 = {
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = {
+		owner = {
+			has_estate = utm_estate_holds
+			NOT = { estate_loyalty = { estate = utm_estate_holds loyalty = 30 } }
+			estate_influence = { estate = utm_estate_holds influence = 20 }
+			NOT = { estate_influence = { estate = utm_estate_holds influence = 40 } }
+		}
+	}
+	local_development_cost = 0.05
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_holds_dev_disloyal_3 = {
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = {
+		owner = {
+			has_estate = utm_estate_holds
+			NOT = { estate_loyalty = { estate = utm_estate_holds loyalty = 30 } }
+			estate_influence = { estate = utm_estate_holds influence = 40 }
+			NOT = { estate_influence = { estate = utm_estate_holds influence = 60 } }
+		}
+	}
+	local_development_cost = 0.075
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_holds_dev_disloyal_4 = {
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = {
+		owner = {
+			has_estate = utm_estate_holds
+			NOT = { estate_loyalty = { estate = utm_estate_holds loyalty = 30 } }
+			estate_influence = { estate = utm_estate_holds influence = 60 }
+		}
+	}
+	local_development_cost = 0.1
+	on_activation = { }
+	on_deactivation = { }
+}

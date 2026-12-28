@@ -1,0 +1,23 @@
+# GENERE par docs/generer_underhill.py : Underhill, mission II des Missions of the King
+# Bonne action : rues ouvertes aux quatre halls
+utm_underhill_open_streets = {
+	holds_loyalty_modifier = 0.1
+	development_cost = -0.05
+}
+# Avidité : la couronne garde les portes et les péages
+utm_underhill_crown_tolls = {
+	holds_loyalty_modifier = -0.1
+	global_unrest = 1
+}
+# Hold voisin relié à Underhill (niveau 1 du monument)
+utm_underhill_linked_1 = {
+	local_development_cost = -0.05
+}
+# Hold voisin relié à Underhill (niveau 2 du monument)
+utm_underhill_linked_2 = {
+	local_development_cost = -0.1
+}
+# Hold voisin relié à Underhill (niveau 3 du monument)
+utm_underhill_linked_3 = {
+	local_development_cost = -0.2
+}

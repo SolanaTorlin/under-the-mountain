@@ -1,0 +1,567 @@
+# GENERE par docs/generer_restauration.py : menu de restauration des holds (repris de amld.39, mod Hold of Amldihr)
+namespace = utm
+
+country_event = {
+	id = utm.20
+	title = utm.20.t
+	desc = utm.20.d
+	picture = GREAT_BUILDING_eventPicture
+	is_triggered_only = yes
+
+	immediate = { hidden_effect = { set_country_flag = utm_bind_menu } }
+	option = {
+		name = utm.20.no
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = utm.20.haraz_orldhum
+		trigger = { 2868 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_haraz_orldhum_bound } }
+		set_country_flag = utm_haraz_orldhum_bound
+		2868 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 2868 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 2868 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		unlock_merc_company = { merc_company = merc_utm_lords_of_platinum }
+		country_event = { id = utm.21 }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.khugdihr
+		trigger = { 2863 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_khugdihr_bound } }
+		set_country_flag = utm_khugdihr_bound
+		2863 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 2863 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 2863 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_khugdihr_tt
+		set_country_flag = pashaine_burghers_loan_upgrade
+		unlock_merc_company = { merc_company = merc_utm_escann_free_company }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.mithradhum
+		trigger = { 4236 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_mithradhum_bound } }
+		set_country_flag = utm_mithradhum_bound
+		4236 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4236 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4236 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_mithradhum_tt
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.anumdihr
+		trigger = { 4097 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_anumdihr_bound } }
+		set_country_flag = utm_anumdihr_bound
+		4097 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4097 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4097 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		unlock_merc_company = { merc_company = merc_utm_griffon_knight }
+		country_event = { id = utm.22 }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.ovlad_lodhum
+		trigger = { 2973 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovlad_lodhum_bound } }
+		set_country_flag = utm_ovlad_lodhum_bound
+		2973 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 2973 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 2973 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_ovlad_lodhum_tt
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.verkal_skomdihr
+		trigger = { 4100 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_skomdihr_bound } }
+		set_country_flag = utm_verkal_skomdihr_bound
+		4100 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4100 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4100 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		4100 = { add_permanent_province_modifier = { name = utm_warded_door duration = -1 } }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.arg_ordstun
+		trigger = { 4093 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_arg_ordstun_bound } }
+		set_country_flag = utm_arg_ordstun_bound
+		4093 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4093 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4093 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_arg_ordstun_tt
+		add_years_of_income = 0.5
+		change_price = { trade_goods = gems key = utm_gems_price_control value = 0.5 duration = -1 }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.orlghelovar
+		trigger = { 4238 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_orlghelovar_bound } }
+		set_country_flag = utm_orlghelovar_bound
+		4238 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4238 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4238 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_orlghelovar_tt
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.gor_burad
+		trigger = { 4039 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gor_burad_bound } }
+		set_country_flag = utm_gor_burad_bound
+		4039 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4039 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4039 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		add_country_modifier = { name = utm_wave_of_innovation duration = 7300 }
+		mission_reward_artifice_points_10 = yes
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.shazstundihr
+		trigger = { 2942 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_shazstundihr_bound } }
+		set_country_flag = utm_shazstundihr_bound
+		2942 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 2942 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 2942 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_shazstundihr_tt
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.ovdal_tungr
+		trigger = { 526 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovdal_tungr_bound } }
+		set_country_flag = utm_ovdal_tungr_bound
+		526 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 526 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 526 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_ovdal_tungr_tt
+		if = { limit = { F23 = { is_subject_of = ROOT } }
+			custom_tooltip = utm_resto_ovdal_harbour_tt
+			hidden_effect = { create_subject = { subject_type = utm_fleet_harbour subject = F23 } F23 = { set_country_flag = utm_is_fleet_harbour } }
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.orlazam_az_dihr
+		trigger = { 4147 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_orlazam_az_dihr_bound } }
+		set_country_flag = utm_orlazam_az_dihr_bound
+		4147 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4147 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4147 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		unlock_merc_company = { merc_company = merc_utm_ramsteel_company }
+		capital_scope = { add_province_triggered_modifier = utm_ramsteel_stables }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.er_natvir
+		trigger = { 2931 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_er_natvir_bound } }
+		set_country_flag = utm_er_natvir_bound
+		2931 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 2931 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 2931 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_er_natvir_tt
+		set_country_flag = rail_repair_knowledge
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.verkal_kozenad
+		trigger = { 4056 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_kozenad_bound } }
+		set_country_flag = utm_verkal_kozenad_bound
+		4056 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4056 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4056 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_verkal_kozenad_tt
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.hul_jorkad
+		trigger = { 2963 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_hul_jorkad_bound } }
+		set_country_flag = utm_hul_jorkad_bound
+		2963 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 2963 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 2963 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_hul_jorkad_tt
+		set_country_flag = allow_jorkad_dam_building
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.verkal_gulan
+		trigger = { 2914 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_gulan_bound } }
+		set_country_flag = utm_verkal_gulan_bound
+		2914 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 2914 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 2914 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		add_years_of_income = 1.0
+		unlock_estate_privilege = { estate_privilege = estate_burghers_control_over_the_mint }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.gor_ozumbrog
+		trigger = { 4218 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gor_ozumbrog_bound } }
+		set_country_flag = utm_gor_ozumbrog_bound
+		4218 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4218 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4218 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		country_event = { id = utm.23 }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.ovlad_kanzad
+		trigger = { 4247 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovlad_kanzad_bound } }
+		set_country_flag = utm_ovlad_kanzad_bound
+		4247 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4247 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4247 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		unlock_merc_company = { merc_company = merc_utm_kanzad_cannons }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.grozumdihr
+		trigger = { 4265 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_grozumdihr_bound } }
+		set_country_flag = utm_grozumdihr_bound
+		4265 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4265 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4265 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_grozumdihr_tt
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.ovlad_az_an
+		trigger = { 4284 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovlad_az_an_bound } }
+		set_country_flag = utm_ovlad_az_an_bound
+		4284 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4284 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4284 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		add_country_modifier = { name = utm_artifact_keepers duration = -1 }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.dur_vazhatun
+		trigger = { 4020 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_dur_vazhatun_bound } }
+		set_country_flag = utm_dur_vazhatun_bound
+		4020 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4020 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4020 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_dur_vazhatun_tt
+		change_innovativeness = 5
+		set_country_flag = remove_dip_from_regulations
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.krakdhumvror
+		trigger = { 4208 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_krakdhumvror_bound } }
+		set_country_flag = utm_krakdhumvror_bound
+		4208 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4208 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4208 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_krakdhumvror_tt
+		set_country_flag = remove_decay_from_battlemages
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.gor_vazumbrog
+		trigger = { 4217 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gor_vazumbrog_bound } }
+		set_country_flag = utm_gor_vazumbrog_bound
+		4217 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4217 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4217 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_gor_vazumbrog_tt
+		4217 = { samurai_infantry = ROOT samurai_infantry = ROOT samurai_infantry = ROOT samurai_infantry = ROOT samurai_infantry = ROOT }
+		add_country_modifier = { name = utm_titanium_golems duration = -1 }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.hehodovar
+		trigger = { 4078 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_hehodovar_bound } }
+		set_country_flag = utm_hehodovar_bound
+		4078 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4078 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4078 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_hehodovar_tt
+		set_country_flag = remnant_dig
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.seghdihr
+		trigger = { 4124 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_seghdihr_bound } }
+		set_country_flag = utm_seghdihr_bound
+		4124 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4124 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4124 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_seghdihr_tt
+		unlock_merc_company = { merc_company = merc_utm_bulwari_free_company }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.hul_az_krakazol
+		trigger = { 4266 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_hul_az_krakazol_bound } }
+		set_country_flag = utm_hul_az_krakazol_bound
+		4266 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4266 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4266 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		add_country_modifier = { name = utm_grand_beer_hall duration = -1 }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.tuwad_dhumankon
+		trigger = { 4350 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_tuwad_dhumankon_bound } }
+		set_country_flag = utm_tuwad_dhumankon_bound
+		4350 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4350 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4350 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		serpents_vale_region = {
+			limit = { NOT = { has_terrain = dwarven_road } }
+			add_permanent_province_modifier = { name = utm_new_techniques duration = -1 }
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.gronstunad
+		trigger = { 4311 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gronstunad_bound } }
+		set_country_flag = utm_gronstunad_bound
+		4311 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4311 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4311 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		custom_tooltip = utm_resto_gronstunad_tt
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.20.verkal_dromak
+		trigger = { 4323 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_dromak_bound } }
+		set_country_flag = utm_verkal_dromak_bound
+		4323 = { set_province_flag = utm_hold_bound }
+		custom_tooltip = utm_bind_no_restore_tt
+		if = { limit = { 4323 = { NOT = { owned_by = ROOT } owner = { OR = { historical_rival_with = ROOT ROOT = { historical_rival_with = PREV } } } } }
+			custom_tooltip = utm_bind_rival_tt
+			hidden_effect = { 4323 = { owner = { remove_historical_rival = ROOT ROOT = { remove_historical_rival = PREV } } } }
+		}
+		change_mana = { amount = 200 }
+		ai_chance = { factor = 0 }
+	}
+	after = { hidden_effect = { clr_country_flag = utm_bind_menu } }
+}
+
+# v0.99.6 : au chargement, les holds liés avant la règle reçoivent la marque permanente (caché)
+country_event = {
+	id = utm.24
+	title = utm.20.t
+	desc = utm.20.d
+	picture = GREAT_BUILDING_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_country_flag = utm_under_mountain }
+	immediate = {
+		if = { limit = { has_country_flag = utm_haraz_orldhum_bound } 2868 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_khugdihr_bound } 2863 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_mithradhum_bound } 4236 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_anumdihr_bound } 4097 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_ovlad_lodhum_bound } 2973 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_verkal_skomdihr_bound } 4100 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_arg_ordstun_bound } 4093 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_orlghelovar_bound } 4238 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_gor_burad_bound } 4039 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_shazstundihr_bound } 2942 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_ovdal_tungr_bound } 526 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_orlazam_az_dihr_bound } 4147 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_er_natvir_bound } 2931 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_verkal_kozenad_bound } 4056 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_hul_jorkad_bound } 2963 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_verkal_gulan_bound } 2914 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_gor_ozumbrog_bound } 4218 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_ovlad_kanzad_bound } 4247 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_grozumdihr_bound } 4265 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_ovlad_az_an_bound } 4284 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_dur_vazhatun_bound } 4020 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_krakdhumvror_bound } 4208 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_gor_vazumbrog_bound } 4217 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_hehodovar_bound } 4078 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_seghdihr_bound } 4124 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_hul_az_krakazol_bound } 4266 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_tuwad_dhumankon_bound } 4350 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_gronstunad_bound } 4311 = { set_province_flag = utm_hold_bound } }
+		if = { limit = { has_country_flag = utm_verkal_dromak_bound } 4323 = { set_province_flag = utm_hold_bound } }
+	}
+	option = { name = utm.20.no }
+}
+
+# Haraz Orldhum : les marchés aux esclaves (amld.8)
+country_event = {
+	id = utm.21
+	goto = 2868   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm.21.t
+	desc = utm.21.d
+	picture = ORC_WITH_AXE_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm.21.a
+		2868 = {
+			change_trade_goods = slaves
+			if = { limit = { NOT = { has_building = tradecompany } } add_building = tradecompany }
+		}
+	}
+	option = {
+		name = utm.21.b
+		large_increase_of_orcish_tolerance_effect = yes
+		large_increase_of_goblin_tolerance_effect = yes
+	}
+	option = {
+		name = utm.21.c
+		add_treasury = 500
+	}
+}
+
+# Marrhold ou Anumdihr (amld.10)
+country_event = {
+	id = utm.22
+	goto = 4097   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm.22.t
+	desc = utm.22.d
+	picture = SIEGE_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm.22.a
+		trigger = { B36 = { is_subject_of = ROOT } }
+		B36 = {
+			override_country_name = anumdihr
+			change_country_color = { color = { 128 128 128 } }
+			change_culture = ruby_dwarf
+			change_religion = ROOT
+			change_primary_culture = ruby_dwarf
+			remove_heir = { allow_new_heir = no }
+			remove_consort = yes
+			clear_racial_administration = yes
+			clear_racial_military = yes
+			add_country_modifier = { name = dwarven_administration duration = -1 hidden = yes }
+			reset_racial_military_via_administration = yes
+			change_technology_group = tech_dwarven
+			change_graphical_culture = westerngfx
+			apply_sprite_pack = group_dwarves_sprite_pack
+			define_ruler = { dynasty = ROOT religion = ROOT adm = 4 dip = 3 mil = 5 age = 20 }
+			hidden_effect = {
+				update_ruler_racial_flag = yes
+				update_heir_racial_flag = yes
+				update_consort_racial_flag = yes
+				remove_heir = { allow_new_heir = no }
+			}
+			4097 = {
+				change_culture = ruby_dwarf
+				change_religion = ROOT
+				change_province_name = "Anumdihr"
+			}
+		}
+	}
+	option = {
+		name = utm.22.b
+		trigger = { NOT = { B36 = { is_subject_of = ROOT } } }
+		4097 = {
+			change_culture = ruby_dwarf
+			change_religion = ROOT
+			change_province_name = "Anumdihr"
+		}
+	}
+	option = {
+		name = utm.22.c
+		# v1.00.4 : la tolérance humaine est souvent déjà « Integrated » : à la place, les deux peuples se mélangent
+		custom_tooltip = utm.22.c_tt
+		4097 = { add_dwarven_minority_size_effect = yes }
+		capital_scope = { add_human_minority_size_effect = yes }
+		random_owned_province = {
+			limit = { NOT = { is_capital = yes } culture_group = ROOT has_terrain = dwarven_hold }
+			add_human_minority_size_effect = yes
+		}
+	}
+}
+
+# Gor Ozumbrog : spécialisation du hold (amld.21)
+country_event = {
+	id = utm.23
+	goto = 4218   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm.23.t
+	desc = utm.23.d
+	picture = TRADEGOODS_eventPicture
+	is_triggered_only = yes
+
+	option = { name = utm.23.a 4218 = { change_trade_goods = gems } }
+	option = { name = utm.23.b 4218 = { change_trade_goods = iron } }
+	option = { name = utm.23.c 4218 = { change_trade_goods = fungi } }
+	option = { name = utm.23.d }
+}

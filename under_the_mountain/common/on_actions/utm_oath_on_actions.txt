@@ -1,0 +1,8 @@
+# GENERE par docs/generer_serments.py : serments des Holds
+on_province_owner_change = {
+	events = { utm_oath.3 utm_oath.6 }
+}
+# Nouveau sujet (vassal cree, Restore a Hold...) : ROOT = le suzerain
+on_dependency_gained = {
+	events = { utm_oath.7 }
+}

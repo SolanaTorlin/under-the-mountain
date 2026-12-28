@@ -1,0 +1,273 @@
+# GENERE par docs/generer_restore.py : la nation d'un hold restaure prend notre gouvernement, notre technologie et autant d'idees que nous
+
+utm_restore_count_ideas = {
+	set_variable = { which = utm_ideas_left value = 0 }
+	if = { limit = { DA_Alchemy_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { DA_Alchemy_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { DA_Alchemy_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { DA_Alchemy_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { DA_Alchemy_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { DA_Alchemy_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { DA_Alchemy_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { DA_Arcane_arts_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { DA_Arcane_arts_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { DA_Arcane_arts_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { DA_Arcane_arts_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { DA_Arcane_arts_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { DA_Arcane_arts_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { DA_Arcane_arts_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { DA_Mechanics_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { DA_Mechanics_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { DA_Mechanics_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { DA_Mechanics_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { DA_Mechanics_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { DA_Mechanics_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { DA_Mechanics_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { DA_Medicine_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { DA_Medicine_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { DA_Medicine_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { DA_Medicine_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { DA_Medicine_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { DA_Medicine_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { DA_Medicine_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { DA_Metallurgy_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { DA_Metallurgy_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { DA_Metallurgy_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { DA_Metallurgy_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { DA_Metallurgy_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { DA_Metallurgy_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { DA_Metallurgy_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { administrative_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { administrative_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { administrative_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { administrative_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { administrative_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { administrative_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { administrative_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { aristocracy_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { aristocracy_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { aristocracy_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { aristocracy_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { aristocracy_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { aristocracy_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { aristocracy_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { court_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { court_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { court_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { court_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { court_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { court_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { court_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { defensive_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { defensive_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { defensive_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { defensive_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { defensive_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { defensive_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { defensive_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { dezentra0 = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { dezentra0 = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { dezentra0 = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { dezentra0 = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { dezentra0 = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { dezentra0 = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { dezentra0 = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { diplomatic_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { diplomatic_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { diplomatic_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { diplomatic_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { diplomatic_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { diplomatic_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { diplomatic_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { economic_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { economic_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { economic_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { economic_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { economic_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { economic_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { economic_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { expansion_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { expansion_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { expansion_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { expansion_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { expansion_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { expansion_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { expansion_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { exploration_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { exploration_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { exploration_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { exploration_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { exploration_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { exploration_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { exploration_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { fire0 = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { fire0 = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { fire0 = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { fire0 = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { fire0 = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { fire0 = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { fire0 = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { horde_gov_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { horde_gov_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { horde_gov_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { horde_gov_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { horde_gov_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { horde_gov_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { horde_gov_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { humanist_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { humanist_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { humanist_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { humanist_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { humanist_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { humanist_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { humanist_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { indigenous_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { indigenous_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { indigenous_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { indigenous_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { indigenous_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { indigenous_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { indigenous_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { influence_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { influence_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { influence_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { influence_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { influence_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { influence_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { influence_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { infrastructure_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { infrastructure_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { infrastructure_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { infrastructure_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { infrastructure_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { infrastructure_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { infrastructure_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { innovativeness_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { innovativeness_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { innovativeness_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { innovativeness_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { innovativeness_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { innovativeness_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { innovativeness_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { maritime_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { maritime_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { maritime_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { maritime_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { maritime_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { maritime_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { maritime_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { mercenary0 = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { mercenary0 = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { mercenary0 = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { mercenary0 = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { mercenary0 = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { mercenary0 = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { mercenary0 = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { mercenary_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { mercenary_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { mercenary_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { mercenary_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { mercenary_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { mercenary_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { mercenary_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { naval_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { naval_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { naval_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { naval_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { naval_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { naval_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { naval_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { offensive_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { offensive_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { offensive_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { offensive_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { offensive_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { offensive_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { offensive_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { plutocracy_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { plutocracy_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { plutocracy_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { plutocracy_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { plutocracy_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { plutocracy_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { plutocracy_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { quality_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { quality_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { quality_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { quality_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { quality_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { quality_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { quality_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { quantity_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { quantity_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { quantity_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { quantity_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { quantity_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { quantity_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { quantity_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { religious_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { religious_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { religious_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { religious_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { religious_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { religious_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { religious_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { shock0 = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { shock0 = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { shock0 = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { shock0 = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { shock0 = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { shock0 = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { shock0 = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { spy_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { spy_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { spy_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { spy_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { spy_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { spy_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { spy_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { stehendesheer0 = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { stehendesheer0 = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { stehendesheer0 = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { stehendesheer0 = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { stehendesheer0 = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { stehendesheer0 = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { stehendesheer0 = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { theocracy_gov_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { theocracy_gov_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { theocracy_gov_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { theocracy_gov_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { theocracy_gov_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { theocracy_gov_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { theocracy_gov_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { trade_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { trade_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { trade_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { trade_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { trade_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { trade_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { utm_deep_road_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { utm_deep_road_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { utm_deep_road_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { utm_deep_road_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { utm_deep_road_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { utm_deep_road_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { utm_deep_road_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { utm_delving_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { utm_delving_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { utm_delving_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { utm_delving_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { utm_delving_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { utm_delving_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { utm_delving_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { utm_hold_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { utm_hold_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { utm_hold_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { utm_hold_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { utm_hold_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { utm_hold_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { utm_hold_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { utm_kinship_ideas = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { utm_kinship_ideas = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { utm_kinship_ideas = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { utm_kinship_ideas = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { utm_kinship_ideas = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { utm_kinship_ideas = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { utm_kinship_ideas = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+	if = { limit = { zentra0 = 7 } change_variable = { which = utm_ideas_left value = 7 } } else_if = { limit = { zentra0 = 6 } change_variable = { which = utm_ideas_left value = 6 } } else_if = { limit = { zentra0 = 5 } change_variable = { which = utm_ideas_left value = 5 } } else_if = { limit = { zentra0 = 4 } change_variable = { which = utm_ideas_left value = 4 } } else_if = { limit = { zentra0 = 3 } change_variable = { which = utm_ideas_left value = 3 } } else_if = { limit = { zentra0 = 2 } change_variable = { which = utm_ideas_left value = 2 } } else_if = { limit = { zentra0 = 1 } change_variable = { which = utm_ideas_left value = 1 } }
+}
+
+utm_restore_next_idea_administrative_ideas = {
+	if = { limit = { NOT = { has_idea = administrative_council } } add_idea = administrative_council }
+	else_if = { limit = { NOT = { has_idea = local_rule } } add_idea = local_rule }
+	else_if = { limit = { NOT = { has_idea = adaptability } } add_idea = adaptability }
+	else_if = { limit = { NOT = { has_idea = cultural_regulations } } add_idea = cultural_regulations }
+	else_if = { limit = { NOT = { has_idea = stable_government } } add_idea = stable_government }
+	else_if = { limit = { NOT = { has_idea = centralization } } add_idea = centralization }
+	else_if = { limit = { NOT = { has_idea = civil_servants } } add_idea = civil_servants }
+}
+
+utm_restore_next_idea_economic_ideas = {
+	if = { limit = { NOT = { has_idea = bureaucracy } } add_idea = bureaucracy }
+	else_if = { limit = { NOT = { has_idea = national_bank } } add_idea = national_bank }
+	else_if = { limit = { NOT = { has_idea = merchant_passes } } add_idea = merchant_passes }
+	else_if = { limit = { NOT = { has_idea = efficient_mining } } add_idea = efficient_mining }
+	else_if = { limit = { NOT = { has_idea = debt_and_loans } } add_idea = debt_and_loans }
+	else_if = { limit = { NOT = { has_idea = nationalistic_enthusiasm } } add_idea = nationalistic_enthusiasm }
+	else_if = { limit = { NOT = { has_idea = smithian_economics } } add_idea = smithian_economics }
+}
+
+utm_restore_next_idea_expansion_ideas = {
+	if = { limit = { NOT = { has_idea = additional_colonists } } add_idea = additional_colonists }
+	else_if = { limit = { NOT = { has_idea = additional_merchants } } add_idea = additional_merchants }
+	else_if = { limit = { NOT = { has_idea = faster_colonists } } add_idea = faster_colonists }
+	else_if = { limit = { NOT = { has_idea = vice_roys } } add_idea = vice_roys }
+	else_if = { limit = { NOT = { has_idea = additional_diplomats } } add_idea = additional_diplomats }
+	else_if = { limit = { NOT = { has_idea = general_colonization_law } } add_idea = general_colonization_law }
+	else_if = { limit = { NOT = { has_idea = competetive_merchants } } add_idea = competetive_merchants }
+}
+
+utm_restore_next_idea_humanist_ideas = {
+	if = { limit = { NOT = { has_idea = local_traditions } } add_idea = local_traditions }
+	else_if = { limit = { NOT = { has_idea = indirect_rule } } add_idea = indirect_rule }
+	else_if = { limit = { NOT = { has_idea = ecumenism } } add_idea = ecumenism }
+	else_if = { limit = { NOT = { has_idea = cultural_ties } } add_idea = cultural_ties }
+	else_if = { limit = { NOT = { has_idea = humanist_tolerance } } add_idea = humanist_tolerance }
+	else_if = { limit = { NOT = { has_idea = benevolence } } add_idea = benevolence }
+	else_if = { limit = { NOT = { has_idea = tolerance_idea } } add_idea = tolerance_idea }
+}
+
+utm_restore_next_idea_innovativeness_ideas = {
+	if = { limit = { NOT = { has_idea = patron_of_art } } add_idea = patron_of_art }
+	else_if = { limit = { NOT = { has_idea = empiricism } } add_idea = empiricism }
+	else_if = { limit = { NOT = { has_idea = scientific_revolution } } add_idea = scientific_revolution }
+	else_if = { limit = { NOT = { has_idea = dynamic_court } } add_idea = dynamic_court }
+	else_if = { limit = { NOT = { has_idea = print_culture } } add_idea = print_culture }
+	else_if = { limit = { NOT = { has_idea = optimism } } add_idea = optimism }
+	else_if = { limit = { NOT = { has_idea = expanded_policies } } add_idea = expanded_policies }
+}
+
+utm_restore_next_idea_religious_ideas = {
+	if = { limit = { NOT = { has_idea = missionary_schools } } add_idea = missionary_schools }
+	else_if = { limit = { NOT = { has_idea = church_attendance_duty } } add_idea = church_attendance_duty }
+	else_if = { limit = { NOT = { has_idea = divine_supremacy } } add_idea = divine_supremacy }
+	else_if = { limit = { NOT = { has_idea = devoutness } } add_idea = devoutness }
+	else_if = { limit = { NOT = { has_idea = inquisition } } add_idea = inquisition }
+	else_if = { limit = { NOT = { has_idea = religious_tradition } } add_idea = religious_tradition }
+	else_if = { limit = { NOT = { has_idea = deus_vult } } add_idea = deus_vult }
+}
+
+utm_restore_next_idea_infrastructure_ideas = {
+	if = { limit = { NOT = { has_idea = state_efficiency } } add_idea = state_efficiency }
+	else_if = { limit = { NOT = { has_idea = organised_construction } } add_idea = organised_construction }
+	else_if = { limit = { NOT = { has_idea = efficient_construction_plans } } add_idea = efficient_construction_plans }
+	else_if = { limit = { NOT = { has_idea = expanded_infrastructure_network } } add_idea = expanded_infrastructure_network }
+	else_if = { limit = { NOT = { has_idea = administrative_efficiency_idea } } add_idea = administrative_efficiency_idea }
+	else_if = { limit = { NOT = { has_idea = fort_logistics } } add_idea = fort_logistics }
+	else_if = { limit = { NOT = { has_idea = regulation_bureau } } add_idea = regulation_bureau }
+}
+
+utm_restore_next_idea_diplomatic_ideas = {
+	if = { limit = { NOT = { has_idea = grand_banquets } } add_idea = grand_banquets }
+	else_if = { limit = { NOT = { has_idea = foreign_embassies } } add_idea = foreign_embassies }
+	else_if = { limit = { NOT = { has_idea = cabinet } } add_idea = cabinet }
+	else_if = { limit = { NOT = { has_idea = benign_diplomats } } add_idea = benign_diplomats }
+	else_if = { limit = { NOT = { has_idea = experienced_diplomats } } add_idea = experienced_diplomats }
+	else_if = { limit = { NOT = { has_idea = flexible_negotiation } } add_idea = flexible_negotiation }
+	else_if = { limit = { NOT = { has_idea = diplomatic_corps } } add_idea = diplomatic_corps }
+}
+
+utm_restore_next_idea_influence_ideas = {
+	if = { limit = { NOT = { has_idea = tribute_system } } add_idea = tribute_system }
+	else_if = { limit = { NOT = { has_idea = additional_loyalist_recruitment } } add_idea = additional_loyalist_recruitment }
+	else_if = { limit = { NOT = { has_idea = integrated_elites } } add_idea = integrated_elites }
+	else_if = { limit = { NOT = { has_idea = buffer_states } } add_idea = buffer_states }
+	else_if = { limit = { NOT = { has_idea = diplomatic_influence } } add_idea = diplomatic_influence }
+	else_if = { limit = { NOT = { has_idea = postal_service } } add_idea = postal_service }
+	else_if = { limit = { NOT = { has_idea = marcher_lords } } add_idea = marcher_lords }
+}
+
+utm_restore_next_idea_spy_ideas = {
+	if = { limit = { NOT = { has_idea = claim_fabrication } } add_idea = claim_fabrication }
+	else_if = { limit = { NOT = { has_idea = state_propaganda } } add_idea = state_propaganda }
+	else_if = { limit = { NOT = { has_idea = efficient_spies } } add_idea = efficient_spies }
+	else_if = { limit = { NOT = { has_idea = agent_training } } add_idea = agent_training }
+	else_if = { limit = { NOT = { has_idea = vetting } } add_idea = vetting }
+	else_if = { limit = { NOT = { has_idea = privateers } } add_idea = privateers }
+	else_if = { limit = { NOT = { has_idea = blackmailing } } add_idea = blackmailing }
+}
+
+utm_restore_next_idea_trade_ideas = {
+	if = { limit = { NOT = { has_idea = shrewd_commerce_practise } } add_idea = shrewd_commerce_practise }
+	else_if = { limit = { NOT = { has_idea = merchant_adventures } } add_idea = merchant_adventures }
+	else_if = { limit = { NOT = { has_idea = national_trade_policy } } add_idea = national_trade_policy }
+	else_if = { limit = { NOT = { has_idea = overseas_merchants } } add_idea = overseas_merchants }
+	else_if = { limit = { NOT = { has_idea = trade_manipulation } } add_idea = trade_manipulation }
+	else_if = { limit = { NOT = { has_idea = fast_negotiations } } add_idea = fast_negotiations }
+}
+
+utm_restore_next_idea_court_ideas = {
+	if = { limit = { NOT = { has_idea = long_echo } } add_idea = long_echo }
+	else_if = { limit = { NOT = { has_idea = recognize_hierarchy } } add_idea = recognize_hierarchy }
+	else_if = { limit = { NOT = { has_idea = welcoming_ceremonies } } add_idea = welcoming_ceremonies }
+	else_if = { limit = { NOT = { has_idea = tranquil_coordination } } add_idea = tranquil_coordination }
+	else_if = { limit = { NOT = { has_idea = respected_authority } } add_idea = respected_authority }
+	else_if = { limit = { NOT = { has_idea = palace_of_splendor } } add_idea = palace_of_splendor }
+	else_if = { limit = { NOT = { has_idea = court_embassies } } add_idea = court_embassies }
+}
+
+utm_restore_next_idea_offensive_ideas = {
+	if = { limit = { NOT = { has_idea = bayonet_leaders } } add_idea = bayonet_leaders }
+	else_if = { limit = { NOT = { has_idea = national_conscripts } } add_idea = national_conscripts }
+	else_if = { limit = { NOT = { has_idea = superior_firepower } } add_idea = superior_firepower }
+	else_if = { limit = { NOT = { has_idea = glorious_arms } } add_idea = glorious_arms }
+	else_if = { limit = { NOT = { has_idea = engineer_corps } } add_idea = engineer_corps }
+	else_if = { limit = { NOT = { has_idea = grand_army } } add_idea = grand_army }
+	else_if = { limit = { NOT = { has_idea = napoleonic_warfare } } add_idea = napoleonic_warfare }
+}
+
+utm_restore_next_idea_defensive_ideas = {
+	if = { limit = { NOT = { has_idea = battlefield_commisions } } add_idea = battlefield_commisions }
+	else_if = { limit = { NOT = { has_idea = military_drill } } add_idea = military_drill }
+	else_if = { limit = { NOT = { has_idea = improved_manuever } } add_idea = improved_manuever }
+	else_if = { limit = { NOT = { has_idea = regimental_system } } add_idea = regimental_system }
+	else_if = { limit = { NOT = { has_idea = defensive_mentality } } add_idea = defensive_mentality }
+	else_if = { limit = { NOT = { has_idea = supply_trains } } add_idea = supply_trains }
+	else_if = { limit = { NOT = { has_idea = improved_foraging } } add_idea = improved_foraging }
+}
+
+utm_restore_next_idea_quality_ideas = {
+	if = { limit = { NOT = { has_idea = private_to_marshal } } add_idea = private_to_marshal }
+	else_if = { limit = { NOT = { has_idea = quality_education } } add_idea = quality_education }
+	else_if = { limit = { NOT = { has_idea = finest_of_horses } } add_idea = finest_of_horses }
+	else_if = { limit = { NOT = { has_idea = escort_ships } } add_idea = escort_ships }
+	else_if = { limit = { NOT = { has_idea = naval_drill } } add_idea = naval_drill }
+	else_if = { limit = { NOT = { has_idea = copper_bottoms } } add_idea = copper_bottoms }
+	else_if = { limit = { NOT = { has_idea = massed_battery } } add_idea = massed_battery }
+}
+
+utm_restore_next_idea_quantity_ideas = {
+	if = { limit = { NOT = { has_idea = mass_army } } add_idea = mass_army }
+	else_if = { limit = { NOT = { has_idea = the_young_can_serve } } add_idea = the_young_can_serve }
+	else_if = { limit = { NOT = { has_idea = enforced_service } } add_idea = enforced_service }
+	else_if = { limit = { NOT = { has_idea = camp_followers } } add_idea = camp_followers }
+	else_if = { limit = { NOT = { has_idea = reinforcement_drafts } } add_idea = reinforcement_drafts }
+	else_if = { limit = { NOT = { has_idea = the_old_and_infirm } } add_idea = the_old_and_infirm }
+	else_if = { limit = { NOT = { has_idea = expanded_supply_trains } } add_idea = expanded_supply_trains }
+}
+
+utm_restore_next_idea_mercenary_ideas = {
+	if = { limit = { NOT = { has_idea = organised_mercenary_payment } } add_idea = organised_mercenary_payment }
+	else_if = { limit = { NOT = { has_idea = war_council } } add_idea = war_council }
+	else_if = { limit = { NOT = { has_idea = expanded_contracts } } add_idea = expanded_contracts }
+	else_if = { limit = { NOT = { has_idea = nation_of_war } } add_idea = nation_of_war }
+	else_if = { limit = { NOT = { has_idea = benefits_for_mercenaries } } add_idea = benefits_for_mercenaries }
+	else_if = { limit = { NOT = { has_idea = seasoned_veterans } } add_idea = seasoned_veterans }
+	else_if = { limit = { NOT = { has_idea = organised_mercenary_recruitment } } add_idea = organised_mercenary_recruitment }
+}
+
+utm_restore_add_one_idea = {
+	if = { limit = { has_idea_group = administrative_ideas NOT = { full_idea_group = administrative_ideas } } utm_restore_next_idea_administrative_ideas = yes }
+	else_if = { limit = { has_idea_group = economic_ideas NOT = { full_idea_group = economic_ideas } } utm_restore_next_idea_economic_ideas = yes }
+	else_if = { limit = { has_idea_group = expansion_ideas NOT = { full_idea_group = expansion_ideas } } utm_restore_next_idea_expansion_ideas = yes }
+	else_if = { limit = { has_idea_group = humanist_ideas NOT = { full_idea_group = humanist_ideas } } utm_restore_next_idea_humanist_ideas = yes }
+	else_if = { limit = { has_idea_group = innovativeness_ideas NOT = { full_idea_group = innovativeness_ideas } } utm_restore_next_idea_innovativeness_ideas = yes }
+	else_if = { limit = { has_idea_group = religious_ideas NOT = { full_idea_group = religious_ideas } } utm_restore_next_idea_religious_ideas = yes }
+	else_if = { limit = { has_idea_group = infrastructure_ideas NOT = { full_idea_group = infrastructure_ideas } } utm_restore_next_idea_infrastructure_ideas = yes }
+	else_if = { limit = { has_idea_group = diplomatic_ideas NOT = { full_idea_group = diplomatic_ideas } } utm_restore_next_idea_diplomatic_ideas = yes }
+	else_if = { limit = { has_idea_group = influence_ideas NOT = { full_idea_group = influence_ideas } } utm_restore_next_idea_influence_ideas = yes }
+	else_if = { limit = { has_idea_group = spy_ideas NOT = { full_idea_group = spy_ideas } } utm_restore_next_idea_spy_ideas = yes }
+	else_if = { limit = { has_idea_group = trade_ideas NOT = { full_idea_group = trade_ideas } } utm_restore_next_idea_trade_ideas = yes }
+	else_if = { limit = { has_idea_group = court_ideas NOT = { full_idea_group = court_ideas } } utm_restore_next_idea_court_ideas = yes }
+	else_if = { limit = { has_idea_group = offensive_ideas NOT = { full_idea_group = offensive_ideas } } utm_restore_next_idea_offensive_ideas = yes }
+	else_if = { limit = { has_idea_group = defensive_ideas NOT = { full_idea_group = defensive_ideas } } utm_restore_next_idea_defensive_ideas = yes }
+	else_if = { limit = { has_idea_group = quality_ideas NOT = { full_idea_group = quality_ideas } } utm_restore_next_idea_quality_ideas = yes }
+	else_if = { limit = { has_idea_group = quantity_ideas NOT = { full_idea_group = quantity_ideas } } utm_restore_next_idea_quantity_ideas = yes }
+	else_if = { limit = { has_idea_group = mercenary_ideas NOT = { full_idea_group = mercenary_ideas } } utm_restore_next_idea_mercenary_ideas = yes }
+	else = {
+		random_list = {
+			10 = { trigger = { NOT = { has_idea_group = administrative_ideas } } add_idea_group = administrative_ideas utm_restore_next_idea_administrative_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = economic_ideas } } add_idea_group = economic_ideas utm_restore_next_idea_economic_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = expansion_ideas } } add_idea_group = expansion_ideas utm_restore_next_idea_expansion_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = humanist_ideas } } add_idea_group = humanist_ideas utm_restore_next_idea_humanist_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = innovativeness_ideas } } add_idea_group = innovativeness_ideas utm_restore_next_idea_innovativeness_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = religious_ideas } } add_idea_group = religious_ideas utm_restore_next_idea_religious_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = infrastructure_ideas } } add_idea_group = infrastructure_ideas utm_restore_next_idea_infrastructure_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = diplomatic_ideas } } add_idea_group = diplomatic_ideas utm_restore_next_idea_diplomatic_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = influence_ideas } } add_idea_group = influence_ideas utm_restore_next_idea_influence_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = spy_ideas } } add_idea_group = spy_ideas utm_restore_next_idea_spy_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = trade_ideas } } add_idea_group = trade_ideas utm_restore_next_idea_trade_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = court_ideas } } add_idea_group = court_ideas utm_restore_next_idea_court_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = offensive_ideas } } add_idea_group = offensive_ideas utm_restore_next_idea_offensive_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = defensive_ideas } } add_idea_group = defensive_ideas utm_restore_next_idea_defensive_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = quality_ideas } } add_idea_group = quality_ideas utm_restore_next_idea_quality_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = quantity_ideas } } add_idea_group = quantity_ideas utm_restore_next_idea_quantity_ideas = yes }
+			10 = { trigger = { NOT = { has_idea_group = mercenary_ideas } } add_idea_group = mercenary_ideas utm_restore_next_idea_mercenary_ideas = yes }
+		}
+	}
+}
+
+utm_restore_align_released = {
+	event_target:utm_released_hold = {
+		if = { limit = { ROOT = { government = monarchy } } change_government = monarchy add_government_reform = dwarovar_dwarven_clan_reform }
+		else_if = { limit = { ROOT = { government = republic } } change_government = republic add_government_reform = dwarovar_elected_clans_reform }
+		else_if = { limit = { ROOT = { government = theocracy } } change_government = theocracy add_government_reform = leading_clergy_reform }
+		else_if = { limit = { ROOT = { government = tribal } } change_government = tribal }
+	}
+	while = { limit = { event_target:utm_released_hold = { NOT = { adm_tech = ROOT } } } event_target:utm_released_hold = { add_adm_tech = 1 } }
+	while = { limit = { event_target:utm_released_hold = { NOT = { dip_tech = ROOT } } } event_target:utm_released_hold = { add_dip_tech = 1 } }
+	while = { limit = { event_target:utm_released_hold = { NOT = { mil_tech = ROOT } } } event_target:utm_released_hold = { add_mil_tech = 1 } }
+	utm_restore_count_ideas = yes
+	while = {
+		limit = { check_variable = { which = utm_ideas_left value = 1 } }
+		event_target:utm_released_hold = { utm_restore_add_one_idea = yes }
+		change_variable = { which = utm_ideas_left value = -1 }
+	}
+}

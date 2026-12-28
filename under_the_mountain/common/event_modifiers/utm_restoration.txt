@@ -1,0 +1,32 @@
+# GENERE par docs/generer_restauration.py : recompenses de restauration des holds
+
+
+
+utm_warded_door = {
+	local_defensiveness = 0.5
+	local_defender_dice_roll_bonus = 1
+}
+
+utm_wave_of_innovation = {
+	technology_cost = -0.1
+}
+
+utm_grand_beer_hall = {
+	global_unrest = -1
+	war_exhaustion = -0.02
+}
+
+utm_new_techniques = {
+	trade_goods_size_modifier = 0.25
+}
+
+utm_titanium_golems = {
+	shock_damage_received = -0.1
+	fire_damage_received = -0.1
+	is_samurai_modifier = yes
+}
+
+utm_artifact_keepers = {
+	mages_loyalty_modifier = 0.1
+	technology_cost = -0.02
+}

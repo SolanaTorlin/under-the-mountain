@@ -1,0 +1,11 @@
+﻿l_english:
+ utm_coup.1.a:0 "The halls are lost to us."
+ utm_coup.1.a.tt:0 "§RAll our dwarven vassals become independent.§!\n§REvery hold we own, except our capital, is released as a free nation.§!"
+ utm_coup.1.d:0 "It was done in a single night. When the council met at dawn, the seats of the hold lords were empty and their seals lay on the table, broken. By noon every road out of the capital carried their banners home. The holds we had bound to us, and the vassals who had sworn to serve, no longer answer to our throne. The halls are theirs again, and they mean to keep them."
+ utm_coup.1.t:0 "Coup of the Holds"
+ utm_coup.2.a:0 "Never again."
+ utm_coup.2.d:0 "The hold lords who stayed have learned their place again. The council answers to the throne, and the throne answers to no one. What was lost in the coup is lost, but what remains is ours."
+ utm_coup.2.t:0 "The Throne Restored"
+ utm_holds_coup:0 "Coup of the Holds"
+ utm_holds_coup_desc:0 "The hold lords have gathered so much power in our councils that the state answers to them more than to us. If nothing is done, they will stop asking, and every hold that ever bent the knee will walk out of our realm on the same day."
+ utm_holds_coup_end_tt:0 "The Holds have less than §Y80%§! influence"

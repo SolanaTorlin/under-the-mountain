@@ -1,0 +1,80 @@
+namespace = harpy_monument_3_tier_event
+#hrpy
+country_event = { 
+	id = harpy_monument_3_tier_event.1
+	title = "harpy_monument_3_tier_event.1.t"
+	desc = "harpy_monument_3_tier_event.1.d"
+	picture = GFX_evt_monument
+
+	is_triggered_only = yes
+	major = yes
+
+	trigger = {
+		NOT = { has_country_flag = harpy_monument_3_tier_yes }
+		has_building = plaa_maat
+	}
+
+	option = {
+		name = "harpy_monument_3_tier_event.1.a"
+		limit = { NOT = { has_country_modifier = harpy_military } }
+			clear_racial_military = yes
+			add_country_modifier = {
+				name = restructuring_military
+				duration = 3650
+			}
+			tooltip = {
+				add_country_modifier = {
+				name = harpy_military
+				duration = -1
+			}
+			}
+			add_country_modifier = {
+				name = harpy_military
+				duration = -1
+				hidden = yes
+			}
+			change_unit_type = tech_nzeri_harpy
+		hidden_effect = { set_country_flag = harpy_monument_3_tier_yes }
+	}
+
+	option = {
+		name = "harpy_monument_3_tier_event.1.b"
+		add_stability = 1
+	}
+}
+
+namespace = half_chgs
+country_event = {  
+    id = half_chgs.4
+    title = "half_chgs.4.t"
+    desc = "half_chgs.4.d"
+
+    picture = GFX_evt_monument
+
+    is_triggered_only = yes
+
+    option = {
+        name = "half_chgs.4.a"
+        add_country_modifier = {
+            name = halfling_integration_mon
+            duration = -1
+        }
+    }
+
+    option = {
+        name = "half_chgs.4.b"
+        add_country_modifier = {
+            name = halfling_trade_focus
+            duration = -1
+        }
+    }
+
+    option = {
+        name = "half_chgs.4.c"
+        add_country_modifier = {
+            name = halfling_exclusion
+            duration = -1
+        }
+    }
+}
+

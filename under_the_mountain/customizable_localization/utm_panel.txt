@@ -1,0 +1,791 @@
+# GENERE par docs/generer_savoirs.py : ne pas modifier a la main.
+
+defined_text = {
+	name = UTMCurTechName
+	text = { localisation_key = utm_dip_tech_32_name trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_dip_tech_31_name trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_dip_tech_30_name trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_dip_tech_29_name trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_dip_tech_28_name trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_dip_tech_27_name trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_dip_tech_26_name trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_dip_tech_25_name trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_dip_tech_24_name trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_dip_tech_23_name trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_dip_tech_22_name trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_dip_tech_21_name trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_dip_tech_20_name trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_dip_tech_19_name trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_dip_tech_18_name trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_dip_tech_17_name trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_dip_tech_16_name trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_dip_tech_15_name trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_dip_tech_14_name trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_dip_tech_13_name trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_dip_tech_12_name trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_dip_tech_11_name trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_dip_tech_10_name trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_dip_tech_9_name trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_dip_tech_8_name trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_dip_tech_7_name trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_dip_tech_6_name trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_dip_tech_5_name trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_dip_tech_4_name trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_dip_tech_3_name trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_dip_tech_2_name trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_dip_tech_1_name trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_dip_tech_0_name }
+}
+
+defined_text = {
+	name = UTMCurTechTt
+	text = { localisation_key = utm_dip_tech_32_tt trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_dip_tech_31_tt trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_dip_tech_30_tt trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_dip_tech_29_tt trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_dip_tech_28_tt trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_dip_tech_27_tt trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_dip_tech_26_tt trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_dip_tech_25_tt trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_dip_tech_24_tt trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_dip_tech_23_tt trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_dip_tech_22_tt trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_dip_tech_21_tt trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_dip_tech_20_tt trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_dip_tech_19_tt trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_dip_tech_18_tt trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_dip_tech_17_tt trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_dip_tech_16_tt trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_dip_tech_15_tt trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_dip_tech_14_tt trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_dip_tech_13_tt trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_dip_tech_12_tt trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_dip_tech_11_tt trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_dip_tech_10_tt trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_dip_tech_9_tt trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_dip_tech_8_tt trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_dip_tech_7_tt trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_dip_tech_6_tt trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_dip_tech_5_tt trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_dip_tech_4_tt trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_dip_tech_3_tt trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_dip_tech_2_tt trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_dip_tech_1_tt trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_dip_tech_0_tt }
+}
+
+defined_text = {
+	name = UTMTotalHead
+	text = { localisation_key = utm_total_head_32 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_total_head_31 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_total_head_30 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_total_head_29 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_total_head_28 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_total_head_27 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_total_head_26 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_total_head_25 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_total_head_24 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_total_head_23 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_total_head_22 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_total_head_21 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_total_head_20 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_total_head_19 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_total_head_18 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_total_head_17 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_total_head_16 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_total_head_15 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_total_head_14 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_total_head_13 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_total_head_12 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_total_head_11 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_total_head_10 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_total_head_9 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_total_head_8 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_total_head_7 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_total_head_6 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_total_head_5 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_total_head_4 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_total_head_3 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_total_head_2 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_total_head_1 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_total_head_0 }
+}
+
+defined_text = {
+	name = UTMKnowDesc
+	text = { localisation_key = utm_know_desc_32 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_know_desc_31 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_know_desc_30 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_know_desc_29 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_know_desc_28 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_know_desc_27 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_know_desc_26 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_know_desc_25 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_know_desc_24 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_know_desc_23 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_know_desc_22 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_know_desc_21 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_know_desc_20 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_know_desc_19 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_know_desc_18 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_know_desc_17 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_know_desc_16 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_know_desc_15 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_know_desc_14 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_know_desc_13 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_know_desc_12 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_know_desc_11 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_know_desc_10 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_know_desc_9 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_know_desc_8 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_know_desc_7 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_know_desc_6 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_know_desc_5 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_know_desc_4 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_know_desc_3 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_know_desc_2 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_know_desc_1 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_know_desc_0 }
+}
+
+defined_text = {
+	name = UTMBonus1
+	text = { localisation_key = utm_bonus_32_1 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_bonus_31_1 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_bonus_30_1 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_bonus_29_1 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_bonus_28_1 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_bonus_27_1 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_bonus_26_1 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_bonus_25_1 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_bonus_24_1 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_bonus_23_1 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_bonus_22_1 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_bonus_21_1 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_bonus_20_1 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_bonus_19_1 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_bonus_18_1 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_bonus_17_1 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_bonus_16_1 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_bonus_15_1 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_bonus_14_1 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_bonus_13_1 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_bonus_12_1 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_bonus_11_1 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_bonus_10_1 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_bonus_9_1 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_bonus_8_1 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_bonus_7_1 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_bonus_6_1 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_bonus_5_1 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_bonus_4_1 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_bonus_3_1 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_bonus_2_1 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_bonus_1_1 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_bonus_0_1 }
+}
+
+defined_text = {
+	name = UTMBonus2
+	text = { localisation_key = utm_bonus_32_2 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_bonus_31_2 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_bonus_30_2 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_bonus_29_2 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_bonus_28_2 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_bonus_27_2 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_bonus_26_2 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_bonus_25_2 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_bonus_24_2 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_bonus_23_2 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_bonus_22_2 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_bonus_21_2 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_bonus_20_2 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_bonus_19_2 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_bonus_18_2 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_bonus_17_2 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_bonus_16_2 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_bonus_15_2 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_bonus_14_2 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_bonus_13_2 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_bonus_12_2 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_bonus_11_2 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_bonus_10_2 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_bonus_9_2 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_bonus_8_2 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_bonus_7_2 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_bonus_6_2 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_bonus_5_2 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_bonus_4_2 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_bonus_3_2 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_bonus_2_2 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_bonus_1_2 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_bonus_0_2 }
+}
+
+defined_text = {
+	name = UTMBonus3
+	text = { localisation_key = utm_bonus_32_3 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_bonus_31_3 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_bonus_30_3 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_bonus_29_3 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_bonus_28_3 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_bonus_27_3 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_bonus_26_3 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_bonus_25_3 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_bonus_24_3 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_bonus_23_3 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_bonus_22_3 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_bonus_21_3 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_bonus_20_3 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_bonus_19_3 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_bonus_18_3 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_bonus_17_3 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_bonus_16_3 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_bonus_15_3 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_bonus_14_3 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_bonus_13_3 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_bonus_12_3 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_bonus_11_3 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_bonus_10_3 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_bonus_9_3 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_bonus_8_3 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_bonus_7_3 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_bonus_6_3 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_bonus_5_3 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_bonus_4_3 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_bonus_3_3 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_bonus_2_3 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_bonus_1_3 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_bonus_0_3 }
+}
+
+defined_text = {
+	name = UTMVal1
+	text = { localisation_key = utm_val_32_1 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_val_31_1 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_val_30_1 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_val_29_1 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_val_28_1 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_val_27_1 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_val_26_1 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_val_25_1 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_val_24_1 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_val_23_1 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_val_22_1 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_val_21_1 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_val_20_1 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_val_19_1 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_val_18_1 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_val_17_1 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_val_16_1 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_val_15_1 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_val_14_1 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_val_13_1 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_val_12_1 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_val_11_1 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_val_10_1 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_val_9_1 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_val_8_1 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_val_7_1 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_val_6_1 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_val_5_1 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_val_4_1 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_val_3_1 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_val_2_1 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_val_1_1 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_val_0_1 }
+}
+
+defined_text = {
+	name = UTMVal2
+	text = { localisation_key = utm_val_32_2 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_val_31_2 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_val_30_2 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_val_29_2 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_val_28_2 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_val_27_2 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_val_26_2 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_val_25_2 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_val_24_2 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_val_23_2 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_val_22_2 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_val_21_2 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_val_20_2 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_val_19_2 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_val_18_2 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_val_17_2 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_val_16_2 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_val_15_2 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_val_14_2 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_val_13_2 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_val_12_2 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_val_11_2 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_val_10_2 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_val_9_2 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_val_8_2 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_val_7_2 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_val_6_2 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_val_5_2 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_val_4_2 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_val_3_2 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_val_2_2 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_val_1_2 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_val_0_2 }
+}
+
+defined_text = {
+	name = UTMVal3
+	text = { localisation_key = utm_val_32_3 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_val_31_3 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_val_30_3 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_val_29_3 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_val_28_3 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_val_27_3 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_val_26_3 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_val_25_3 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_val_24_3 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_val_23_3 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_val_22_3 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_val_21_3 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_val_20_3 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_val_19_3 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_val_18_3 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_val_17_3 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_val_16_3 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_val_15_3 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_val_14_3 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_val_13_3 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_val_12_3 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_val_11_3 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_val_10_3 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_val_9_3 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_val_8_3 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_val_7_3 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_val_6_3 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_val_5_3 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_val_4_3 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_val_3_3 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_val_2_3 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_val_1_3 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_val_0_3 }
+}
+
+defined_text = {
+	name = UTMTot_mil
+	text = { localisation_key = utm_tot_mil_32 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_tot_mil_31 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_tot_mil_30 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_tot_mil_29 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_tot_mil_28 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_tot_mil_27 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_tot_mil_26 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_tot_mil_25 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_tot_mil_24 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_tot_mil_23 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_tot_mil_22 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_tot_mil_21 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_tot_mil_20 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_tot_mil_19 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_tot_mil_18 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_tot_mil_17 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_tot_mil_16 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_tot_mil_15 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_tot_mil_14 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_tot_mil_13 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_tot_mil_12 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_tot_mil_11 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_tot_mil_10 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_tot_mil_9 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_tot_mil_8 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_tot_mil_7 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_tot_mil_6 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_tot_mil_5 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_tot_mil_4 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_tot_mil_3 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_tot_mil_2 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_tot_mil_1 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_tot_mil_0 }
+}
+
+defined_text = {
+	name = UTMTot_def
+	text = { localisation_key = utm_tot_def_32 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_tot_def_31 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_tot_def_30 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_tot_def_29 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_tot_def_28 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_tot_def_27 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_tot_def_26 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_tot_def_25 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_tot_def_24 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_tot_def_23 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_tot_def_22 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_tot_def_21 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_tot_def_20 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_tot_def_19 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_tot_def_18 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_tot_def_17 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_tot_def_16 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_tot_def_15 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_tot_def_14 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_tot_def_13 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_tot_def_12 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_tot_def_11 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_tot_def_10 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_tot_def_9 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_tot_def_8 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_tot_def_7 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_tot_def_6 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_tot_def_5 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_tot_def_4 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_tot_def_3 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_tot_def_2 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_tot_def_1 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_tot_def_0 }
+}
+
+defined_text = {
+	name = UTMTot_log
+	text = { localisation_key = utm_tot_log_32 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_tot_log_31 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_tot_log_30 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_tot_log_29 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_tot_log_28 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_tot_log_27 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_tot_log_26 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_tot_log_25 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_tot_log_24 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_tot_log_23 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_tot_log_22 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_tot_log_21 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_tot_log_20 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_tot_log_19 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_tot_log_18 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_tot_log_17 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_tot_log_16 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_tot_log_15 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_tot_log_14 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_tot_log_13 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_tot_log_12 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_tot_log_11 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_tot_log_10 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_tot_log_9 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_tot_log_8 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_tot_log_7 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_tot_log_6 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_tot_log_5 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_tot_log_4 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_tot_log_3 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_tot_log_2 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_tot_log_1 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_tot_log_0 }
+}
+
+defined_text = {
+	name = UTMTot_sta
+	text = { localisation_key = utm_tot_sta_32 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_tot_sta_31 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_tot_sta_30 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_tot_sta_29 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_tot_sta_28 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_tot_sta_27 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_tot_sta_26 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_tot_sta_25 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_tot_sta_24 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_tot_sta_23 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_tot_sta_22 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_tot_sta_21 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_tot_sta_20 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_tot_sta_19 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_tot_sta_18 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_tot_sta_17 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_tot_sta_16 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_tot_sta_15 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_tot_sta_14 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_tot_sta_13 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_tot_sta_12 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_tot_sta_11 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_tot_sta_10 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_tot_sta_9 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_tot_sta_8 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_tot_sta_7 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_tot_sta_6 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_tot_sta_5 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_tot_sta_4 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_tot_sta_3 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_tot_sta_2 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_tot_sta_1 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_tot_sta_0 }
+}
+
+defined_text = {
+	name = UTMTot_eco
+	text = { localisation_key = utm_tot_eco_32 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_tot_eco_31 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_tot_eco_30 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_tot_eco_29 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_tot_eco_28 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_tot_eco_27 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_tot_eco_26 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_tot_eco_25 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_tot_eco_24 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_tot_eco_23 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_tot_eco_22 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_tot_eco_21 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_tot_eco_20 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_tot_eco_19 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_tot_eco_18 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_tot_eco_17 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_tot_eco_16 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_tot_eco_15 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_tot_eco_14 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_tot_eco_13 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_tot_eco_12 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_tot_eco_11 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_tot_eco_10 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_tot_eco_9 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_tot_eco_8 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_tot_eco_7 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_tot_eco_6 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_tot_eco_5 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_tot_eco_4 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_tot_eco_3 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_tot_eco_2 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_tot_eco_1 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_tot_eco_0 }
+}
+
+defined_text = {
+	name = UTMNext
+	text = { localisation_key = utm_next_32 trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_next_31 trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_next_30 trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_next_29 trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_next_28 trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_next_27 trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_next_26 trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_next_25 trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_next_24 trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_next_23 trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_next_22 trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_next_21 trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_next_20 trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_next_19 trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_next_18 trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_next_17 trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_next_16 trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_next_15 trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_next_14 trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_next_13 trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_next_12 trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_next_11 trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_next_10 trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_next_9 trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_next_8 trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_next_7 trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_next_6 trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_next_5 trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_next_4 trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_next_3 trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_next_2 trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_next_1 trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_next_0 }
+}
+
+defined_text = {
+	name = UTMList0
+	text = { localisation_key = utm_list_0_ok }
+	text = { localisation_key = utm_list_0_ko }
+}
+
+defined_text = {
+	name = UTMList1
+	text = { localisation_key = utm_list_1_ok trigger = { dip_tech = 1 } }
+	text = { localisation_key = utm_list_1_ko }
+}
+
+defined_text = {
+	name = UTMList2
+	text = { localisation_key = utm_list_2_ok trigger = { dip_tech = 2 } }
+	text = { localisation_key = utm_list_2_ko }
+}
+
+defined_text = {
+	name = UTMList3
+	text = { localisation_key = utm_list_3_ok trigger = { dip_tech = 3 } }
+	text = { localisation_key = utm_list_3_ko }
+}
+
+defined_text = {
+	name = UTMList4
+	text = { localisation_key = utm_list_4_ok trigger = { dip_tech = 4 } }
+	text = { localisation_key = utm_list_4_ko }
+}
+
+defined_text = {
+	name = UTMList5
+	text = { localisation_key = utm_list_5_ok trigger = { dip_tech = 5 } }
+	text = { localisation_key = utm_list_5_ko }
+}
+
+defined_text = {
+	name = UTMList6
+	text = { localisation_key = utm_list_6_ok trigger = { dip_tech = 6 } }
+	text = { localisation_key = utm_list_6_ko }
+}
+
+defined_text = {
+	name = UTMList7
+	text = { localisation_key = utm_list_7_ok trigger = { dip_tech = 7 } }
+	text = { localisation_key = utm_list_7_ko }
+}
+
+defined_text = {
+	name = UTMList8
+	text = { localisation_key = utm_list_8_ok trigger = { dip_tech = 8 } }
+	text = { localisation_key = utm_list_8_ko }
+}
+
+defined_text = {
+	name = UTMList9
+	text = { localisation_key = utm_list_9_ok trigger = { dip_tech = 9 } }
+	text = { localisation_key = utm_list_9_ko }
+}
+
+defined_text = {
+	name = UTMList10
+	text = { localisation_key = utm_list_10_ok trigger = { dip_tech = 10 } }
+	text = { localisation_key = utm_list_10_ko }
+}
+
+defined_text = {
+	name = UTMList11
+	text = { localisation_key = utm_list_11_ok trigger = { dip_tech = 11 } }
+	text = { localisation_key = utm_list_11_ko }
+}
+
+defined_text = {
+	name = UTMList12
+	text = { localisation_key = utm_list_12_ok trigger = { dip_tech = 12 } }
+	text = { localisation_key = utm_list_12_ko }
+}
+
+defined_text = {
+	name = UTMList13
+	text = { localisation_key = utm_list_13_ok trigger = { dip_tech = 13 } }
+	text = { localisation_key = utm_list_13_ko }
+}
+
+defined_text = {
+	name = UTMList14
+	text = { localisation_key = utm_list_14_ok trigger = { dip_tech = 14 } }
+	text = { localisation_key = utm_list_14_ko }
+}
+
+defined_text = {
+	name = UTMList15
+	text = { localisation_key = utm_list_15_ok trigger = { dip_tech = 15 } }
+	text = { localisation_key = utm_list_15_ko }
+}
+
+defined_text = {
+	name = UTMList16
+	text = { localisation_key = utm_list_16_ok trigger = { dip_tech = 16 } }
+	text = { localisation_key = utm_list_16_ko }
+}
+
+defined_text = {
+	name = UTMList17
+	text = { localisation_key = utm_list_17_ok trigger = { dip_tech = 17 } }
+	text = { localisation_key = utm_list_17_ko }
+}
+
+defined_text = {
+	name = UTMList18
+	text = { localisation_key = utm_list_18_ok trigger = { dip_tech = 18 } }
+	text = { localisation_key = utm_list_18_ko }
+}
+
+defined_text = {
+	name = UTMList19
+	text = { localisation_key = utm_list_19_ok trigger = { dip_tech = 19 } }
+	text = { localisation_key = utm_list_19_ko }
+}
+
+defined_text = {
+	name = UTMList20
+	text = { localisation_key = utm_list_20_ok trigger = { dip_tech = 20 } }
+	text = { localisation_key = utm_list_20_ko }
+}
+
+defined_text = {
+	name = UTMList21
+	text = { localisation_key = utm_list_21_ok trigger = { dip_tech = 21 } }
+	text = { localisation_key = utm_list_21_ko }
+}
+
+defined_text = {
+	name = UTMList22
+	text = { localisation_key = utm_list_22_ok trigger = { dip_tech = 22 } }
+	text = { localisation_key = utm_list_22_ko }
+}
+
+defined_text = {
+	name = UTMList23
+	text = { localisation_key = utm_list_23_ok trigger = { dip_tech = 23 } }
+	text = { localisation_key = utm_list_23_ko }
+}
+
+defined_text = {
+	name = UTMList24
+	text = { localisation_key = utm_list_24_ok trigger = { dip_tech = 24 } }
+	text = { localisation_key = utm_list_24_ko }
+}
+
+defined_text = {
+	name = UTMList25
+	text = { localisation_key = utm_list_25_ok trigger = { dip_tech = 25 } }
+	text = { localisation_key = utm_list_25_ko }
+}
+
+defined_text = {
+	name = UTMList26
+	text = { localisation_key = utm_list_26_ok trigger = { dip_tech = 26 } }
+	text = { localisation_key = utm_list_26_ko }
+}
+
+defined_text = {
+	name = UTMList27
+	text = { localisation_key = utm_list_27_ok trigger = { dip_tech = 27 } }
+	text = { localisation_key = utm_list_27_ko }
+}
+
+defined_text = {
+	name = UTMList28
+	text = { localisation_key = utm_list_28_ok trigger = { dip_tech = 28 } }
+	text = { localisation_key = utm_list_28_ko }
+}
+
+defined_text = {
+	name = UTMList29
+	text = { localisation_key = utm_list_29_ok trigger = { dip_tech = 29 } }
+	text = { localisation_key = utm_list_29_ko }
+}
+
+defined_text = {
+	name = UTMList30
+	text = { localisation_key = utm_list_30_ok trigger = { dip_tech = 30 } }
+	text = { localisation_key = utm_list_30_ko }
+}
+
+defined_text = {
+	name = UTMList31
+	text = { localisation_key = utm_list_31_ok trigger = { dip_tech = 31 } }
+	text = { localisation_key = utm_list_31_ko }
+}
+
+defined_text = {
+	name = UTMList32
+	text = { localisation_key = utm_list_32_ok trigger = { dip_tech = 32 } }
+	text = { localisation_key = utm_list_32_ko }
+}

@@ -1,0 +1,5 @@
+# GENERE par docs/generer_restore.py : decision Restore a Hold, reprise du mod Hold of Amldihr (renommee en utm_)
+utm_hold_taken_from_us = {
+	opinion = -50
+	yearly_decay = 2
+}

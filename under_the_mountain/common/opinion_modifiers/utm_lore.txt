@@ -1,0 +1,13 @@
+# GENERE par docs/generer_sagas_lore.py : sagas du lore nain
+utm_lore_grudge_written = {
+	opinion = -40
+	yearly_decay = 0
+}
+utm_lore_page_torn = {
+	opinion = 60
+	yearly_decay = 1
+}
+utm_lore_cousins_came = {
+	opinion = 50
+	yearly_decay = 1
+}

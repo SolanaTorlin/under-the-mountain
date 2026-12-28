@@ -1,0 +1,56 @@
+defined_text = {
+	name = qolx_build_qty
+	random = no
+	text = {
+		localisation_key = qolx_qty_inf
+		trigger = {
+			FROM = {
+				is_variable_equal = { which = build_building_quantity value = -1 }
+			}
+		}
+	}
+	text = {
+		localisation_key = qolx_qty_one
+		trigger = {
+			FROM = {
+				is_variable_equal = { which = build_building_quantity value = 1 }
+			}
+		}
+	}
+	text = {
+		localisation_key = qolx_qty_n_build
+		trigger = {
+			FROM = {
+				check_variable = { which = build_building_quantity value = 2 }
+			}
+		}
+	}
+}
+defined_text = {
+	name = qolx_upgrade_qty
+	random = no
+	text = {
+		localisation_key = qolx_qty_inf
+		trigger = {
+			FROM = {
+				is_variable_equal = { which = upgrade_building_quantity value = -1 }
+			}
+		}
+	}
+	text = {
+		localisation_key = qolx_qty_one
+		trigger = {
+			FROM = {
+				is_variable_equal = { which = upgrade_building_quantity value = 1 }
+			}
+		}
+	}
+	text = {
+		localisation_key = qolx_qty_n_upgrade
+		trigger = {
+			FROM = {
+				check_variable = { which = upgrade_building_quantity value = 2 }
+			}
+		}
+	}
+}

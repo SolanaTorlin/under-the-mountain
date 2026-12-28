@@ -1,0 +1,19 @@
+# GENERE par docs/generer_restauration.py
+# Orlazam-az-dihr : ecuries de beliers (ajoute a notre capitale par la restauration)
+utm_ramsteel_stables = {
+	potential = { always = yes }
+	trigger = { owner = { has_country_modifier = dwarven_military } }
+	cavalry_cost = -0.20
+	cav_to_inf_ratio = 0.25
+	on_activation = { }
+	on_deactivation = { }
+}
+
+# Mithradhum : Exclusive Trade Rights n'augmente plus l'autonomie (annule le +20 d'autonomie minimale)
+utm_resto_trade_rights = {
+	potential = { has_province_modifier = estate_burghers_exclusive_trade_rights_mod }
+	trigger = { owner = { has_country_flag = utm_mithradhum_bound } }
+	min_local_autonomy = -20
+	on_activation = { }
+	on_deactivation = { }
+}

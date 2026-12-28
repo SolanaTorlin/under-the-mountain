@@ -1,0 +1,765 @@
+# GENERE par docs/generer_saga_griffon.py : saga The Griffon and the Hammer
+namespace = utm_saga
+
+# Horloge : caché, chaque mois, joueur seulement
+country_event = {
+	id = utm_saga.0
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { ai = no has_country_flag = utm_under_mountain }
+	immediate = {
+		# A1 : Marrhold découvert
+		if = {
+			limit = {
+				NOT = { has_country_flag = utm_saga_a1 }
+				B36 = { exists = yes capital_scope = { has_discovered = ROOT } }
+				OR = { NOT = { tag = I07 } has_country_flag = utm_saga_a2 }
+			}
+			set_country_flag = utm_saga_a1
+			set_country_flag = utm_saga_started
+			country_event = { id = utm_saga.1 }
+		}
+		# A2 : Iron Hammers ou Hammerhome découverts (Khugdihr : dès qu'ils existent)
+		if = {
+			limit = {
+				NOT = { has_country_flag = utm_saga_a2 }
+				OR = {
+					Z36 = { exists = yes capital_scope = { has_discovered = ROOT } }
+					B18 = { exists = yes capital_scope = { has_discovered = ROOT } }
+					AND = { tag = I07 OR = { Z36 = { exists = yes } B18 = { exists = yes } } }
+				}
+			}
+			set_country_flag = utm_saga_a2
+			set_country_flag = utm_saga_started
+			country_event = { id = utm_saga.2 }
+		}
+		# D1 : Castonath relevé par Hammerhome (pas pour Khugdihr, qui passe par sa propre mission)
+		if = {
+			limit = {
+				NOT = { has_country_flag = utm_saga_d1 }
+				NOT = { tag = I07 }
+				Z36 = { exists = yes mission_completed = Z36_the_iron_hold }
+			}
+			set_country_flag = utm_saga_d1
+			country_event = { id = utm_saga.30 }
+		}
+		# Règle Khugdihr : l'union balgarique faite -> Champion of Balgar
+		if = {
+			limit = {
+				NOT = { has_country_flag = utm_saga_champion }
+				tag = I07
+				mission_completed = khugdihr_the_balgaric_union
+				Z36 = { exists = yes }
+			}
+			set_country_flag = utm_saga_champion
+			country_event = { id = utm_saga.33 }
+		}
+		# B1 : Hammerhome creuse Marrhold
+		if = {
+			limit = {
+				NOT = { has_country_flag = utm_saga_b1 }
+				Z36 = { exists = yes mission_completed = Z36_excavate_marrhold }
+			}
+			set_country_flag = utm_saga_b1
+			country_event = { id = utm_saga.50 }
+		}
+		# B2 : guerre des berceaux, au plus tous les 20 ans
+		if = {
+			limit = {
+				B36 = { exists = yes } Z36 = { exists = yes }
+				OR = { 817 = { owned_by = B36 } 4097 = { owned_by = Z36 } }
+				OR = { NOT = { has_country_flag = utm_saga_b2 } had_country_flag = { flag = utm_saga_b2 days = 7300 } }
+			}
+			clr_country_flag = utm_saga_b2
+			set_country_flag = utm_saga_b2
+			clr_country_flag = utm_saga_b2_griffon
+			clr_country_flag = utm_saga_b2_hammer
+			if = { limit = { 817 = { owned_by = B36 } } set_country_flag = utm_saga_b2_griffon }
+			else = { set_country_flag = utm_saga_b2_hammer }
+			# plus fort que les deux réunis ?
+			export_to_variable = { which = utm_saga_army value = army_size who = ROOT }
+			export_to_variable = { which = utm_saga_rivals value = army_size who = B36 }
+			export_to_variable = { which = utm_saga_tmp value = army_size who = Z36 }
+			change_variable = { which = utm_saga_rivals which = utm_saga_tmp }
+			clr_country_flag = utm_saga_stronger
+			if = {
+				limit = { check_variable = { which = utm_saga_army which = utm_saga_rivals } }
+				set_country_flag = utm_saga_stronger
+			}
+			country_event = { id = utm_saga.51 }
+		}
+		# E1 : les deux sont nos sujets
+		if = {
+			limit = {
+				NOT = { has_country_flag = utm_saga_e1 }
+				B36 = { exists = yes is_subject_of = ROOT }
+				Z36 = { exists = yes is_subject_of = ROOT }
+			}
+			set_country_flag = utm_saga_e1
+			country_event = { id = utm_saga.60 }
+		}
+		# Deux bannières : une vieille rancune tous les 10 ans
+		if = {
+			limit = {
+				has_country_flag = utm_saga_two_banners
+				had_country_flag = { flag = utm_saga_grudge days = 3650 }
+				B36 = { exists = yes is_subject_of = ROOT }
+				Z36 = { exists = yes is_subject_of = ROOT }
+			}
+			clr_country_flag = utm_saga_grudge
+			set_country_flag = utm_saga_grudge
+			country_event = { id = utm_saga.61 }
+		}
+		# C1 : Marrhold devient notre sujet -> les archives dans 2 ans
+		if = {
+			limit = {
+				NOT = { has_country_flag = utm_saga_c1 }
+				B36 = { exists = yes is_subject_of = ROOT }
+			}
+			set_country_flag = utm_saga_c1
+			set_country_flag = utm_saga_started
+			country_event = { id = utm_saga.10 days = 730 }
+		}
+		# C3 : début de guerre avec la Griffon March
+		if = {
+			limit = {
+				has_country_flag = utm_griffon_march
+				NOT = { has_country_flag = utm_griffon_war }
+				B36 = { exists = yes is_subject_of = ROOT }
+				OR = { is_at_war = yes B36 = { is_at_war = yes } }
+			}
+			set_country_flag = utm_griffon_war
+			country_event = { id = utm_saga.20 }
+		}
+		# Fin de guerre : les griffons rentrent
+		if = {
+			limit = {
+				has_country_flag = utm_griffon_war
+				is_at_war = no
+				OR = { B36 = { exists = no } B36 = { is_at_war = no } }
+			}
+			clr_country_flag = utm_griffon_war
+			if = {
+				limit = { B36 = { exists = yes } }
+				B36 = {
+					clr_country_flag = utm_griffon_paid
+				if = {
+					limit = { any_hired_mercenary_company = { template = utm_griffon_wing_1 } }
+					random_hired_mercenary_company = { limit = { template = utm_griffon_wing_1 } disband_mercenary_company = THIS }
+				}
+				if = {
+					limit = { any_hired_mercenary_company = { template = utm_griffon_wing_2 } }
+					random_hired_mercenary_company = { limit = { template = utm_griffon_wing_2 } disband_mercenary_company = THIS }
+				}
+				}
+			}
+		}
+	}
+}
+
+# A1. The Forgotten Hold
+country_event = {
+	id = utm_saga.1
+	title = utm_saga.1.t
+	desc = { trigger = { OR = { has_reform = adventurer_reform was_tag = B17 was_tag = H68 was_tag = H69 was_tag = H70 was_tag = H71 was_tag = H95 was_tag = H96 } } desc = utm_saga.1.d_exp }
+	desc = { trigger = { NOT = { OR = { has_reform = adventurer_reform was_tag = B17 was_tag = H68 was_tag = H69 was_tag = H70 was_tag = H71 was_tag = H95 was_tag = H96 } } capital_scope = { continent = serpentspine } } desc = utm_saga.1.d_hold }
+	desc = { trigger = { NOT = { OR = { has_reform = adventurer_reform was_tag = B17 was_tag = H68 was_tag = H69 was_tag = H70 was_tag = H71 was_tag = H95 was_tag = H96 } } NOT = { capital_scope = { continent = serpentspine } } } desc = utm_saga.1.d_surface }
+	picture = CITY_VIEW_eventPicture
+	is_triggered_only = yes
+	trigger = { B36 = { exists = yes } }
+
+	option = {
+		name = utm_saga.1.a
+		ai_chance = { factor = 60 }
+		add_dip_power = -25
+		B36 = { add_opinion = { who = ROOT modifier = utm_saga_letter } }
+		set_country_flag = utm_saga_wrote_prince
+		country_event = { id = utm_saga.3 days = 365 random = 730 }
+	}
+	option = {
+		name = utm_saga.1.b
+		ai_chance = { factor = 20 }
+		B36 = { add_opinion = { who = ROOT modifier = utm_saga_prying } }
+		# Marrhold (4097) est en surface : l'expedition part des Dagrite Depths, juste dessous (v0.99.5)
+		if = {
+			limit = { 4067 = { can_spawn_expedition = yes } }
+			4067 = {
+				spawn_expedition = yes
+				hidden_effect = { generate_expedition = { base_floor = 1 base_danger = 2 } }
+			}
+		}
+		else_if = {
+			limit = { 4065 = { can_spawn_expedition = yes } }
+			4065 = {
+				spawn_expedition = yes
+				hidden_effect = { generate_expedition = { base_floor = 1 base_danger = 2 } }
+			}
+		}
+		else_if = {
+			limit = { 4066 = { can_spawn_expedition = yes } }
+			4066 = {
+				spawn_expedition = yes
+				hidden_effect = { generate_expedition = { base_floor = 1 base_danger = 2 } }
+			}
+		}
+		else = {
+			custom_tooltip = utm_saga.1.b.tt
+			add_prestige = 10
+		}
+	}
+	option = {
+		name = utm_saga.1.c
+		ai_chance = { factor = 20 }
+	}
+}
+
+# A3. The Prince Who Lives in a Hold
+country_event = {
+	id = utm_saga.3
+	goto = 4097   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_saga.3.t
+	desc = utm_saga.3.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	trigger = { B36 = { exists = yes } }
+
+	option = {
+		name = utm_saga.3.a
+		ai_chance = { factor = 60 }
+		add_years_of_income = -0.5
+		4097 = { add_base_production = 1 }
+		B36 = { add_opinion = { who = ROOT modifier = utm_saga_masons } }
+		set_country_flag = utm_saga_masons_sent
+	}
+	option = {
+		name = utm_saga.3.b
+		ai_chance = { factor = 20 }
+		add_years_of_income = -0.25
+		add_claim = 4097
+		custom_tooltip = utm_saga.3.b.tt
+		set_country_flag = utm_saga_masons_sent
+		hidden_effect = { country_event = { id = utm_saga.4 days = 1825 random = 1825 } }
+	}
+	option = {
+		name = utm_saga.3.c
+		ai_chance = { factor = 20 }
+	}
+}
+
+# La ruse des clés : 25 % qu'elle soit découverte
+country_event = {
+	id = utm_saga.4
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { B36 = { exists = yes } }
+	immediate = {
+		random_list = {
+			25 = { country_event = { id = utm_saga.5 } }
+			75 = { }
+		}
+	}
+}
+country_event = {
+	id = utm_saga.5
+	title = utm_saga.5.t
+	desc = utm_saga.5.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_saga.5.a
+		B36 = { add_opinion = { who = ROOT modifier = utm_saga_keys_found } }
+	}
+}
+
+# C1. The Name Beneath the Name
+country_event = {
+	id = utm_saga.10
+	title = utm_saga.10.t
+	desc = { trigger = { has_country_flag = utm_saga_masons_sent } desc = utm_saga.10.d_masons }
+	desc = { trigger = { NOT = { has_country_flag = utm_saga_masons_sent } } desc = utm_saga.10.d_dwarves }
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	trigger = { B36 = { exists = yes is_subject_of = ROOT } }
+
+	option = {
+		name = utm_saga.10.a
+		ai_chance = { factor = 50 }
+		add_years_of_income = -0.25
+		change_innovativeness = 5
+		if = {
+			limit = { has_country_flag = DA_research_in_progress }
+			custom_tooltip = utm_saga.akt_tt
+			hidden_effect = {
+				set_variable = { which = utm_saga_tmp which = DA_research_progress_MAX }
+				multiply_variable = { which = utm_saga_tmp value = 0.15 }
+				change_variable = { which = DA_research_progress which = utm_saga_tmp }
+			}
+		}
+	}
+	option = {
+		name = utm_saga.10.b
+		ai_chance = { factor = 25 }
+		add_prestige = 10
+		change_innovativeness = 5
+		B36 = { add_opinion = { who = ROOT modifier = utm_saga_ledger_taken } }
+	}
+	option = {
+		name = utm_saga.10.c
+		ai_chance = { factor = 25 }
+		B36 = { add_opinion = { who = ROOT modifier = utm_saga_ledger_left } }
+	}
+	after = {
+		country_event = { id = utm_saga.11 days = 1825 random = 1825 }
+	}
+}
+
+# C2. Two Names for One Hold
+country_event = {
+	id = utm_saga.11
+	goto = 4097   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_saga.11.t
+	desc = utm_saga.11.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	trigger = { B36 = { exists = yes is_subject_of = ROOT NOT = { culture_group = dwarven } } }
+
+	option = {
+		name = utm_saga.11.a
+		ai_chance = { factor = 50 }
+		custom_tooltip = utm_saga.11.a.tt
+		B36 = {
+			override_country_name = anumdihr
+			change_primary_culture = ruby_dwarf
+			change_religion = ROOT
+			change_technology_group = tech_dwarven
+			change_graphical_culture = westerngfx
+			remove_heir = { allow_new_heir = no }
+			remove_consort = yes
+			clear_racial_administration = yes
+			clear_racial_military = yes
+			add_country_modifier = { name = dwarven_administration duration = -1 hidden = yes }
+			reset_racial_military_via_administration = yes
+			define_ruler = { culture = ruby_dwarf religion = ROOT }
+			hidden_effect = {
+				update_ruler_racial_flag = yes
+				update_heir_racial_flag = yes
+				update_consort_racial_flag = yes
+			}
+			4097 = {
+				change_culture = ruby_dwarf
+				change_religion = ROOT
+				change_province_name = "Anumdihr"
+				add_province_modifier = { name = utm_anumdihr_unrest duration = 3650 }
+			}
+		}
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+		set_country_flag = utm_saga_anumdihr
+	}
+	option = {
+		name = utm_saga.11.b
+		ai_chance = { factor = 50 }
+		custom_tooltip = utm_saga.11.b.tt
+		create_subject = { subject_type = utm_griffon_march subject = B36 }
+		B36 = { set_country_flag = utm_is_griffon_march }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+		set_country_flag = utm_griffon_march
+	}
+}
+
+# C3. The Griffon Oath (à chaque début de guerre)
+country_event = {
+	id = utm_saga.20
+	title = utm_saga.20.t
+	desc = utm_saga.20.d
+	picture = BATTLE_eventPicture
+	is_triggered_only = yes
+	trigger = { has_country_flag = utm_griffon_march B36 = { exists = yes is_subject_of = ROOT } }
+
+	option = {
+		name = utm_saga.20.a
+		# toujours propose (EU4 ne grise pas un choix : il le cache) ; 6 mois de revenus
+		ai_chance = { factor = 70 }
+		add_years_of_income = -0.5
+		custom_tooltip = utm_saga.20.a.tt
+		hidden_effect = {
+			B36 = {
+				set_country_flag = utm_griffon_paid
+				unlock_merc_company = { merc_company = utm_griffon_wing_1 free_merc = yes }
+				unlock_merc_company = { merc_company = utm_griffon_wing_2 free_merc = yes }
+			}
+		}
+	}
+	option = {
+		name = utm_saga.20.b
+		ai_chance = { factor = 30 }
+		custom_tooltip = utm_saga.20.b.tt
+	}
+}
+
+# A2. Hammers on the Surface
+country_event = {
+	id = utm_saga.2
+	title = utm_saga.2.t
+	desc = { trigger = { tag = I07 } desc = utm_saga.2.d_khug }
+	desc = { trigger = { NOT = { tag = I07 } OR = { OR = { has_reform = adventurer_reform was_tag = B17 was_tag = H68 was_tag = H69 was_tag = H70 was_tag = H71 was_tag = H95 was_tag = H96 } NOT = { capital_scope = { continent = serpentspine } } } } desc = utm_saga.2.d_known }
+	desc = { trigger = { NOT = { tag = I07 } NOT = { OR = { has_reform = adventurer_reform was_tag = B17 was_tag = H68 was_tag = H69 was_tag = H70 was_tag = H71 was_tag = H95 was_tag = H96 } } capital_scope = { continent = serpentspine } } desc = utm_saga.2.d_hold }
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	trigger = { OR = { Z36 = { exists = yes } B18 = { exists = yes } } }
+
+	option = {
+		name = utm_saga.2.a
+		ai_chance = { factor = 50 }
+		add_adm_power = -25
+		if = { limit = { Z36 = { exists = yes } } Z36 = { add_opinion = { who = ROOT modifier = utm_saga_balgar_copies } add_country_modifier = { name = utm_balgar_builders duration = 9125 } } }
+		else_if = { limit = { B18 = { exists = yes } } B18 = { add_opinion = { who = ROOT modifier = utm_saga_balgar_copies } add_country_modifier = { name = utm_balgar_builders duration = 9125 } } }
+	}
+	option = {
+		name = utm_saga.2.b
+		ai_chance = { factor = 25 }
+		add_years_of_income = 1
+		if = { limit = { Z36 = { exists = yes } } Z36 = { add_opinion = { who = ROOT modifier = utm_saga_balgar_sold } add_country_modifier = { name = utm_balgar_builders duration = 9125 } } }
+		else_if = { limit = { B18 = { exists = yes } } B18 = { add_opinion = { who = ROOT modifier = utm_saga_balgar_sold } add_country_modifier = { name = utm_balgar_builders duration = 9125 } } }
+	}
+	option = {
+		name = utm_saga.2.c
+		ai_chance = { factor = 25 }
+		add_country_modifier = { name = utm_balgar_plans duration = 10950 }
+		if = { limit = { Z36 = { exists = yes } } Z36 = { add_opinion = { who = ROOT modifier = utm_saga_balgar_kept } } }
+		else_if = { limit = { B18 = { exists = yes } } B18 = { add_opinion = { who = ROOT modifier = utm_saga_balgar_kept } } }
+	}
+}
+
+# D1. A City Built by a Dwarf
+country_event = {
+	id = utm_saga.30
+	title = utm_saga.30.t
+	desc = utm_saga.30.d
+	picture = CITY_VIEW_eventPicture
+	is_triggered_only = yes
+	trigger = { Z36 = { exists = yes } }
+
+	option = {
+		name = utm_saga.30.a
+		ai_chance = { factor = 50 }
+		custom_tooltip = utm_saga.surface_hold_tt
+		Z36 = { set_country_flag = utm_surface_hold }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+	}
+	option = {
+		name = utm_saga.30.b
+		ai_chance = { factor = 50 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+}
+
+# Règle Khugdihr : Champion of Balgar
+country_event = {
+	id = utm_saga.33
+	title = utm_saga.33.t
+	desc = utm_saga.33.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	trigger = { Z36 = { exists = yes } }
+
+	option = {
+		name = utm_saga.33.a
+		custom_tooltip = utm_saga.surface_hold_tt
+		Z36 = { set_country_flag = utm_surface_hold }
+	}
+}
+
+# D2, étape 1 : les dettes
+country_event = {
+	id = utm_saga.40
+	title = utm_saga.40.t
+	desc = utm_saga.40.d
+	picture = MERCHANTS_TALKING_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm_saga.40.a
+		trigger = { years_of_income = 1 }
+		ai_chance = { factor = 50 }
+		add_years_of_income = -1
+		country_event = { id = utm_saga.41 days = 90 }
+	}
+	option = {
+		name = utm_saga.40.b
+		ai_chance = { factor = 30 }
+		add_country_modifier = { name = utm_saga_trade_rights duration = 7300 }
+		country_event = { id = utm_saga.41 days = 90 }
+	}
+	option = {
+		name = utm_saga.40.c
+		ai_chance = { factor = 20 }
+		custom_tooltip = utm_saga.cut_tt
+		set_country_flag = utm_saga_cut_debts
+		country_event = { id = utm_saga.41 days = 90 }
+	}
+	option = { # variante par race (docs/variantes_races.py)
+		name = utm_var.balgar_agate
+		trigger = { OR = { culture = agate_dwarf tag = I07 } }
+		ai_chance = { factor = 0 }
+		add_prestige = -20
+		add_country_modifier = { name = utm_var_balgar_forgiveness duration = 9125 }
+		Z36 = { add_opinion = { who = ROOT modifier = utm_var_balgar_pardon } }
+		country_event = { id = utm_saga.41 days = 90 }
+	}
+}
+
+# D2, étape 2 : le temple
+country_event = {
+	id = utm_saga.41
+	title = utm_saga.41.t
+	desc = utm_saga.41.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm_saga.41.a
+		ai_chance = { factor = 60 }
+		add_country_modifier = { name = utm_balgarsmith_temple duration = 10950 }
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = { estate = estate_church loyalty = -10 }
+		}
+		country_event = { id = utm_saga.42 days = 180 }
+	}
+	option = {
+		name = utm_saga.41.b
+		ai_chance = { factor = 40 }
+		custom_tooltip = utm_saga.cut_tt
+		set_country_flag = utm_saga_cut_temple
+		country_event = { id = utm_saga.42 days = 180 }
+	}
+}
+
+# D2, étape 3 : le vote (0 refus : oui ; 1 refus : une chance sur deux ; 2 refus : non)
+country_event = {
+	id = utm_saga.42
+	title = utm_saga.42.t
+	desc = utm_saga.42.d
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = utm_saga_cut_debts } NOT = { has_country_flag = utm_saga_cut_temple } }
+				set_country_flag = utm_saga_vote_yes
+			}
+			else_if = {
+				limit = { OR = { NOT = { has_country_flag = utm_saga_cut_debts } NOT = { has_country_flag = utm_saga_cut_temple } } }
+				random_list = {
+					50 = { set_country_flag = utm_saga_vote_yes }
+					50 = { }
+				}
+			}
+			clr_country_flag = utm_saga_cut_debts
+			clr_country_flag = utm_saga_cut_temple
+		}
+	}
+
+	option = {
+		name = utm_saga.42.a
+		trigger = { has_country_flag = utm_saga_vote_yes }
+		custom_tooltip = utm_saga.42.a.tt
+		hidden_effect = {
+			if = {
+				limit = { Z36 = { exists = yes is_subject = no } }
+				create_subject = { subject_type = vassal subject = Z36 }
+			}
+		}
+		clr_country_flag = utm_saga_vote_yes
+		clr_country_flag = utm_saga_d2_running
+		set_country_flag = utm_saga_d2_done
+	}
+	option = {
+		name = utm_saga.42.b
+		trigger = { NOT = { has_country_flag = utm_saga_vote_yes } }
+		Z36 = { add_opinion = { who = ROOT modifier = utm_saga_vote_failed } }
+		custom_tooltip = utm_saga.42.b.tt
+		clr_country_flag = utm_saga_d2_running
+		set_country_flag = utm_saga_d2_failed
+	}
+}
+
+# B1. They Are Gutting Ânumdihr
+country_event = {
+	id = utm_saga.50
+	title = utm_saga.50.t
+	desc = { trigger = { NOT = { tag = I07 } } desc = utm_saga.50.d }
+	desc = { trigger = { tag = I07 } desc = utm_saga.50.d_khug }
+	picture = SIEGE_eventPicture
+	is_triggered_only = yes
+	trigger = { Z36 = { exists = yes owns = 4097 } }
+
+	option = {
+		name = utm_saga.50.a
+		ai_chance = { factor = 40 }
+		add_claim = 4097
+		add_casus_belli = { target = Z36 type = utm_cb_saga_reclaim months = 120 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+	option = {
+		name = utm_saga.50.b
+		ai_chance = { factor = 40 }
+		add_country_modifier = { name = utm_saga_mine_share duration = 9125 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+		utm_holds_add_grief = yes
+	}
+	option = {
+		name = utm_saga.50.c
+		ai_chance = { factor = 20 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+	}
+}
+
+# B2. La guerre des berceaux
+country_event = {
+	id = utm_saga.51
+	title = utm_ct_utm_saga_51
+	desc = { trigger = { has_country_flag = utm_saga_b2_griffon } desc = utm_saga.51.d_griffon }
+	desc = { trigger = { has_country_flag = utm_saga_b2_hammer } desc = utm_saga.51.d_hammer }
+	picture = BATTLE_eventPicture
+	is_triggered_only = yes
+	trigger = { B36 = { exists = yes } Z36 = { exists = yes } }
+
+	option = {
+		name = utm_saga.51.a
+		trigger = { has_country_flag = utm_saga_stronger }
+		ai_chance = { factor = 30 }
+		add_dip_power = -50
+		B36 = {
+			if = { limit = { war_with = Z36 } white_peace = Z36 }
+			add_truce_with = Z36
+		}
+		if = {
+			limit = { has_country_flag = utm_saga_b2_griffon }
+			B36 = { add_opinion = { who = ROOT modifier = utm_saga_peace_imposed } }
+		}
+		else = { Z36 = { add_opinion = { who = ROOT modifier = utm_saga_peace_imposed } } }
+	}
+	option = {
+		name = utm_saga.51.b
+		trigger = { NOT = { AND = { tag = I07 has_country_flag = utm_saga_b2_griffon } } }
+		ai_chance = { factor = 30 }
+		custom_tooltip = utm_saga.51.b.tt
+		if = {
+			limit = { has_country_flag = utm_saga_b2_griffon }
+			add_claim = 817
+			add_casus_belli = { target = B36 type = utm_cb_saga_reclaim months = 120 }
+			set_country_flag = utm_saga_return_817
+		}
+		else = {
+			add_claim = 4097
+			add_casus_belli = { target = Z36 type = utm_cb_saga_reclaim months = 120 }
+			set_country_flag = utm_saga_return_4097
+		}
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_saga.51.b_khug
+		trigger = { tag = I07 has_country_flag = utm_saga_b2_griffon }
+		ai_chance = { factor = 30 }
+		add_claim = 817
+		add_casus_belli = { target = B36 type = utm_cb_saga_reclaim months = 120 }
+		set_country_flag = utm_saga_return_817
+		Z36 = { add_opinion = { who = ROOT modifier = utm_saga_balgar_defended } }
+	}
+	option = {
+		name = utm_saga.51.c
+		ai_chance = { factor = 20 }
+		if = {
+			limit = { has_country_flag = utm_saga_b2_griffon }
+			B36 = { add_opinion = { who = ROOT modifier = utm_saga_backed } }
+			Z36 = { add_opinion = { who = ROOT modifier = utm_saga_abandoned } }
+		}
+		else = {
+			Z36 = { add_opinion = { who = ROOT modifier = utm_saga_backed } }
+			B36 = { add_opinion = { who = ROOT modifier = utm_saga_abandoned } }
+		}
+	}
+	option = {
+		name = utm_saga.51.d
+		ai_chance = { factor = 20 }
+	}
+}
+
+# E1. One Forge or Two
+country_event = {
+	id = utm_saga.60
+	title = utm_saga.60.t
+	desc = utm_saga.60.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	trigger = { B36 = { exists = yes is_subject_of = ROOT } Z36 = { exists = yes is_subject_of = ROOT } }
+
+	option = {
+		name = utm_saga.60.a
+		ai_chance = { factor = 25 }
+		custom_tooltip = utm_saga.60.a.tt
+		Z36 = { inherit = B36 }
+		clr_country_flag = utm_griffon_march
+	}
+	option = {
+		name = utm_saga.60.b
+		ai_chance = { factor = 25 }
+		custom_tooltip = utm_saga.60.b.tt
+		B36 = { inherit = Z36 }
+	}
+	option = {
+		name = utm_saga.60.c
+		ai_chance = { factor = 25 }
+		custom_tooltip = utm_saga.60.c.tt
+		set_country_flag = utm_saga_two_banners
+		set_country_flag = utm_saga_grudge
+	}
+	option = {
+		name = utm_saga.60.d
+		ai_chance = { factor = 25 }
+		custom_tooltip = utm_saga.60.d.tt
+		add_country_modifier = { name = utm_saga_crown_annex duration = 7300 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+	}
+	after = {
+		country_event = { id = utm_saga.70 days = 365 }
+	}
+}
+
+# Deux bannières : Old Grudges
+country_event = {
+	id = utm_saga.61
+	title = utm_saga.61.t
+	desc = utm_saga.61.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm_saga.61.a
+		ai_chance = { factor = 50 }
+		add_years_of_income = -0.25
+	}
+	option = {
+		name = utm_saga.61.b
+		ai_chance = { factor = 50 }
+		B36 = { add_opinion = { who = Z36 modifier = utm_saga_grudge } }
+		Z36 = { add_opinion = { who = B36 modifier = utm_saga_grudge } }
+	}
+}
+
+# Épilogue. Balgar Would Be Proud
+country_event = {
+	id = utm_saga.70
+	title = utm_saga.70.t
+	desc = utm_saga.70.d
+	picture = CITY_VIEW_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm_saga.70.a
+		add_prestige = 25
+		add_country_modifier = { name = utm_surface_road duration = 18250 }
+		set_country_flag = utm_saga_epilogue
+	}
+}

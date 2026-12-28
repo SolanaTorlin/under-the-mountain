@@ -1,0 +1,22 @@
+# GENERE par docs/generer_holds.py : domaine Holds (import d'Amldihr corrige)
+on_five_year_pulse_2 = {
+	random_events = {
+		800 = 0
+		100 = utm_holds_estate_events.1
+		100 = utm_holds_estate_events.2
+		100 = utm_holds_estate_events.3
+		100 = utm_holds_estate_events.4
+		100 = utm_holds_estate_events.5
+		100 = utm_holds_estate_events.6
+		100 = utm_holds_estate_events.7
+		100 = utm_holds_estate_events.8
+		100 = utm_holds_estate_events.9
+		100 = utm_holds_estate_events.10
+		100 = utm_holds_estate_events.11
+		200 = utm_oath.10
+		200 = utm_oath.11
+		200 = utm_oath.12
+		200 = utm_oath.13
+		200 = utm_oath.14
+	}
+}

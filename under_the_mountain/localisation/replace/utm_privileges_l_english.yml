@@ -1,0 +1,4 @@
+﻿l_english:
+ estate_church_development_of_temples_gt:1 "Every owned §Y[Root.Religion.GetName]§! province with a §YShrine§!, §YTemple§!, §YSanctum of the Faith§! or §YMissionary Stronghold§! gains the following bonus:"
+ utm_religious_building_tt:0 "Has a §YShrine§!, §YTemple§!, §YSanctum of the Faith§! or §YMissionary Stronghold§!."
+ utm_religious_building_2_tt:0 "Has a §YTemple§!, §YSanctum of the Faith§! or §YMissionary Stronghold§!."

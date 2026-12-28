@@ -1,0 +1,8 @@
+# GENERE par docs/generer_holds.py : domaine Holds (import d'Amldihr corrige)
+estate_utm_holds_display = {
+	modifier_definition = {
+		type = loyalty
+		key = utm_holds_dev_savings
+		trigger = { always = yes }
+	}
+}

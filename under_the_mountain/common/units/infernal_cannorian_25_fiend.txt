@@ -1,0 +1,34 @@
+# Magisterium Archmagi
+# This focuses on dealing morale damage and on fire defense
+
+type = artillery
+unit_type = 
+
+maneuver = 2
+offensive_morale = 3
+defensive_morale = 3
+offensive_fire = 3
+defensive_fire = 4
+offensive_shock = 1
+defensive_shock = 2
+
+trigger = {
+religion = infernal_court
+NOT = {
+		OR = {
+		has_personal_deity = hedine
+		has_personal_deity = forsara
+		has_personal_deity = ibberal
+		has_personal_deity = ildran
+		has_personal_deity = mesner
+		has_personal_deity = canturian
+		has_personal_deity = hedine_upgrade
+		has_personal_deity = forsara_upgrade
+		has_personal_deity = ibberal_upgrade
+		has_personal_deity = ildran_upgrade
+		has_personal_deity = mesner_upgrade
+		has_personal_deity = canturian_upgrade
+		}
+	}
+
+}

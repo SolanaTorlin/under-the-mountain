@@ -1,0 +1,28 @@
+# Iron Drake
+# Focuses on morale damage
+
+type = artillery
+unit_type = tech_undead
+
+maneuver = 2
+offensive_morale = 2
+defensive_morale = 0
+offensive_fire = 0
+defensive_fire = 0
+offensive_shock = 0
+defensive_shock = 0
+
+trigger = {	
+	NOT = {
+	OR = {
+	tag = J97
+	was_tag = J97
+	tag = H74
+	was_tag = H74
+	}
+	OR = {
+	has_country_flag = has_vampires_estate
+	religion = infernal_court
+		}
+	}
+	}

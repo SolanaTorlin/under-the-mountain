@@ -1,0 +1,201 @@
+# GENERE par docs/generer_idees.py : groupes d'idees nains, reserves a un nain Under the Mountain
+
+utm_deep_road_ideas = {
+	category = MIL
+
+	trigger = { has_country_flag = utm_under_mountain }
+
+	bonus = {
+		utm_rail_repair_10 = 1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+
+	utm_marching_galleries = {
+		movement_speed = 0.1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_supply_caches = {
+		global_supply_limit_modifier = 0.25
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_stone_bulwarks = {
+		land_attrition = -0.15
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_rail_engineers = {
+		utm_icon_utm_rail_engineers = 0.1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_hold_garrisons = {
+		garrison_size = 0.25
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_deep_scouts = {
+		hostile_attrition = 1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_tunnel_sappers = {
+		siege_ability = 0.1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+
+	ai_will_do = { factor = 0 }
+}
+
+utm_kinship_ideas = {
+	category = DIP
+
+	trigger = { has_country_flag = utm_under_mountain }
+
+	bonus = {
+		vassal_income = 0.2
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+
+	utm_oaths_of_stone = {
+		diplomatic_annexation_cost = -0.2
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_kin_before_coin = {
+		reduced_liberty_desire = 10
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_throne_envoys = {
+		diplomatic_reputation = 1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_bonds_of_the_dwarovar = {
+		improve_relation_modifier = 0.25
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_hold_mandate = {
+		diplomatic_upkeep = 1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_shield_of_the_kin = {
+		vassal_forcelimit_bonus = 0.5
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_voice_in_the_amlharaz = {
+		utm_icon_utm_voice_in_the_amlharaz = 1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+
+	ai_will_do = { factor = 0 }
+}
+
+utm_delving_ideas = {
+	category = DIP
+
+	trigger = { has_country_flag = utm_under_mountain }
+
+	bonus = {
+		production_efficiency = 0.1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+
+	utm_hold_reclaimers = {
+		colonists = 1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_settlers_of_the_deep = {
+		global_colonial_growth = 20
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_deep_surveyors = {
+		utm_icon_utm_deep_surveyors = 0.1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_stoneshapers = {
+		development_cost = -0.1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_master_builders = {
+		build_cost = -0.1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_clan_envoys = {
+		utm_icon_utm_clan_envoys = 0.1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_reclaimed_halls = {
+		core_creation = -0.15
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+
+	ai_will_do = { factor = 0 }
+}
+
+utm_hold_ideas = {
+	category = ADM
+
+	trigger = { has_country_flag = utm_under_mountain }
+
+	bonus = {
+		state_maintenance_modifier = -0.25
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+
+	utm_great_halls = {
+		utm_icon_utm_great_halls = 0.15
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_hold_stewards = {
+		governing_capacity_modifier = 0.15
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_deep_delvers = {
+		utm_icon_utm_deep_delvers = 0.15
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_runic_foundations = {
+		global_tax_modifier = 0.1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_ancestral_records = {
+		advisor_cost = -0.1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_hall_wardens = {
+		global_unrest = -1
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+	utm_deep_forges = {
+		utm_icon_utm_deep_forges = 0.15
+		effect = { on_idea_taken_effect = yes }
+		removed_effect = { on_idea_removed_effect = yes }
+	}
+
+	ai_will_do = { factor = 0 }
+}

@@ -1,0 +1,5 @@
+# GENERE par docs/generer_saga_griffon.py : saga The Griffon and the Hammer
+# Chaque mois : la saga regarde où en est la partie (utm_saga.0 ne passe que pour le joueur Under the Mountain)
+on_monthly_pulse = {
+	events = { utm_saga.0 }
+}

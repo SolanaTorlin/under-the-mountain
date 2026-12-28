@@ -1,0 +1,4534 @@
+# GENERE par docs/generer_amlharaz.py : evenements de l'Amlharaz (mod Hold of Amldihr, amld.N -> utm.(100+N))
+namespace = utm
+
+country_event = {
+	id = utm.128
+	title = "utm.128.tl"
+	desc = "utm.128.ds"
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { 
+				not = { has_global_flag = utm_amlharaz_absolute_authority }
+				any_subject_country = {is_subject_of_type = utm_amlharaz_independent_hold}
+				or = {
+					not = {has_global_flag = utm_amlharaz_election}
+					had_global_flag = {
+						flag = utm_amlharaz_election
+						days = 3285
+					}
+				}
+			}
+			clr_global_flag = utm_amlharaz_election
+			set_global_flag = utm_amlharaz_election
+			save_global_event_target_as = utm_amlharaz_leader
+			save_event_target_as = previous_voter
+			every_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 1
+					}
+				}
+				set_variable = {
+					which = utm_candidate_number
+					value = 0
+				}
+			}
+			set_variable = {
+				which = utm_number_of_candidates
+				value = 1
+			}
+			set_variable = {
+				which = utm_candidate_number
+				value = 1
+			}
+			every_subject_country = {
+				limit = {
+					is_subject_of_type = utm_amlharaz_independent_hold
+				}
+				set_variable = {
+					which = utm_votes_for
+					value = 0
+				}
+				save_event_target_as = current_voter
+				event_target:previous_voter = {
+					event_target:current_voter = {
+						set_variable = {
+							which = utm_candidate_number
+							which = prev
+						}
+						change_variable = {
+							which = utm_candidate_number
+							value = 1
+						}
+					}
+				}
+				save_event_target_as = previous_voter
+				overlord = {
+					change_variable = {
+						which = utm_number_of_candidates
+						value = 1
+					}
+				}
+			}
+			every_subject_country = {
+				limit = {
+					is_subject_of_type = utm_amlharaz_independent_hold
+				}
+				if = {
+					limit = { not = { has_country_flag = utm_pledged_candidate_support} }
+					country_event = { 
+						id = utm.129
+					}
+				}
+				else = {clr_country_flag = utm_pledged_candidate_support}
+			}
+			if = {
+				limit = { not = { has_country_flag = utm_pledged_candidate_support} }
+				country_event = { 
+					id = utm.129
+				}
+			}
+			else = {clr_country_flag = utm_pledged_candidate_support}
+			country_event = {id = utm.130 days = 120}
+		}
+	}
+	option = {
+		name = utm.128.a
+	}
+}
+
+country_event = {
+	id = utm.129
+	title = "utm.129.tl"
+	desc = "utm.129.ds"
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			every_country = {
+				limit = {has_country_flag = utm_amlharaz_leader}
+				save_global_event_target_as = utm_amlharaz_leader
+				save_event_target_as = my_vote
+				every_subject_country = {
+					limit = {
+						is_subject_of_type = utm_amlharaz_independent_hold
+					}
+					save_event_target_as = my_contender
+					set_variable = {
+						which = CandidateScore
+						value = 0
+					}
+					set_variable = {
+						which = CurrentHolderScore
+						value = 0
+					}
+					event_target:my_vote = {
+						export_to_variable = {
+							which = HolderValue
+							value = opinion
+							who = root
+						}
+						root = {
+							set_variable = {
+								which = HolderValue
+								which = prev
+							}
+						}
+					}
+					event_target:my_contender = {
+						export_to_variable = {
+							which = CandidateValue
+							value = opinion
+							who = root
+						}
+						root = {
+							set_variable = {
+								which = CandidateValue
+								which = prev
+							}
+						}
+					}
+					if = {
+						limit = {
+							check_variable = {
+								which = CandidateValue
+								which = HolderValue
+							}
+						}
+						change_variable = {
+							which = CandidateScore
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							check_variable = {
+								which = CandidateValue
+								which = HolderValue
+							}
+						}
+						change_variable = {
+							which = CurrentHolderScore
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							event_target:my_vote = {
+								event_target:my_contender = { diplomatic_reputation = prev }
+							}
+						}
+						change_variable = {
+							which = CandidateScore
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							event_target:my_vote = {
+								diplomatic_reputation = prev
+							}
+						}
+						change_variable = {
+							which = CurrentHolderScore
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							event_target:my_vote = {
+								event_target:my_contender = { prestige = prev }
+							}
+						}
+						change_variable = {
+							which = CandidateScore
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							event_target:my_vote = {
+								prestige = prev
+							}
+						}
+						change_variable = {
+							which = CurrentHolderScore
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							event_target:my_vote = {
+								event_target:my_contender = { 
+									army_strength = { who = prev value = 1 } 
+								}
+							}
+						}
+						change_variable = {
+							which = CandidateScore
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							event_target:my_vote = {
+								army_strength = { who = prev value = 1 }
+							}
+						}
+						change_variable = {
+							which = CurrentHolderScore
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							event_target:my_vote = {
+								event_target:my_contender = {
+									monthly_income = prev
+								}
+							}
+						}
+						change_variable = {
+							which = CandidateScore
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							event_target:my_vote = {
+								monthly_income = prev
+							}
+						}
+						change_variable = {
+							which = CurrentHolderScore
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							not = {
+								check_variable = {
+									which = CurrentHolderScore
+									which = CandidateScore
+								}
+							}
+						}
+						save_event_target_as = my_vote
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.a
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = { 
+					event_target:utm_amlharaz_leader = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 1
+						}
+						not = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 2
+							}
+						}
+						tag = event_target:my_vote
+					} 
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			hidden_effect = {
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+			custom_tooltip = utm_will_be_our_vote_tt
+		}
+	}
+	option = {
+		name = utm.129.b
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 2
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 3
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 2
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 2
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 3
+						}
+					}
+				}
+				custom_tooltip = utm_will_be_our_vote_tt
+				hidden_effect = {
+					change_variable = {
+						which = utm_votes_for
+						value = 1
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.c
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 3
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 4
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 3
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 3
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 4
+						}
+					}
+				}
+				custom_tooltip = utm_will_be_our_vote_tt
+				hidden_effect = {
+					change_variable = {
+						which = utm_votes_for
+						value = 1
+					}
+				}
+			}
+		}
+	}	
+	option = {
+		name = utm.129.d
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 4
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 5
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 4
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 4
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 5
+						}
+					}
+				}
+				custom_tooltip = utm_will_be_our_vote_tt
+				hidden_effect = {
+					change_variable = {
+						which = utm_votes_for
+						value = 1
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.e
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 5
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 6
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 5
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 5
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 6
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.f
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 6
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 7
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 6
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 6
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 7
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.g
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 7
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 8
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 7
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 7
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 8
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.h
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 8
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 9
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 8
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 8
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 9
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.i
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 9
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 10
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 9
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 9
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 10
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.j
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 10
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 11
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 10
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 10
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 11
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.k
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 11
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 12
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 11
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 11
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 12
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.l
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 12
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 13
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 12
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 12
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 13
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.m
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 13
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 14
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 13
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 13
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 14
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.n
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 14
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 15
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 14
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 14
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 15
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.o
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 15
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 16
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 15
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 15
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 16
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.p
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 16
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 17
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 16
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 16
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 17
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.q
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 17
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 18
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 17
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 17
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 18
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.r
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 18
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 19
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 18
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 18
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 19
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.s
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 19
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 20
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 19
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 19
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 20
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.t
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 20
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 21
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 20
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 20
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 21
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.u
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 21
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 22
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 21
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 21
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 22
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.v
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 22
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 23
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 22
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 22
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 23
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.w
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 23
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 24
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 23
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 23
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 24
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.x
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 24
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 25
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 24
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 24
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 25
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.y
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 25
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 26
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 25
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 25
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 26
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.z
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 26
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 27
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 26
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 26
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 27
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.aa
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 27
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 28
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 27
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 27
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 28
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ab
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 28
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 29
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 28
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 28
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 29
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ac
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 29
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 30
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 29
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 29
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 30
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ad
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 30
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 31
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 30
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 30
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 31
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ae
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 31
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 32
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 31
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 31
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 32
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.af
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 32
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 33
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 32
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 32
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 33
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ag
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 33
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 34
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 33
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 33
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 34
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ah
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 34
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 35
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 34
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 34
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 35
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ai
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 35
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 36
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 35
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 35
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 36
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.aj
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 36
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 37
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 36
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 36
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 37
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ak
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 37
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 38
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 37
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 37
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 38
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.al
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 38
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 39
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 38
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 38
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 39
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.am
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 39
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 40
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 39
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 39
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 40
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.an
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 40
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 41
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 40
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 40
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 41
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ao
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 41
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 42
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 41
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 41
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 42
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ap
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 42
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 43
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 42
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 42
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 43
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.aq
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 43
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 44
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 43
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 43
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 44
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ar
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 44
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 45
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 44
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 44
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 45
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.as
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 45
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 46
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 45
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 45
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 46
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.at
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 46
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 47
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 46
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 46
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 47
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.au
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 47
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 48
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 47
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 47
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 48
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.av
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 48
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 49
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 48
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 48
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 49
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.aw
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 49
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 50
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 49
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 49
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 50
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ax
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 50
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 51
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 50
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 50
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 51
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ay
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 51
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 52
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 51
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 51
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 52
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.az
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 52
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 53
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 52
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 52
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 53
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.ba
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 53
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 54
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 53
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 53
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 54
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.bb
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 54
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 55
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 54
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 54
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 55
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.bc
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 55
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 56
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 55
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 55
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 56
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.bd
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 56
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 57
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 56
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 56
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 57
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.be
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 57
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 58
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 57
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 57
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 58
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.bf
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 58
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 59
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 58
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 58
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 59
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.bg
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 59
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 60
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 59
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 59
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 60
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.129.bh
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					event_target:utm_amlharaz_leader = {
+						any_subject_country = {
+							check_variable = {
+								which = utm_candidate_number
+								value = 60
+							}
+							not = {
+								check_variable = {
+									which = utm_candidate_number
+									value = 61
+								}
+							}
+							tag = event_target:my_vote
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			event_target:utm_amlharaz_leader = {
+				check_variable = {
+					which = utm_number_of_candidates
+					value = 60
+				}
+			}
+		}
+		event_target:utm_amlharaz_leader = {
+			random_subject_country = {
+				limit = {
+					check_variable = {
+						which = utm_candidate_number
+						value = 60
+					}
+					not = {
+						check_variable = {
+							which = utm_candidate_number
+							value = 61
+						}
+					}
+				}
+				change_variable = {
+					which = utm_votes_for
+					value = 1
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = utm.130
+	title = "utm.130.tl"
+	desc = "utm.130.ds"
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		save_event_target_as = utm_amlharaz_leader_inc
+		hidden_effect = {
+			every_subject_country = {
+				if = {
+					limit = {
+						is_subject_of_type = utm_amlharaz_independent_hold
+					}
+					save_event_target_as = utm_amlharaz_contender
+					if = {
+						limit = {
+							not = {
+								event_target:utm_amlharaz_leader_inc = {
+									check_variable = {
+										which = utm_votes_for
+										which = PREV
+									}
+								}
+							}
+						}
+						event_target:utm_amlharaz_contender = { save_event_target_as = utm_amlharaz_leader_inc }
+					}
+				}
+			}
+			event_target:utm_amlharaz_leader_inc = {
+				if = {
+					limit = {
+						not = {
+							tag = event_target:utm_amlharaz_leader
+						}
+					}
+					grant_independence = yes
+					set_country_flag = utm_amlharaz_leader
+					clr_country_flag = utm_amlharaz_member
+					set_variable = {
+						which = utm_high_king_authority
+						value = 50
+					}
+					country_event = { id = utm.128 days = 3290} set_variable = { which = utm_election_months value = 108 } set_country_flag = utm_election_timed
+					event_target:utm_amlharaz_leader = {
+						clr_country_flag = utm_amlharaz_leader
+						every_subject_country = {
+							if = {
+								limit = {
+									is_subject_of_type = utm_amlharaz_independent_hold
+								}
+								white_peace = prev
+								grant_independence = yes
+								event_target:utm_amlharaz_leader_inc = {
+									create_subject = {
+										subject_type = utm_amlharaz_independent_hold
+										subject = prev
+									}
+								}
+							}
+						}
+						event_target:utm_amlharaz_leader_inc = {
+							create_subject = {
+								subject_type = utm_amlharaz_independent_hold
+								subject = prev
+							}
+							save_global_event_target_as = utm_amlharaz_leader
+						}
+					}
+				}
+				else = {
+					utm_change_high_king_auhority_effect = {number = 10}
+					event_target:utm_amlharaz_leader = {
+						country_event = { id = utm.128 days = 3290} set_variable = { which = utm_election_months value = 108 } set_country_flag = utm_election_timed
+					}
+				}
+			}
+			event_target:utm_amlharaz_leader = {
+				set_variable = {
+					which = utm_amlharaz_agenda1_votes
+					value = 0
+				}
+				set_variable = {
+					which = utm_amlharaz_agenda2_votes
+					value = 0
+				}
+				set_variable = {
+					which = utm_amlharaz_agenda3_votes
+					value = 0
+				}
+				set_variable = {
+					which = utm_amlharaz_agenda4_votes
+					value = 0
+				}
+				if = {limit = { has_global_flag = utm_amlharaz_political_agenda } set_global_flag = utm_amlharaz_economic_agenda clr_global_flag = utm_amlharaz_political_agenda}
+				else_if = {limit = { has_global_flag = utm_amlharaz_economic_agenda } set_global_flag = utm_amlharaz_military_agenda clr_global_flag = utm_amlharaz_economic_agenda}
+				else = { set_global_flag = utm_amlharaz_political_agenda clr_global_flag = utm_amlharaz_military_agenda }
+				country_event = {id = utm.134}
+				country_event = {id = utm.131}
+				country_event = {id = utm.135 days = 120}
+				country_event = {id = utm.136 days = 120}
+				clr_country_flag = utm_pledged_agenda_support
+				every_subject_country = {
+					if = {
+						limit = {
+							is_subject_of_type = utm_amlharaz_independent_hold
+						}
+						if = {limit = {not = {has_country_flag = utm_pledged_agenda_support }}country_event = {id = utm.134}}
+						country_event = {id = utm.131}
+						country_event = {id = utm.136 days = 120}
+						clr_country_flag = utm_pledged_agenda_support
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.130.a
+	}
+}
+
+country_event = {
+	id = utm.131
+	title = "utm.131.tl"
+	desc = "utm.131.ds"
+	picture = VIKING_KING_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm.131.a
+		event_target:utm_amlharaz_leader = {custom_tooltip = utm_new_high_king_elected_tt}
+	}
+}
+
+country_event = {
+	id = utm.132
+	title = utm.132.tl
+	desc =  utm.132.ds
+	picture = WAR_OF_THE_ROSES_eventPicture
+
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_amlharaz_leader
+	}
+	immediate = {
+		utm_update_amlharaz = yes # Voice in the Amlharaz
+		change_variable = { which = utm_election_months value = -1 } # v0.76 : compte a rebours affiche dans la fenetre
+		every_subject_country = {
+			limit = {
+				is_subject_of_type = utm_amlharaz_independent_hold
+			}
+			if = {
+				limit = { liberty_desire = 50}
+				prev = {utm_change_high_king_auhority_effect = {number = -0.02}}
+			}
+		}
+		if = {
+			limit = {
+				any_subject_country = {
+					is_subject_of_type = utm_amlharaz_independent_hold
+					is_in_war = {
+						defender_leader = this
+					}
+					not = {
+						is_in_war = {
+							defender_leader = this
+							defenders = root
+						}
+					}
+				}
+			}
+			utm_change_high_king_auhority_effect = {number = -0.1}
+		}
+		else = {utm_change_high_king_auhority_effect = {number = 0.1}}
+		if = {
+			limit = {
+				has_global_flag = utm_amlharaz_high_king_priviledges 
+			}
+			utm_change_high_king_auhority_effect = {number = 0.1}
+		}
+	}
+	
+	option = {
+		name = utm.132.a
+	}
+}
+
+country_event = {
+	id = utm.133
+	title = utm.133.tl
+	desc =  utm.133.ds
+	picture = VIKING_KING_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm.133.a
+		trigger = {
+			not = {has_global_flag = utm_amlharaz_enforce_peace}
+		}
+		set_global_flag = utm_amlharaz_enforce_peace
+		custom_tooltip = utm_enforce_peace_tt
+	}
+	option = {
+		name = utm.133.b
+		trigger = {
+			not = {has_global_flag = utm_amlharaz_permanent_union}
+		}
+		set_global_flag = utm_amlharaz_permanent_union
+		custom_tooltip = utm_permanent_union_tt
+	}
+	option = {
+		name = utm.133.c
+		trigger = {
+			not = {has_global_flag = utm_amlharaz_high_king_priviledges}
+		}
+		set_global_flag = utm_amlharaz_high_king_priviledges
+		custom_tooltip = utm_high_king_privileges_tt
+	}
+	option = {
+		name = utm.133.d
+		trigger = {
+			not = {has_global_flag = utm_amlharaz_expand_amlharaz}
+		}
+		set_global_flag = utm_amlharaz_expand_amlharaz
+		custom_tooltip = utm_expand_amlharaz_tt
+	}
+	option = {
+		name = utm.133.e
+		trigger = {
+			not = {has_global_flag = utm_amlharaz_defence_contribution}
+		}
+		set_global_flag = utm_amlharaz_defence_contribution
+		custom_tooltip = utm_defence_contribution_tt
+	}
+	option = {
+		name = utm.133.f
+		trigger = {
+			not = {has_global_flag = utm_amlharaz_funding_contribution}
+		}
+		set_global_flag = utm_amlharaz_funding_contribution
+		custom_tooltip = utm_funding_contribution_tt
+	}
+	option = {
+		name = utm.133.g
+		trigger = {
+			has_global_flag = utm_amlharaz_enforce_peace
+			has_global_flag = utm_amlharaz_permanent_union
+			has_global_flag = utm_amlharaz_high_king_priviledges
+			has_global_flag = utm_amlharaz_expand_amlharaz
+			has_global_flag = utm_amlharaz_defence_contribution
+			has_global_flag = utm_amlharaz_funding_contribution
+			OR = { has_country_flag = utm_oaths_resolved NOT = { has_estate = utm_estate_holds } } # The Broken Oaths d'abord (generer_desastre.py)
+		}
+		set_global_flag = utm_amlharaz_absolute_authority
+		custom_tooltip = utm_amlharaz_absolute_authority_tt
+		custom_tooltip = utm_make_small_loyal_tt
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					or = {
+						is_subject_of_type = utm_amlharaz_independent_hold
+						is_subject_of_type = utm_dwarven_vassal
+					}
+				}
+				root = {
+					create_subject = {
+						subject_type = utm_amlharaz_loyal_hold
+						subject = prev
+					}
+				}
+			}
+		}
+	}
+	option = { # ajoute par generer_desastre.py : reclamer l'Autorite absolue fait eclater The Broken Oaths
+		name = utm.133.i
+		trigger = {
+			has_global_flag = utm_amlharaz_enforce_peace
+			has_global_flag = utm_amlharaz_permanent_union
+			has_global_flag = utm_amlharaz_high_king_priviledges
+			has_global_flag = utm_amlharaz_expand_amlharaz
+			has_global_flag = utm_amlharaz_defence_contribution
+			has_global_flag = utm_amlharaz_funding_contribution
+			has_estate = utm_estate_holds
+			NOT = { has_country_flag = utm_oaths_resolved }
+			NOT = { has_country_flag = utm_absolute_claim }
+			NOT = { has_disaster = utm_broken_oaths }
+		}
+		set_country_flag = utm_absolute_claim
+		change_variable = { which = utm_high_king_authority value = 50 }
+		custom_tooltip = utm_absolute_claim_tt
+	}
+	option = {
+		name = utm.133.h
+		change_variable = {
+			which = utm_high_king_authority
+			value = 50
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = {
+						which = utm_high_king_authority
+						value = 100
+					}
+				}
+				set_variable = {
+					which = utm_high_king_authority
+					value = 100
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = utm.134
+	title = utm.134.tl	
+	desc = {
+		desc = utm.134.ds_economic
+		trigger = { has_global_flag = utm_amlharaz_economic_agenda }
+	}
+	desc = {
+		desc = utm.134.ds_military
+		trigger = { has_global_flag = utm_amlharaz_military_agenda }
+	}
+	desc = {
+		desc = utm.134.ds_political
+		trigger = { has_global_flag = utm_amlharaz_political_agenda }
+	}
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = { country_event = { id = utm.136 days = 120 } }
+	}
+	option = {
+		name = utm.134.a
+		ai_chance = { factor = 100 }
+		if = {
+			limit = {
+				has_global_flag = utm_amlharaz_economic_agenda
+			}
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_economic_1
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_economic_1}
+		}
+		else_if = {
+			limit = {
+				has_global_flag = utm_amlharaz_military_agenda
+			}
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_military_1
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_military_1}
+		}
+		else = {
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_political_1
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_political_1}
+		}
+		hidden_effect = {
+			set_variable = {
+				which = VoteDummy
+				which = PledgedAgendaSupporters
+			}
+			set_variable = {
+				which = PledgedAgendaSupporters
+				value = 0
+			}
+			every_country = {
+				limit = { has_country_flag = utm_amlharaz_leader }
+				set_variable = {
+					which = VoteDummy
+					which = prev
+				}
+				change_variable = {
+					which = utm_amlharaz_agenda1_votes
+					value = 1
+				}
+				change_variable = {            
+					which = utm_amlharaz_agenda1_votes
+					which = VoteDummy
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.134.b
+		ai_chance = { factor = 100 }
+		if = {
+			limit = {
+				has_global_flag = utm_amlharaz_economic_agenda
+			}
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_economic_2
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_economic_2}
+		}
+		else_if = {
+			limit = {
+				has_global_flag = utm_amlharaz_military_agenda
+			}
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_military_2
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_military_2}
+		}
+		else = {
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_political_2
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_political_2}
+		}
+		hidden_effect = {
+			set_variable = {
+				which = VoteDummy
+				which = PledgedAgendaSupporters
+			}
+			set_variable = {
+				which = PledgedAgendaSupporters
+				value = 0
+			}
+			every_country = {
+				limit = { has_country_flag = utm_amlharaz_leader }
+				set_variable = {
+					which = VoteDummy
+					which = prev
+				}
+				change_variable = {
+					which = utm_amlharaz_agenda2_votes
+					value = 1
+				}
+				change_variable = {            
+					which = utm_amlharaz_agenda2_votes
+					which = VoteDummy
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.134.c
+		ai_chance = { factor = 100 }
+		if = {
+			limit = {
+				has_global_flag = utm_amlharaz_economic_agenda
+			}
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_economic_3
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_economic_3 add_mercantilism = 3}
+			add_mercantilism = -3
+		}
+		else_if = {
+			limit = {
+				has_global_flag = utm_amlharaz_military_agenda
+			}
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_military_3
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_military_3}
+		}
+		else = {
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_political_3
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_political_3}
+		}
+		hidden_effect = {
+			set_variable = {
+				which = VoteDummy
+				which = PledgedAgendaSupporters
+			}
+			set_variable = {
+				which = PledgedAgendaSupporters
+				value = 0
+			}
+			every_country = {
+				limit = { has_country_flag = utm_amlharaz_leader }
+				set_variable = {
+					which = VoteDummy
+					which = prev
+				}
+				change_variable = {
+					which = utm_amlharaz_agenda3_votes
+					value = 1
+				}
+				change_variable = {            
+					which = utm_amlharaz_agenda3_votes
+					which = VoteDummy
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.134.d
+		ai_chance = { factor = 100 }
+		if = {
+			limit = {
+				has_global_flag = utm_amlharaz_economic_agenda
+			}
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_economic_4
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_economic_4 add_mercantilism = -3}
+			add_mercantilism = 3
+		}
+		else_if = {
+			limit = {
+				has_global_flag = utm_amlharaz_military_agenda
+			}
+			custom_tooltip = utm_if_agenda
+			add_country_modifier = {
+				name = utm_amlharaz_military_4
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_military_4}
+		}
+		else = {
+			custom_tooltip = utm_if_agenda
+			add_liberty_desire = 20
+			add_country_modifier = {
+				name = utm_amlharaz_political_4
+				duration = 3650
+			}
+			hidden_effect = {remove_country_modifier = utm_amlharaz_political_4 add_liberty_desire = -20}
+		}
+		hidden_effect = {
+			set_variable = {
+				which = VoteDummy
+				which = PledgedAgendaSupporters
+			}
+			set_variable = {
+				which = PledgedAgendaSupporters
+				value = 0
+			}
+			every_country = {
+				limit = { has_country_flag = utm_amlharaz_leader }
+				set_variable = {
+					which = VoteDummy
+					which = prev
+				}
+				change_variable = {
+					which = utm_amlharaz_agenda4_votes
+					value = 1
+				}
+				change_variable = {            
+					which = utm_amlharaz_agenda4_votes
+					which = VoteDummy
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = utm.135
+	title = utm.135.tl
+	desc =  utm.135.ds
+	picture = PARLIAMENT_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		random_list = {
+			1 = {
+				trigger = {
+					is_variable_equal = {
+						which = utm_amlharaz_agenda1_votes
+						which = utm_amlharaz_agenda2_votes
+					}
+					is_variable_equal = {
+						which = utm_amlharaz_agenda1_votes
+						which = utm_amlharaz_agenda3_votes
+					}
+					is_variable_equal = {
+						which = utm_amlharaz_agenda1_votes
+						which = utm_amlharaz_agenda4_votes
+					}
+				}
+				if = {
+					limit = {has_global_flag = utm_amlharaz_economic_agenda}
+					add_country_modifier = {
+						name = utm_amlharaz_economic_1
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_country_modifier = {
+							name = utm_amlharaz_economic_1
+							duration = 7300
+						}
+					}
+				}
+				else_if = {
+					limit = { has_global_flag = utm_amlharaz_military_agenda }
+					add_country_modifier = {
+						name = utm_amlharaz_military_1
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_country_modifier = {
+							name = utm_amlharaz_military_1
+							duration = 7300
+						}
+					}
+				}
+				else = {
+					limit = { has_global_flag = utm_amlharaz_political_agenda }
+					add_country_modifier = {
+						name = utm_amlharaz_political_1
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_country_modifier = {
+							name = utm_amlharaz_political_1
+							duration = 7300
+						}
+					}
+				}
+			}
+			1 = {
+				trigger = {
+					is_variable_equal = {
+						which = utm_amlharaz_agenda2_votes
+						which = utm_amlharaz_agenda1_votes
+					}
+					is_variable_equal = {
+						which = utm_amlharaz_agenda2_votes
+						which = utm_amlharaz_agenda3_votes
+					}
+					is_variable_equal = {
+						which = utm_amlharaz_agenda2_votes
+						which = utm_amlharaz_agenda4_votes
+					}
+				}
+				if = {
+					limit = {has_global_flag = utm_amlharaz_economic_agenda}
+					add_country_modifier = {
+						name = utm_amlharaz_economic_2
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_country_modifier = {
+							name = utm_amlharaz_economic_2
+							duration = 7300
+						}
+					}
+				}
+				else_if = {
+					limit = { has_global_flag = utm_amlharaz_military_agenda }
+					add_country_modifier = {
+						name = utm_amlharaz_military_2
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_country_modifier = {
+							name = utm_amlharaz_military_2
+							duration = 7300
+						}
+					}
+				}
+				else = {
+					limit = { has_global_flag = utm_amlharaz_political_agenda }
+					add_country_modifier = {
+						name = utm_amlharaz_political_2
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_country_modifier = {
+							name = utm_amlharaz_political_2
+							duration = 7300
+						}
+					}
+				}
+			}
+			1 = {
+				if = {
+					limit = {has_global_flag = utm_amlharaz_economic_agenda}
+					add_mercantilism = -3
+					add_country_modifier = {
+						name = utm_amlharaz_economic_3
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_mercantilism = -3
+						add_country_modifier = {
+							name = utm_amlharaz_economic_3
+							duration = 7300
+						}
+					}
+				}
+				else_if = {
+					limit = { has_global_flag = utm_amlharaz_military_agenda }
+					add_country_modifier = {
+						name = utm_amlharaz_military_3
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_country_modifier = {
+							name = utm_amlharaz_military_3
+							duration = 7300
+						}
+					}
+				}
+				else = {
+					limit = { has_global_flag = utm_amlharaz_political_agenda }
+					add_country_modifier = {
+						name = utm_amlharaz_political_3
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_country_modifier = {
+							name = utm_amlharaz_political_3
+							duration = 7300
+						}
+					}
+				}
+			}
+			1 = {
+				trigger = {
+					is_variable_equal = {
+						which = utm_amlharaz_agenda4_votes
+						which = utm_amlharaz_agenda1_votes
+					}
+					is_variable_equal = {
+						which = utm_amlharaz_agenda4_votes
+						which = utm_amlharaz_agenda2_votes
+					}
+					is_variable_equal = {
+						which = utm_amlharaz_agenda4_votes
+						which = utm_amlharaz_agenda3_votes
+					}
+				}
+				if = {
+					limit = {has_global_flag = utm_amlharaz_economic_agenda}
+					add_mercantilism = 3
+					add_country_modifier = {
+						name = utm_amlharaz_economic_4
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_mercantilism = 3
+						add_country_modifier = {
+							name = utm_amlharaz_economic_4
+							duration = 7300
+						}
+					}
+				}
+				else_if = {
+					limit = { has_global_flag = utm_amlharaz_military_agenda }
+					add_country_modifier = {
+						name = utm_amlharaz_military_4
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_country_modifier = {
+							name = utm_amlharaz_military_4
+							duration = 7300
+						}
+					}
+				}
+				else = {
+					limit = { has_global_flag = utm_amlharaz_political_agenda }
+					add_country_modifier = {
+						name = utm_amlharaz_political_4
+						duration = 7300
+					}
+					every_subject_country = {
+						limit = {
+							or = {
+								is_subject_of_type = utm_amlharaz_independent_hold
+								is_subject_of_type = utm_dwarven_vassal
+							}
+						}
+						add_liberty_desire = 20
+						add_country_modifier = {
+							name = utm_amlharaz_political_4
+							duration = 7300
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = utm.135.a
+	}
+}
+
+country_event = {
+	id = utm.136
+	title = utm.136.tl
+	desc = utm.136.desc
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm.136.a
+		if = { 
+			limit = {has_country_modifier = utm_amlharaz_economic_1 has_global_flag = utm_amlharaz_economic_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_economic_1 }
+			add_country_modifier = {
+				name = utm_amlharaz_economic_1
+				duration = 7300
+			}
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_economic_2 has_global_flag = utm_amlharaz_economic_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_economic_2 }
+			add_country_modifier = {
+				name = utm_amlharaz_economic_2
+				duration = 7300
+			}
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_economic_3 has_global_flag = utm_amlharaz_economic_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_economic_3 add_mercantilism = 3}
+			add_country_modifier = {
+				name = utm_amlharaz_economic_3
+				duration = 7300
+			}
+			add_mercantilism = -3
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_economic_4 has_global_flag = utm_amlharaz_economic_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_economic_4 add_mercantilism = -3}
+			add_country_modifier = {
+				name = utm_amlharaz_economic_4
+				duration = 7300
+			}
+			add_mercantilism = 3
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_military_1 has_global_flag = utm_amlharaz_military_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_military_1 }
+			add_country_modifier = {
+				name = utm_amlharaz_military_1
+				duration = 7300
+			}
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_military_2 has_global_flag = utm_amlharaz_military_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_military_2 }
+			add_country_modifier = {
+				name = utm_amlharaz_military_2
+				duration = 7300
+			}
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_military_3 has_global_flag = utm_amlharaz_military_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_military_3 }
+			add_country_modifier = {
+				name = utm_amlharaz_military_3
+				duration = 7300
+			}
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_military_4 has_global_flag = utm_amlharaz_military_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_military_4 }
+			add_country_modifier = {
+				name = utm_amlharaz_military_4
+				duration = 7300
+			}
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_political_1 has_global_flag = utm_amlharaz_political_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_political_1 }
+			add_country_modifier = {
+				name = utm_amlharaz_political_1
+				duration = 7300
+			}
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_political_2 has_global_flag = utm_amlharaz_political_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_political_2 }
+			add_country_modifier = {
+				name = utm_amlharaz_political_2
+				duration = 7300
+			}
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_political_3 has_global_flag = utm_amlharaz_political_agenda}
+			hidden_effect = { remove_country_modifier = utm_amlharaz_political_3 }
+			add_country_modifier = {
+				name = utm_amlharaz_political_3
+				duration = 7300
+			}
+		}
+		if = {
+			limit = {has_country_modifier = utm_amlharaz_political_4 has_global_flag = utm_amlharaz_political_agenda}
+			add_liberty_desire = 20
+			hidden_effect = { remove_country_modifier = utm_amlharaz_political_4 add_liberty_desire = -20}
+			add_country_modifier = {
+				name = utm_amlharaz_political_4
+				duration = 7300
+			}
+		}
+	}
+}
+
+country_event = {
+	id = utm.140
+	title = "utm.140.tl"
+	desc = "utm.140.ds"
+	picture = DIPLOMAT_INTERROGATION_eventPicture
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = utm_amlharaz_leader
+			}
+			every_country = {
+				limit = {
+					has_country_flag = utm_amlharaz_member
+					not = {war_with = root}
+					not = {is_subject_of = root }
+				}
+				root = {
+					create_subject = {
+						subject_type = utm_amlharaz_independent_hold
+						subject = prev
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = utm.140.a
+	}
+}

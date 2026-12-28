@@ -1,0 +1,1000 @@
+# GENERE par docs/generer_holds.py : domaine Holds (import d'Amldihr corrige)
+
+utm_estate_holds_better_integration = {
+	icon = privilege_better_integration
+	max_absolutism = -10
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 2 } }
+	influence = 0.05
+	loyalty = 0
+	check_valid_when_tag_switching = no
+	is_valid = {
+		any_subject_country = {
+			OR = {
+				is_subject_of_type = vassal
+				is_subject_of_type = client_vassal
+				is_subject_of_type = daimyo_vassal
+				is_subject_of_type = personal_union
+				is_subject_of_type = appanage
+				is_subject_of_type = utm_dwarven_vassal
+				AND = {
+					is_subject_of_type = ynnic_iosahar
+					ROOT = {
+						NOT = {
+							has_country_modifier = ynn_diplo
+						}
+					}
+				}
+			}
+		}
+	}
+	can_select = {
+	}
+	on_granted = {
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+	on_invalid = {
+	}
+	penalties = {
+	}
+	benefits = {
+		annexation_relations_impact = -1
+	}
+	cooldown_years = 10
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+utm_estate_holds_development_of_holds = {
+	icon = privilege_development_efficiency
+	loyalty = 0.1
+	influence = 0.05
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	is_valid = {
+		has_dlc = "Domination"
+	}
+	on_granted = {
+		custom_tooltip = utm_estate_holds_development_of_holds_gt
+		tooltip = {
+			add_province_modifier = {
+				name = utm_estate_holds_development_of_holds_mod
+				duration = -1
+			}
+		}
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+		custom_tooltip = utm_estate_holds_development_of_holds_rt
+	}
+	on_granted_province = {
+		if = {
+			limit = {
+				or = {
+					has_terrain = dwarven_hold
+					has_terrain = dwarven_hold_surface
+				}
+			}
+			add_province_modifier = {
+				name = utm_estate_holds_development_of_holds_mod
+				duration = -1
+			}
+		}
+	}
+	on_invalid_province = {
+		if = {
+			limit = { has_province_modifier = utm_estate_holds_development_of_holds_mod }
+			remove_province_modifier = utm_estate_holds_development_of_holds_mod
+		}
+	}
+	on_revoked_province = {
+		if = {
+			limit = { has_province_modifier = utm_estate_holds_development_of_holds_mod }
+			remove_province_modifier = utm_estate_holds_development_of_holds_mod
+		}
+	}
+
+	mechanics = {
+		no_estate_crownland_loss_from_developing
+	}
+	conditional_modifier = {
+		trigger = { has_country_flag = utm_shazstundihr_bound }
+		modifier = { build_cost = -0.05 }
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+utm_estate_holds_diet_right = {
+	icon = privilege_government
+	loyalty = 0.0
+	influence = 0.05
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	is_valid = {
+		has_dlc = "Domination"
+	}
+	on_granted = {
+		enable_estate_action = {
+			estate_action = CALL_DIET_HOLDS
+		}
+	}
+	on_invalid = {
+		disable_estate_action = {
+			estate_action = CALL_DIET_HOLDS
+		}
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+		disable_estate_action = {
+			estate_action = CALL_DIET_HOLDS
+		}
+	}
+	mechanics = {
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 0.1
+			is_absolutism_active = yes
+		}
+	}
+}
+
+utm_estate_holds_enlarge_administation = {
+	icon = privilege_recruit_minister
+	loyalty = 0.0
+	influence = 0.05
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	is_valid = {
+		has_dlc = "Domination"
+		NOT = { has_country_flag = estate_burghers_enlarge_administation_disabled }
+	}
+	can_select = {
+	}
+	on_granted = {
+		scaling_with_influence_privilege_tooltip = {
+			estate_privilege = utm_estate_holds_enlarge_administation
+		}
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+		scaling_with_influence_privilege_tooltip = {
+			estate_privilege = utm_estate_holds_enlarge_administation
+		}
+	}
+	influence_scaled_conditional_modifier = {	#Modifier that are applied if the specified conditions are true. At 100% Influence you gain 100% of the modifier.
+		trigger = {
+			NOT = {
+				estate_loyalty = {
+					estate = utm_estate_holds
+					loyalty = 30
+				}
+			}
+		}
+		modifier = {
+			expand_administration_cost = 0.25
+		}
+	}
+	influence_scaled_conditional_modifier = {	#Modifier that are applied if the specified conditions are true. At 100% Influence you gain 100% of the modifier.
+		trigger = {
+			estate_loyalty = {
+				estate = utm_estate_holds
+				loyalty = 30
+			}
+			NOT = {
+				estate_loyalty = {
+					estate = utm_estate_holds
+					loyalty = 60
+				}
+			}
+		}
+		modifier = {
+			expand_administration_cost = -0.25
+		}
+	}
+	influence_scaled_conditional_modifier = {	#Modifier that are applied if the specified conditions are true. At 100% Influence you gain 100% of the modifier.
+		trigger = {
+			estate_loyalty = {
+				estate = utm_estate_holds
+				loyalty = 60
+			}
+		}
+		modifier = {
+			expand_administration_cost = -0.5
+		}
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.03 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+utm_estate_holds_enlarge_representation = {
+	icon = privilege_diplo_power
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	influence = 0.05
+	loyalty = 0.05
+	check_valid_when_tag_switching = no
+	on_granted = {
+		custom_tooltip = utm_estate_holds_enlarge_representation_gt
+	}
+	is_valid = {
+		any_subject_country = {	
+			or = {
+				is_subject_of_type = utm_dwarven_vassal
+			}
+		}
+	}
+	can_select = {
+		is_emperor_of_china = no #Anbennar
+		any_subject_country = {	
+			or = {
+				is_subject_of_type = utm_dwarven_vassal
+			}
+		}
+	}
+	penalties = {
+	}
+	benefits = {
+	}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 2}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 4}}}modifier = { diplomatic_upkeep = 1 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 4}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 6}}}modifier = { diplomatic_upkeep = 2 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 6}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 8}}}modifier = { diplomatic_upkeep = 3 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 8}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 10}}}modifier = { diplomatic_upkeep = 4 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 10}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 12}}}modifier = { diplomatic_upkeep = 5 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 12}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 14}}}modifier = { diplomatic_upkeep = 6 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 14}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 16}}}modifier = { diplomatic_upkeep = 7 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 16}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 18}}}modifier = { diplomatic_upkeep = 8 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 18}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 20}}}modifier = { diplomatic_upkeep = 9 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 20}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 22}}}modifier = { diplomatic_upkeep = 10 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 22}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 24}}}modifier = { diplomatic_upkeep = 11 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 24}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 26}}}modifier = { diplomatic_upkeep = 12 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 26}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 28}}}modifier = { diplomatic_upkeep = 13 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 28}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 30}}}modifier = { diplomatic_upkeep = 14 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 30}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 32}}}modifier = { diplomatic_upkeep = 15 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 32}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 34}}}modifier = { diplomatic_upkeep = 16 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 34}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 36}}}modifier = { diplomatic_upkeep = 17 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 36}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 38}}}modifier = { diplomatic_upkeep = 18 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 38}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 40}}}modifier = { diplomatic_upkeep = 19 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 40}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 42}}}modifier = { diplomatic_upkeep = 20 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 42}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 44}}}modifier = { diplomatic_upkeep = 21 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 44}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 46}}}modifier = { diplomatic_upkeep = 22 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 46}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 48}}}modifier = { diplomatic_upkeep = 23 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 48}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 50}}}modifier = { diplomatic_upkeep = 24 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 50}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 52}}}modifier = { diplomatic_upkeep = 25 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 52}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 54}}}modifier = { diplomatic_upkeep = 26 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 54}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 56}}}modifier = { diplomatic_upkeep = 27 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 56}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 58}}}modifier = { diplomatic_upkeep = 28 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 58}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 60}}}modifier = { diplomatic_upkeep = 29 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 60}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 62}}}modifier = { diplomatic_upkeep = 30 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 62}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 64}}}modifier = { diplomatic_upkeep = 31 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 64}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 66}}}modifier = { diplomatic_upkeep = 32 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 66}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 68}}}modifier = { diplomatic_upkeep = 33 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 68}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 70}}}modifier = { diplomatic_upkeep = 34 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 70}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 72}}}modifier = { diplomatic_upkeep = 35 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 72}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 74}}}modifier = { diplomatic_upkeep = 36 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 74}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 76}}}modifier = { diplomatic_upkeep = 37 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 76}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 78}}}modifier = { diplomatic_upkeep = 38 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 78}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 80}}}modifier = { diplomatic_upkeep = 39 }}
+	conditional_modifier = { trigger = { calc_true_if = { all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 80}not = {calc_true_if = {all_subject_country = {is_subject_of_type = utm_dwarven_vassal}
+				amount = 82}}}modifier = { diplomatic_upkeep = 40 }}
+	ai_will_do = {
+		factor = 2
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+}
+
+utm_estate_holds_holds_primacy = {
+	icon = privilege_military_power
+	land_share = 10
+	loyalty = 0.05
+	is_valid = {
+		has_country_flag = utm_oaths_renewed
+	}
+	can_select = {
+	}
+	on_granted = {
+	}
+	penalties = {
+	}
+	benefits = {
+		country_military_power = 1
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	conditional_modifier = {
+		trigger = { has_country_flag = farranean_mana_privileges }
+		modifier = { nobles_loyalty_modifier = 0.1 }
+	}
+	ai_will_do = {
+		factor = 100
+		modifier = {
+			factor = 0
+			OR = {
+				NOT = { crown_land_share = 30 }
+				estate_influence = {
+					estate = utm_estate_holds
+					influence = 95
+				}
+			}
+			NOT = { has_estate_privilege = utm_estate_holds_holds_primacy }
+		}
+		modifier = {
+			factor = 0.8
+			OR = {
+				NOT = { crown_land_share = 35 }
+				AND = {
+					is_absolutism_active = yes
+					NOT = { crown_land_share = 55 }
+				}
+			}
+			NOT = { has_estate_privilege = utm_estate_holds_holds_primacy }
+		}
+		modifier = {
+			factor = 0.8
+			is_absolutism_active = yes
+		}
+		modifier = {
+			factor = 1.25
+			NOT = { mil = 2 }
+		}
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+}
+
+utm_estate_holds_land_rights = {
+	icon = privilege_grant_autonomy
+	land_share = 5
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	loyalty = 0.05
+	influence = 0.05
+	is_valid = {
+		NOT = { OR = { religion = gods_of_the_taychend religion = oren_nayiru } } 
+		NOT = { has_country_flag = active_tree }
+	}
+	can_select = {
+	}
+	on_granted = {
+	}
+	penalties = {
+	}
+
+	benefits = {
+		governing_capacity = 100
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	ai_will_do = {
+		factor = 5
+		modifier = {
+			factor = 1.4
+			num_of_territories = 5
+		}
+		modifier = {
+			factor = 1.5
+			num_of_territories = 10
+		}
+		modifier = {
+			factor = 1.5
+			num_of_territories = 15
+		}
+		modifier = {
+			factor = 0
+			OR = {
+				NOT = { crown_land_share = 25 }
+				estate_influence = {
+					estate = utm_estate_holds
+					influence = 75
+				}
+			}
+			NOT = { has_estate_privilege = utm_estate_holds_land_rights }
+		}
+		modifier = {
+			factor = 3
+			OR = {
+				AND = {
+					governing_capacity_percentage = 0.9
+					NOT = { has_estate_privilege = utm_estate_holds_land_rights }
+				}
+				#The trigger below should make sure that the AI actually keeps this privilege when enacting it early game
+				AND = {
+					governing_capacity_percentage = 0.6
+					has_estate_privilege = utm_estate_holds_land_rights
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = { governing_capacity_percentage = 0.5 }
+		}
+		modifier = {
+			factor = 0.8
+			OR = {
+				NOT = { crown_land_share = 40 }
+				AND = {
+					is_absolutism_active = yes
+					NOT = { crown_land_share = 60 }
+				}
+			}
+			NOT = { has_estate_privilege = utm_estate_holds_land_rights }
+		}
+		modifier = {
+			factor = 0.8
+			OR = {
+				NOT = { crown_land_share = 30 }
+				AND = {
+					is_absolutism_active = yes
+					NOT = { crown_land_share = 50 }
+				}
+			}
+			NOT = { has_estate_privilege = utm_estate_holds_land_rights }
+		}
+		modifier = {
+			factor = 0.8
+			is_absolutism_active = yes
+		}
+		modifier = {
+			factor = 2
+			governing_capacity_percentage = 0.9
+		}
+		modifier = {
+			factor = 3
+			governing_capacity_percentage = 1
+		}
+		modifier = {
+			factor = 10
+			governing_capacity_percentage = 1.2
+		}
+		modifier = {
+			factor = 8
+			NOT = { adm_tech = 12 }
+			governing_capacity_percentage = 0.8
+		}
+		modifier = {
+			factor = 5
+			NOT = { adm_tech = 12 }
+			NOT = { government_rank = 1 }
+			governing_capacity_percentage = 0.65
+		}
+		modifier = {
+			factor = 0.75
+			has_estate_privilege = estate_nobles_land_rights
+		}
+		modifier = {
+			factor = 0.75
+			has_estate_privilege = estate_church_land_rights
+		}
+		modifier = {
+			factor = 0.75
+			has_estate_privilege = estate_burghers_land_rights
+		}
+		modifier = {
+			factor = 0.75
+			has_estate_privilege = estate_cossacks_land_rights
+		}
+		modifier = {
+			factor = 0.75
+			has_estate_privilege = estate_nomadic_tribes_land_rights
+		}
+		#Anbennar ones
+		modifier = {
+			factor = 0.75
+			has_estate_privilege = estate_adventurers_ennoblement_of_adventurers
+		}
+		modifier = {
+			factor = 0.75
+			has_estate_privilege = estate_monstrous_tribes_land_rights
+		}
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+}
+
+utm_estate_holds_local_taxation = {
+	icon = privilege_ducats
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }																										 
+	loyalty = 0.05
+	influence = 0.05
+	is_valid = {
+		NOT = { has_country_flag = utm_estate_holds_local_taxation_disabled }
+	}
+	on_granted = {
+		custom_tooltip = utm_subject_increase_25_gt
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+		custom_tooltip = utm_subject_increase_25_rt
+	}
+	benefits = {
+		global_tax_modifier = 0.1
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+utm_estate_holds_many_capitals = {
+	icon = privilege_decentralized
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }	
+	conditional_modifier = { 
+		trigger = { has_country_flag = utm_gronstunad_bound } 
+		modifier = { 
+			max_absolutism = 5 
+			global_prosperity_growth = 0.5
+		} 
+	}																								 
+	loyalty = 0.1
+	influence = 0.1
+	is_valid = {
+		NOT = { has_country_flag = utm_estate_holds_many_capitals_disabled }
+	}
+	on_granted = {
+		custom_tooltip = utm_estate_holds_many_capitals_gt
+		tooltip = {
+			add_province_modifier = {
+				name = utm_estate_holds_many_capitals_mod
+				duration = -1
+			}
+		}
+	}
+	on_granted_province = {
+		if = {
+			limit = {
+				or = {
+					has_terrain = dwarven_hold
+					has_terrain = dwarven_hold_surface
+				}
+			}
+			add_province_modifier = {
+				name = utm_estate_holds_many_capitals_mod
+				duration = -1
+			}
+		}
+	}
+	on_invalid_province = {
+		if = {
+			limit = { has_province_modifier = utm_estate_holds_many_capitals_mod }
+			remove_province_modifier = utm_estate_holds_many_capitals_mod
+		}
+	}
+	on_revoked_province = {
+		if = {
+			limit = { has_province_modifier = utm_estate_holds_many_capitals_mod }
+			remove_province_modifier = utm_estate_holds_many_capitals_mod
+		}
+	}
+	ai_will_do = {
+		factor = 0
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+}
+
+utm_estate_holds_promote_local_administration = {
+	icon = privilege_autonomy
+	loyalty = 0.0
+	influence = 0.1
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	is_valid = {
+		has_dlc = "Domination"
+		NOT = { has_country_flag = utm_estate_holds_promote_local_administration_disabled }
+	}
+	loyalty_scaled_conditional_modifier = {
+		trigger = { always = yes }
+		modifier = {
+			global_autonomy = -0.05
+			state_maintenance_modifier = -0.25
+		}
+	}
+	on_granted = {
+		scaling_with_loyalty_privilege_tooltip = {
+			estate_privilege = utm_estate_holds_promote_local_administration
+		}
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+		scaling_with_loyalty_privilege_tooltip = {
+			estate_privilege = utm_estate_holds_promote_local_administration
+		}
+	}
+	on_invalid = {
+		scaling_with_loyalty_privilege_tooltip = {
+			estate_privilege = utm_estate_holds_promote_local_administration
+		}
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.03 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+utm_estate_holds_protected_rights = {
+	icon = privilege_land_rights
+	land_share = 5
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	loyalty = 0.1
+	influence = 0.1
+	is_valid = {
+		NOT = { has_country_flag = utm_estate_holds_protected_rights_disabled }							
+	}
+	can_select = {
+	}
+	can_revoke = {
+	}
+	on_granted = {
+	}
+	modifier_by_land_ownership = {
+		liberty_desire_from_subject_development = -0.5
+	}
+	penalties = {
+	}
+	benefits = {
+		
+	}
+	mechanics = {
+		exempt_from_seize_land
+	}
+	cooldown_years = 25
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.03 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 0
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+}
+
+utm_estate_holds_racial_diversity = {
+	icon = privilege_multiple_professions
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }																										 
+	influence = 0.05
+	loyalty = 0.05
+	is_valid = {
+		NOT = { has_estate_privilege = utm_estate_holds_racial_homogeny }
+		culture_group = dwarven
+	}
+	can_select = {
+		NOT = { has_estate_privilege = utm_estate_holds_racial_homogeny }
+		culture_group = dwarven
+	}
+	on_granted = {
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+	penalties = {
+	}
+	benefits = {
+		promote_culture_cost = -0.5
+		num_accepted_cultures = 1
+	}
+	ai_will_do = {
+	}
+}
+
+utm_estate_holds_racial_homogeny = {
+	icon = privilege_one_faith_one_culture
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }																										 
+	influence = 0.05
+	loyalty = 0.05
+	is_valid = {
+		NOT = { has_estate_privilege = utm_estate_holds_racial_diversity }
+		culture_group = dwarven
+	}
+	can_select = {
+		NOT = { has_estate_privilege = utm_estate_holds_racial_diversity }
+		custom_trigger_tooltip = {
+			tooltip = utm_is_purging_or_expelling_2_monster_races_tt
+			calc_true_if = {
+				has_country_modifier = racial_pop_centaur_expulsion
+				has_country_modifier = racial_pop_elven_expulsion
+				has_country_modifier = racial_pop_half_elven_expulsion
+				has_country_modifier = racial_pop_half_orcish_expulsion
+				has_country_modifier = racial_pop_halfling_expulsion
+				has_country_modifier = racial_pop_lizardfolk_expulsion
+				has_country_modifier = racial_pop_orcish_expulsion
+				has_country_modifier = racial_pop_ruinborn_expulsion
+				has_country_modifier = racial_pop_gnomish_expulsion
+				has_country_modifier = racial_pop_gnollish_expulsion
+				has_country_modifier = racial_pop_kobold_expulsion
+				has_country_modifier = racial_pop_goblin_expulsion
+				has_country_modifier = racial_pop_hobgoblin_expulsion
+				has_country_modifier = racial_pop_harimari_expulsion
+				has_country_modifier = racial_pop_harpy_expulsion
+				has_country_modifier = racial_pop_troll_expulsion
+				has_country_modifier = racial_pop_ogre_expulsion
+				has_country_modifier = racial_pop_centaur_purge
+				has_country_modifier = racial_pop_elven_purge
+				has_country_modifier = racial_pop_half_elven_purge
+				has_country_modifier = racial_pop_half_orcish_purge
+				has_country_modifier = racial_pop_halfling_purge
+				has_country_modifier = racial_pop_lizardfolk_purge
+				has_country_modifier = racial_pop_orcish_purge
+				has_country_modifier = racial_pop_ruinborn_purge
+				has_country_modifier = racial_pop_gnomish_purge
+				has_country_modifier = racial_pop_gnollish_purge
+				has_country_modifier = racial_pop_kobold_purge
+				has_country_modifier = racial_pop_goblin_purge
+				has_country_modifier = racial_pop_hobgoblin_purge
+				has_country_modifier = racial_pop_harimari_purge
+				has_country_modifier = racial_pop_harpy_purge
+				has_country_modifier = racial_pop_troll_purge
+				has_country_modifier = racial_pop_ogre_purge
+				amount = 2
+			}
+		}
+	}
+	on_granted = {
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+	penalties = {
+	}
+	benefits = {
+		diplomats = 1
+	}
+	ai_will_do = {
+	}
+}
+
+utm_estate_holds_right_of_counsel = {
+	icon = privilege_royal_authority
+	max_absolutism = -10
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 2 } }
+	loyalty = 0.1
+	influence = 0.1
+	is_valid = {
+		NOT = { has_country_flag = active_chain }
+	}
+	penalties = {
+	}
+	benefits = {
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 0
+			is_absolutism_active = yes
+		}
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+}
+
+utm_estate_holds_statesman_servitude = {
+	icon = privilege_diplomat
+	loyalty = 0.0
+	influence = 0.05
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	is_valid = {
+		has_dlc = "Domination"
+		#anbennar
+		NOT = {
+			has_country_flag = g27_sus_statesmen
+		}
+	}
+	can_select = {
+	}
+	on_granted = {
+		enable_estate_action = {
+			estate_action = RECRUIT_MINISTER_HOLDS
+		}
+	}
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+		disable_estate_action = {
+			estate_action = RECRUIT_MINISTER_HOLDS
+		}
+	}
+	on_invalid = {
+		disable_estate_action = {
+			estate_action = RECRUIT_MINISTER_HOLDS
+		}
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+utm_estate_holds_statutory_rights = {
+	icon = privilege_dominion_law
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	influence = 0.1
+	is_valid = {
+		has_estate_privilege = utm_estate_holds_statutory_rights
+	}
+	on_granted = {
+		change_estate_land_share = {
+			estate = all
+			share = -30
+		}
+	}
+	penalties = {
+		min_autonomy = 25
+	}
+	benefits = {
+	}
+	conditional_modifier = {
+		trigger = { has_government_mechanic = russian_modernization_mechanic }
+		modifier = { monthly_russian_modernization = -0.05 }
+	}
+	#conditional_modifier = {
+	#	trigger = { has_government_mechanic = ottoman_decadence_mechanic }
+	#	modifier = { monthly_ottoman_decadence = 0.02 }
+	#}
+	ai_will_do = {
+		factor = 0
+	}
+
+	cooldown_years = 20
+	on_revoked = {
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+}

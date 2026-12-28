@@ -1,0 +1,90 @@
+# GENERE par docs/generer_savoirs.py : ne pas modifier a la main.
+# Savoirs cibles : creusage des holds et vitesse sur les rails nains. Cumulatifs.
+
+utm_dig_5 = { # Stone Ledgers
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = { owner = { dip_tech = 5 } }
+	local_build_time = -0.1
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_rail_7 = { # Load-Bearing Arches
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_province_modifier = restored_rail has_province_modifier = advanced_rail has_province_modifier = rocket_rail } }
+	trigger = { owner = { dip_tech = 7 } }
+	local_friendly_movement_speed = 0.1
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_dig_9 = { # Light Shafts
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = { owner = { dip_tech = 9 } }
+	local_build_time = -0.1
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_dig_11 = { # Counterweight Lifts
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = { owner = { dip_tech = 11 } }
+	local_build_time = -0.1
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_dig_13 = { # Mining Companies
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = { owner = { dip_tech = 13 } }
+	local_build_time = -0.1
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_rail_15 = { # Hanging Bridges
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_province_modifier = restored_rail has_province_modifier = advanced_rail has_province_modifier = rocket_rail } }
+	trigger = { owner = { dip_tech = 15 } }
+	local_friendly_movement_speed = 0.1
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_dig_19 = { # Mother Foundries
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = { owner = { dip_tech = 19 } }
+	local_build_time = -0.1
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_rail_21 = { # Great Dwarovar Network
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_province_modifier = restored_rail has_province_modifier = advanced_rail has_province_modifier = rocket_rail } }
+	trigger = { owner = { dip_tech = 21 } }
+	local_friendly_movement_speed = 0.15
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_dig_25 = { # Legions of the Mountain
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = { owner = { dip_tech = 25 } }
+	local_build_time = -0.1
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_rail_27 = { # Rails of the Deep
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_province_modifier = restored_rail has_province_modifier = advanced_rail has_province_modifier = rocket_rail } }
+	trigger = { owner = { dip_tech = 27 } }
+	local_friendly_movement_speed = 0.15
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_surface_colony = {
+	potential = { is_colony = yes owner = { has_country_flag = utm_under_mountain } NOT = { superregion = east_serpentspine_superregion } NOT = { superregion = west_serpentspine_superregion } NOT = { province_id = 3065 } }
+	trigger = { always = yes }
+	local_colonial_growth = -1000
+	on_activation = { }
+	on_deactivation = { }
+}

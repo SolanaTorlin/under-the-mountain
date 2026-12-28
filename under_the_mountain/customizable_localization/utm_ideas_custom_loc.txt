@@ -1,0 +1,73 @@
+# GENERE par docs/generer_idees.py : noms et textes des idees navales gardees, selon Under the Mountain
+
+defined_text = {
+	name = GetUtm_quality_education
+	text = { localisation_key = utm_quality_education trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_quality_education }
+}
+
+defined_text = {
+	name = GetUtm_quality_education_desc
+	text = { localisation_key = utm_quality_education_desc trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_quality_education_desc }
+}
+
+defined_text = {
+	name = GetUtm_escort_ships
+	text = { localisation_key = utm_escort_ships trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_escort_ships }
+}
+
+defined_text = {
+	name = GetUtm_escort_ships_desc
+	text = { localisation_key = utm_escort_ships_desc trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_escort_ships_desc }
+}
+
+defined_text = {
+	name = GetUtm_naval_drill
+	text = { localisation_key = utm_naval_drill trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_naval_drill }
+}
+
+defined_text = {
+	name = GetUtm_naval_drill_desc
+	text = { localisation_key = utm_naval_drill_desc trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_naval_drill_desc }
+}
+
+defined_text = {
+	name = GetUtm_copper_bottoms
+	text = { localisation_key = utm_copper_bottoms trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_copper_bottoms }
+}
+
+defined_text = {
+	name = GetUtm_copper_bottoms_desc
+	text = { localisation_key = utm_copper_bottoms_desc trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_copper_bottoms_desc }
+}
+
+defined_text = {
+	name = GetUtm_privateers
+	text = { localisation_key = utm_privateers trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_privateers }
+}
+
+defined_text = {
+	name = GetUtm_privateers_desc
+	text = { localisation_key = utm_privateers_desc trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_privateers_desc }
+}
+
+defined_text = {
+	name = GetUtm_vice_roys
+	text = { localisation_key = utm_vice_roys trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_vice_roys }
+}
+
+defined_text = {
+	name = GetUtm_vice_roys_desc
+	text = { localisation_key = utm_vice_roys_desc trigger = { has_country_flag = utm_under_mountain } }
+	text = { localisation_key = utm_orig_vice_roys_desc }
+}

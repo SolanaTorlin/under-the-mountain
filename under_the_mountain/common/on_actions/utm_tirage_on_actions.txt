@@ -1,0 +1,16 @@
+# GENERE par docs/generer_evenements.py : evenements de tirage et rencontres d'expedition
+on_five_year_pulse_3 = {
+	random_events = {
+		1000 = 0
+		100 = utm_ev.1
+		100 = utm_ev.2
+		100 = utm_ev.3
+		100 = utm_ev.4
+		100 = utm_ev.5
+		100 = utm_ev.6
+		100 = utm_ev.7
+		100 = utm_ev.8
+		100 = utm_ev.9
+		100 = utm_ev.10
+	}
+}

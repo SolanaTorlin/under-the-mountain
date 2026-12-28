@@ -1,0 +1,43 @@
+# GENERE par docs/generer_idees.py : modificateurs d'icones des idees
+estate_utm_icons = {
+	modifier_definition = {
+		type = loyalty
+		key = utm_icon_utm_rail_engineers
+		trigger = { always = yes }
+	}
+	modifier_definition = {
+		type = loyalty
+		key = utm_icon_utm_deep_surveyors
+		trigger = { always = yes }
+	}
+	modifier_definition = {
+		type = loyalty
+		key = utm_icon_utm_deep_delvers
+		trigger = { always = yes }
+	}
+	modifier_definition = {
+		type = loyalty
+		key = utm_icon_utm_clan_envoys
+		trigger = { always = yes }
+	}
+	modifier_definition = {
+		type = loyalty
+		key = utm_icon_utm_great_halls
+		trigger = { always = yes }
+	}
+	modifier_definition = {
+		type = loyalty
+		key = utm_icon_utm_deep_forges
+		trigger = { always = yes }
+	}
+	modifier_definition = {
+		type = privileges
+		key = utm_icon_utm_voice_in_the_amlharaz
+		trigger = { always = yes }
+	}
+	modifier_definition = {
+		type = privileges
+		key = utm_rail_repair_10
+		trigger = { always = yes }
+	}
+}

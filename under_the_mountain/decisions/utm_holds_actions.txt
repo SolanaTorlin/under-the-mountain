@@ -1,0 +1,99 @@
+# GENERE par docs/generer_holds.py : domaine Holds (import d'Amldihr corrige)
+country_decisions = {
+
+	utm_estate_holds_call_diet = {
+		color = { 195 160 20 }
+		potential = {
+			has_enabled_estate_action = {
+				estate_action = CALL_DIET_HOLDS
+			}
+			has_estate = utm_estate_holds
+		}
+		allow = {
+			has_not_any_estate_disaster_active = yes
+			estate_action_off_cooldown = {
+				estate_action = CALL_DIET_HOLDS
+				days = 7300
+			}
+		}
+		effect = {
+			set_estate_action_cooldown = {
+				estate_action = CALL_DIET_HOLDS
+			}
+			estate_action = {
+				estate_action = CALL_DIET_HOLDS
+			}
+			increase_estate_action_counter = {
+				estate = utm_estate_holds
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				estate_influence = {
+					estate = utm_estate_holds
+					influence = 60
+				}
+				NOT = {
+					has_estate_agenda_of_estate = {
+						estate = utm_estate_holds
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				estate_loyalty = {
+					estate = utm_estate_holds
+					loyalty = 30
+				}
+				NOT = {
+					has_estate_agenda_of_estate = {
+						estate = utm_estate_holds
+					}
+				}
+			}
+			modifier = {
+				factor = 100
+				has_estate_agenda_of_estate = {
+					estate = utm_estate_holds
+				}
+			}
+		}
+	}
+
+	utm_estate_holds_recruit_minister = {
+		color = { 195 160 20 }
+		potential = {
+			has_enabled_estate_action = {
+				estate_action = RECRUIT_MINISTER_HOLDS
+			}
+			has_estate = utm_estate_holds
+		}
+		allow = {
+			has_not_any_estate_disaster_active = yes
+			estate_influence = {
+				estate = utm_estate_holds
+				influence = 40
+			}
+			estate_action_off_cooldown = {
+				estate_action = RECRUIT_MINISTER_HOLDS
+				days = 10950
+			}
+		}
+		effect = {
+			set_estate_action_cooldown = {
+				estate_action = RECRUIT_MINISTER_HOLDS
+			}
+			estate_action = {
+				estate_action = RECRUIT_MINISTER_HOLDS
+			}
+			increase_estate_action_counter = {
+				estate = utm_estate_holds
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

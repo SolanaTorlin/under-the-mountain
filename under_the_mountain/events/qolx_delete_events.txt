@@ -1,0 +1,966 @@
+# Genere par build.py (akt.py), ne pas modifier a la main
+namespace = qolx_delete_events
+country_event = {
+	id = qolx_delete_events.1
+	title = delete_building_macro_events.1.t
+	picture = GREAT_BUILDING_eventPicture
+	is_triggered_only = yes
+	desc = {
+		desc = qolx_delete_DA_local_market_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_local_market
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_arcane_appraiser_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_arcane_appraiser
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_arcane_tech_exchange_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_arcane_tech_exchange
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_navy_sailors_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_navy_sailors_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_navy_sailors_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_navy_sailors_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_navy_forcelimit_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_navy_forcelimit_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_navy_forcelimit_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_navy_forcelimit_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_manpower_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_manpower_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_manpower_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_manpower_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_forcelimit_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_forcelimit_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_forcelimit_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_forcelimit_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_warforged_building_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_warforged_building_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_warforged_building_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_warforged_building_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_warforged_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_warforged_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_warforged_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_warforged_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_automatory_desc
+		trigger = {
+			has_country_flag = qolx_del_automatory
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_tax_office_manufactory_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_tax_office_manufactory
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_government_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_government_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_government_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_government_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_steam_workshop_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_steam_workshop
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_electrical_workshop_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_electrical_workshop
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_artisan_building_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_artisan_building_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_artisan_building_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_artisan_building_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_artisan_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_artisan_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_assembler_building_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_assembler_building_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_assembler_building_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_assembler_building_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_assembler_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_assembler_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_religious_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_religious_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_religious_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_religious_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_tax_building_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_tax_building_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_tax_building_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_tax_building_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_tax_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_tax_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_tax_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_tax_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_tax_building_5_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_tax_building_5
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_road_building_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_road_building_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_road_building_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_road_building_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_road_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_road_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_road_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_road_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_education_building_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_education_building_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_education_building_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_education_building_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_education_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_education_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_PS_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_PS_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_PS_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_PS_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_PS_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_PS_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_PS_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_PS_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_PS_elemental_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_PS_elemental
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_PS_conceptual_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_PS_conceptual
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Alchemy_workshop_0_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Alchemy_workshop_0
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Alchemy_workshop_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Alchemy_workshop_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Alchemy_workshop_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Alchemy_workshop_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Alchemy_workshop_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Alchemy_workshop_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Factory_0_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Factory_0
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Factory_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Factory_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Factory_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Factory_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Factory_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Factory_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Runesmiths_branch_0_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Runesmiths_branch_0
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Runesmiths_branch_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Runesmiths_branch_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Runesmiths_branch_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Runesmiths_branch_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Runesmiths_branch_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Runesmiths_branch_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Hospital_0_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Hospital_0
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Hospital_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Hospital_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Hospital_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Hospital_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Hospital_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Hospital_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Smelting_Furnace_0_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Smelting_Furnace_0
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Smelting_Furnace_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Smelting_Furnace_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Smelting_Furnace_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Smelting_Furnace_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Smelting_Furnace_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Smelting_Furnace_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_steam_pipes_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_steam_pipes
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_electricity_cables_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_electricity_cables
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_railway_Restoration_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_railway_Restoration
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_railway_Advancement_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_railway_Advancement
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_deposit_building_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_deposit_building_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_deposit_building_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_deposit_building_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_deposit_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_deposit_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_deposit_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_deposit_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Elemental_building_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Elemental_building_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Elemental_building_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Elemental_building_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Elemental_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Elemental_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_Elemental_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_Elemental_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_conceptual_building_1_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_conceptual_building_1
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_conceptual_building_2_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_conceptual_building_2
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_conceptual_building_3_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_conceptual_building_3
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_conceptual_building_4_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_conceptual_building_4
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_SB_Alchemy_reagents_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_SB_Alchemy_reagents
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_SB_Arcane_metal_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_SB_Arcane_metal
+		}
+	}
+	desc = {
+		desc = qolx_delete_DA_SB_Building_materials_desc
+		trigger = {
+			has_country_flag = qolx_del_DA_SB_Building_materials
+		}
+	}
+	option = {
+		name = delete_building_macro_events.yes_im_sure
+		custom_tooltip = delete_building_macro_cannot_be_undone_tt
+		hidden_effect = {
+			if = {
+				limit = { has_country_flag = qolx_del_DA_local_market }
+				delete_buildings_macro_delete_building_type = { building = DA_local_market }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_arcane_appraiser }
+				delete_buildings_macro_delete_building_type = { building = DA_arcane_appraiser }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_arcane_tech_exchange }
+				delete_buildings_macro_delete_building_type = { building = DA_arcane_tech_exchange }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_navy_sailors_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_navy_sailors_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_navy_sailors_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_navy_sailors_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_navy_forcelimit_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_navy_forcelimit_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_navy_forcelimit_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_navy_forcelimit_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_manpower_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_manpower_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_manpower_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_manpower_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_forcelimit_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_forcelimit_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_forcelimit_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_forcelimit_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_warforged_building_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_warforged_building_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_warforged_building_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_warforged_building_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_warforged_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_warforged_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_warforged_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_warforged_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_automatory }
+				delete_buildings_macro_delete_building_type = { building = automatory }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_tax_office_manufactory }
+				delete_buildings_macro_delete_building_type = { building = DA_tax_office_manufactory }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_government_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_government_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_government_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_government_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_steam_workshop }
+				delete_buildings_macro_delete_building_type = { building = DA_steam_workshop }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_electrical_workshop }
+				delete_buildings_macro_delete_building_type = { building = DA_electrical_workshop }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_artisan_building_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_artisan_building_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_artisan_building_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_artisan_building_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_artisan_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_artisan_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_assembler_building_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_assembler_building_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_assembler_building_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_assembler_building_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_assembler_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_assembler_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_religious_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_religious_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_religious_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_religious_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_tax_building_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_tax_building_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_tax_building_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_tax_building_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_tax_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_tax_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_tax_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_tax_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_tax_building_5 }
+				delete_buildings_macro_delete_building_type = { building = DA_tax_building_5 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_road_building_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_road_building_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_road_building_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_road_building_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_road_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_road_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_road_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_road_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_education_building_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_education_building_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_education_building_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_education_building_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_education_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_education_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_PS_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_PS_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_PS_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_PS_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_PS_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_PS_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_PS_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_PS_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_PS_elemental }
+				delete_buildings_macro_delete_building_type = { building = DA_PS_elemental }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_PS_conceptual }
+				delete_buildings_macro_delete_building_type = { building = DA_PS_conceptual }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Alchemy_workshop_0 }
+				delete_buildings_macro_delete_building_type = { building = DA_Alchemy_workshop_0 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Alchemy_workshop_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_Alchemy_workshop_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Alchemy_workshop_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_Alchemy_workshop_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Alchemy_workshop_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_Alchemy_workshop_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Factory_0 }
+				delete_buildings_macro_delete_building_type = { building = DA_Factory_0 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Factory_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_Factory_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Factory_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_Factory_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Factory_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_Factory_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Runesmiths_branch_0 }
+				delete_buildings_macro_delete_building_type = { building = DA_Runesmiths_branch_0 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Runesmiths_branch_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_Runesmiths_branch_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Runesmiths_branch_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_Runesmiths_branch_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Runesmiths_branch_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_Runesmiths_branch_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Hospital_0 }
+				delete_buildings_macro_delete_building_type = { building = DA_Hospital_0 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Hospital_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_Hospital_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Hospital_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_Hospital_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Hospital_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_Hospital_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Smelting_Furnace_0 }
+				delete_buildings_macro_delete_building_type = { building = DA_Smelting_Furnace_0 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Smelting_Furnace_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_Smelting_Furnace_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Smelting_Furnace_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_Smelting_Furnace_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Smelting_Furnace_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_Smelting_Furnace_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_steam_pipes }
+				delete_buildings_macro_delete_building_type = { building = DA_steam_pipes }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_electricity_cables }
+				delete_buildings_macro_delete_building_type = { building = DA_electricity_cables }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_railway_Restoration }
+				delete_buildings_macro_delete_building_type = { building = DA_railway_Restoration }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_railway_Advancement }
+				delete_buildings_macro_delete_building_type = { building = DA_railway_Advancement }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_deposit_building_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_deposit_building_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_deposit_building_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_deposit_building_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_deposit_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_deposit_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_deposit_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_deposit_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Elemental_building_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_Elemental_building_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Elemental_building_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_Elemental_building_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Elemental_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_Elemental_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_Elemental_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_Elemental_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_conceptual_building_1 }
+				delete_buildings_macro_delete_building_type = { building = DA_conceptual_building_1 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_conceptual_building_2 }
+				delete_buildings_macro_delete_building_type = { building = DA_conceptual_building_2 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_conceptual_building_3 }
+				delete_buildings_macro_delete_building_type = { building = DA_conceptual_building_3 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_conceptual_building_4 }
+				delete_buildings_macro_delete_building_type = { building = DA_conceptual_building_4 }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_SB_Alchemy_reagents }
+				delete_buildings_macro_delete_building_type = { building = DA_SB_Alchemy_reagents }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_SB_Arcane_metal }
+				delete_buildings_macro_delete_building_type = { building = DA_SB_Arcane_metal }
+			}
+			if = {
+				limit = { has_country_flag = qolx_del_DA_SB_Building_materials }
+				delete_buildings_macro_delete_building_type = { building = DA_SB_Building_materials }
+			}
+		}
+	}
+	option = {
+		name = "nevermind"
+	}
+	after = {
+		clr_country_flag = qolx_deleting
+		clr_country_flag = qolx_del_DA_local_market
+		clr_country_flag = qolx_del_DA_arcane_appraiser
+		clr_country_flag = qolx_del_DA_arcane_tech_exchange
+		clr_country_flag = qolx_del_DA_navy_sailors_building_3
+		clr_country_flag = qolx_del_DA_navy_sailors_building_4
+		clr_country_flag = qolx_del_DA_navy_forcelimit_building_3
+		clr_country_flag = qolx_del_DA_navy_forcelimit_building_4
+		clr_country_flag = qolx_del_DA_manpower_building_3
+		clr_country_flag = qolx_del_DA_manpower_building_4
+		clr_country_flag = qolx_del_DA_forcelimit_building_3
+		clr_country_flag = qolx_del_DA_forcelimit_building_4
+		clr_country_flag = qolx_del_DA_warforged_building_1
+		clr_country_flag = qolx_del_DA_warforged_building_2
+		clr_country_flag = qolx_del_DA_warforged_building_3
+		clr_country_flag = qolx_del_DA_warforged_building_4
+		clr_country_flag = qolx_del_automatory
+		clr_country_flag = qolx_del_DA_tax_office_manufactory
+		clr_country_flag = qolx_del_DA_government_building_3
+		clr_country_flag = qolx_del_DA_government_building_4
+		clr_country_flag = qolx_del_DA_steam_workshop
+		clr_country_flag = qolx_del_DA_electrical_workshop
+		clr_country_flag = qolx_del_DA_artisan_building_1
+		clr_country_flag = qolx_del_DA_artisan_building_2
+		clr_country_flag = qolx_del_DA_artisan_building_3
+		clr_country_flag = qolx_del_DA_assembler_building_1
+		clr_country_flag = qolx_del_DA_assembler_building_2
+		clr_country_flag = qolx_del_DA_assembler_building_3
+		clr_country_flag = qolx_del_DA_religious_building_3
+		clr_country_flag = qolx_del_DA_religious_building_4
+		clr_country_flag = qolx_del_DA_tax_building_1
+		clr_country_flag = qolx_del_DA_tax_building_2
+		clr_country_flag = qolx_del_DA_tax_building_3
+		clr_country_flag = qolx_del_DA_tax_building_4
+		clr_country_flag = qolx_del_DA_tax_building_5
+		clr_country_flag = qolx_del_DA_road_building_1
+		clr_country_flag = qolx_del_DA_road_building_2
+		clr_country_flag = qolx_del_DA_road_building_3
+		clr_country_flag = qolx_del_DA_road_building_4
+		clr_country_flag = qolx_del_DA_education_building_1
+		clr_country_flag = qolx_del_DA_education_building_2
+		clr_country_flag = qolx_del_DA_education_building_3
+		clr_country_flag = qolx_del_DA_PS_1
+		clr_country_flag = qolx_del_DA_PS_2
+		clr_country_flag = qolx_del_DA_PS_3
+		clr_country_flag = qolx_del_DA_PS_4
+		clr_country_flag = qolx_del_DA_PS_elemental
+		clr_country_flag = qolx_del_DA_PS_conceptual
+		clr_country_flag = qolx_del_DA_Alchemy_workshop_0
+		clr_country_flag = qolx_del_DA_Alchemy_workshop_1
+		clr_country_flag = qolx_del_DA_Alchemy_workshop_2
+		clr_country_flag = qolx_del_DA_Alchemy_workshop_3
+		clr_country_flag = qolx_del_DA_Factory_0
+		clr_country_flag = qolx_del_DA_Factory_1
+		clr_country_flag = qolx_del_DA_Factory_2
+		clr_country_flag = qolx_del_DA_Factory_3
+		clr_country_flag = qolx_del_DA_Runesmiths_branch_0
+		clr_country_flag = qolx_del_DA_Runesmiths_branch_1
+		clr_country_flag = qolx_del_DA_Runesmiths_branch_2
+		clr_country_flag = qolx_del_DA_Runesmiths_branch_3
+		clr_country_flag = qolx_del_DA_Hospital_0
+		clr_country_flag = qolx_del_DA_Hospital_1
+		clr_country_flag = qolx_del_DA_Hospital_2
+		clr_country_flag = qolx_del_DA_Hospital_3
+		clr_country_flag = qolx_del_DA_Smelting_Furnace_0
+		clr_country_flag = qolx_del_DA_Smelting_Furnace_1
+		clr_country_flag = qolx_del_DA_Smelting_Furnace_2
+		clr_country_flag = qolx_del_DA_Smelting_Furnace_3
+		clr_country_flag = qolx_del_DA_steam_pipes
+		clr_country_flag = qolx_del_DA_electricity_cables
+		clr_country_flag = qolx_del_DA_railway_Restoration
+		clr_country_flag = qolx_del_DA_railway_Advancement
+		clr_country_flag = qolx_del_DA_deposit_building_1
+		clr_country_flag = qolx_del_DA_deposit_building_2
+		clr_country_flag = qolx_del_DA_deposit_building_3
+		clr_country_flag = qolx_del_DA_deposit_building_4
+		clr_country_flag = qolx_del_DA_Elemental_building_1
+		clr_country_flag = qolx_del_DA_Elemental_building_2
+		clr_country_flag = qolx_del_DA_Elemental_building_3
+		clr_country_flag = qolx_del_DA_Elemental_building_4
+		clr_country_flag = qolx_del_DA_conceptual_building_1
+		clr_country_flag = qolx_del_DA_conceptual_building_2
+		clr_country_flag = qolx_del_DA_conceptual_building_3
+		clr_country_flag = qolx_del_DA_conceptual_building_4
+		clr_country_flag = qolx_del_DA_SB_Alchemy_reagents
+		clr_country_flag = qolx_del_DA_SB_Arcane_metal
+		clr_country_flag = qolx_del_DA_SB_Building_materials
+	}
+}

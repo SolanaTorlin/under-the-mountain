@@ -1,0 +1,43 @@
+# GENERE par docs/generer_restauration.py : pactes de restauration (privilege ameliore tant que le pacte et le privilege sont la)
+
+utm_resto_commercial_board = {
+	potential = { has_country_flag = utm_seghdihr_bound }
+	trigger = { has_estate_privilege = estate_burghers_commercial_board_of_advice }
+	max_absolutism = 5
+	stability_cost_modifier = -0.1
+}
+
+utm_resto_patronage = {
+	potential = { has_country_flag = utm_ovlad_lodhum_bound }
+	trigger = { has_estate_privilege = estate_burghers_patronage_of_the_arts }
+	prestige = 0.5
+	global_tax_modifier = 0.05
+}
+
+utm_resto_glass_monopoly = {
+	potential = { has_country_flag = utm_orlghelovar_bound }
+	trigger = { has_estate_privilege = estate_burghers_monopoly_of_glass }
+	max_absolutism = 10
+	yearly_innovativeness = 0.25
+}
+
+utm_resto_glass_diamonds = {
+	potential = { has_country_flag = utm_arg_ordstun_bound }
+	trigger = { has_estate_privilege = estate_burghers_monopoly_of_glass }
+	technology_cost = -0.05
+}
+
+utm_resto_courtiers = {
+	potential = { has_country_flag = utm_grozumdihr_bound }
+	trigger = { has_estate_privilege = estate_adventurers_advisors }
+	max_absolutism = 5
+	stability_cost_modifier = -0.25
+}
+
+utm_resto_rogues = {
+	potential = { has_country_flag = utm_verkal_kozenad_bound }
+	trigger = { has_estate_privilege = estate_adventurers_sponsor_rogues }
+	spy_offence = 0.25
+	adventurers_loyalty_modifier = 0.05
+	global_tax_modifier = 0.05
+}

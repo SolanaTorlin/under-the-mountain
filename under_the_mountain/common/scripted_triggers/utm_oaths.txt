@@ -1,0 +1,39 @@
+# GENERE par docs/generer_serments.py : serments des Holds
+
+# v0.99.12 : pays dont le parlement vient de leur propre histoire (Arg-Ôrdstun, Seghdihr) : Serment du Trône fermé
+utm_diet_bound = {
+	OR = {
+		tag = H76
+		tag = H78
+		have_had_reform = argordstun_gleaming_council
+		have_had_reform = argordstun_stubborn_reformists
+		have_had_reform = seghdihr_segamlavad
+	}
+}
+utm_diet_seghdihr = {
+	OR = { tag = H78 have_had_reform = seghdihr_segamlavad }
+}
+
+# Province : un hold vivant. Les 3 holds qui entourent Amldihr dependent de lui : ils ne comptent pas comme holds a part
+utm_is_clan_hall = {
+	province_group = hold_province
+	is_city = yes
+	NOT = { province_id = 4122 }
+	NOT = { province_id = 4128 }
+	NOT = { province_id = 4149 }
+	NOT = { has_province_modifier = ruined_hold }
+	NOT = { has_province_modifier = partially_ruined_hold }
+	NOT = { has_province_modifier = infested_hold }
+}
+
+# Province : un hold vivant qui n'est pas notre capitale
+utm_is_living_hall = {
+	is_capital = no
+	utm_is_clan_hall = yes
+}
+
+# Province : hold tenu depuis assez longtemps pour se plaindre d'etre delaisse
+utm_is_waiting_hall = {
+	utm_is_living_hall = yes
+	had_province_flag = { flag = utm_hall_kept days = 9125 }
+}

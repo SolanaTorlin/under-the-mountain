@@ -1,0 +1,367 @@
+# GENERE par docs/generer_mandats.py : mandats et actions sur les vassaux holds, repris du mod Hold of Amldihr (renomme en utm_)
+
+utm_restore_identity = {
+	category = influence
+	require_acceptance = no
+	is_visible = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_amlharaz_leader
+		FROM = {
+			or = {
+				is_subject_of_type = vassal
+				is_subject_of_type = client_vassal
+			}
+			or = {
+				culture_group = dwarven
+				always = no
+			}
+			OR = { has_country_flag = utm_surface_hold any_owned_province = { OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } } }
+			not = {
+				tag = I01
+				tag = I02
+				tag = I03
+				tag = I04
+				tag = I05
+				tag = I06
+				tag = I07
+				tag = I08
+				tag = I09
+				tag = I10
+				tag = I11
+				tag = I12
+				tag = I13
+				tag = I14
+				tag = I15
+				tag = I16
+				tag = I17
+				tag = I18
+				tag = I19
+				tag = I20
+				tag = I21
+				tag = I22
+				tag = I25
+				tag = H76
+				tag = H77
+				tag = H78
+				tag = F47
+				tag = H79
+				tag = B36
+				tag = F23
+				tag = A20
+				tag = A73
+				tag = Y63
+			}
+		}
+	}
+	is_allowed = {
+		from = { utm_owns_1_needed_hold_trigger = yes }
+		or = {
+			and = {
+				has_opinion = {
+					who = ROOT
+					value = 100
+				}
+				custom_trigger_tooltip = {
+					tooltip = utm_has_integrated_race_tt
+					or = {
+						from = { culture_is_dwarven = yes }
+						and = {
+							high_tolerance_elven_race_trigger = yes
+							from = { culture_is_elven = yes }
+						}
+						and = {
+							high_tolerance_gnollish_race_trigger = yes
+							from = { culture_is_gnollish = yes }
+						}
+						and = {
+							high_tolerance_goblin_race_trigger = yes
+							from = { culture_is_goblin = yes }
+						}
+						and = {
+							high_tolerance_half_elven_race_trigger = yes
+							from = { culture_is_half_elven = yes }
+						}
+						and = {
+							high_tolerance_half_orcish_race_trigger = yes
+							from = { culture_is_half_orcish = yes }
+						}
+						and = {
+							high_tolerance_halfling_race_trigger = yes
+							from = { culture_is_halfling = yes }
+						}
+						and = {
+							high_tolerance_harpy_race_trigger = yes
+							from = { culture_is_harpy = yes }
+						}
+						and = {
+							high_tolerance_human_race_trigger = yes
+							from = { culture_is_human = yes }
+						}
+						and = {
+							high_tolerance_kobold_race_trigger = yes
+							from = { culture_is_kobold = yes }
+						}
+						and = {
+							high_tolerance_orcish_race_trigger = yes
+							from = { culture_is_orcish = yes }
+						}
+						and = {
+							high_tolerance_ruinborn_race_trigger = yes
+							from = { culture_is_ruinborn = yes }
+						}
+						and = {
+							high_tolerance_troll_race_trigger = yes
+							from = { culture_is_troll = yes }
+						}
+						and = {
+							high_tolerance_harimari_race_trigger = yes
+							from = { culture_is_harimari = yes }
+						}
+						and = {
+							high_tolerance_hobgoblin_race_trigger = yes
+							from = { culture_is_hobgoblin = yes }
+						}
+						and = {
+							high_tolerance_centaur_race_trigger = yes
+							from = { culture_is_centaur = yes }
+						}
+						and = {
+							high_tolerance_ogre_race_trigger = yes
+							from = { culture_is_ogre = yes }
+						}
+						and = {
+							high_tolerance_lizardfolk_race_trigger = yes
+							from = { culture_is_lizardfolk = yes }
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = utm_purging_their_race_tt
+				or = {
+					and = {
+						has_country_modifier = racial_pop_elven_purge
+						from = { culture_is_elven = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_gnollish_purge
+						from = { culture_is_gnollish = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_goblin_purge
+						from = { culture_is_goblin = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_half_elven_purge
+						from = { culture_is_half_elven = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_half_orcish_purge
+						from = { culture_is_half_orcish = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_halfling_purge
+						from = { culture_is_halfling = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_harpy_purge
+						from = { culture_is_harpy = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_human_purge
+						from = { culture_is_human = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_kobold_purge
+						from = { culture_is_kobold = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_orcish_purge
+						from = { culture_is_orcish = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_ruinborn_purge
+						from = { culture_is_ruinborn = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_troll_purge
+						from = { culture_is_troll = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_harimari_purge
+						from = { culture_is_harimari = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_hobgoblin_purge
+						from = { culture_is_hobgoblin = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_centaur_purge
+						from = { culture_is_centaur = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_ogre_purge
+						from = { culture_is_ogre = yes }
+					}
+					and = {
+						has_country_modifier = racial_pop_lizardfolk_purge
+						from = { culture_is_lizardfolk = yes }
+					}
+				}
+			}
+		}
+		FROM = { is_at_war = no }
+	}
+	on_accept = {
+		FROM = {
+			custom_tooltip = utm_will_form_hold_tt
+			if = {
+				limit = {
+					is_subject_of_type = client_vassal
+				}
+				root = {
+					create_subject = {
+						subject_type = utm_dwarven_vassal
+						subject = from
+					}
+				}
+			}
+			utm_form_hold_effect = yes
+		}
+	}
+	on_decline = {
+	}
+	ai_will_do = { # this is a trigger
+		always = yes	#There is never a reason for the Ottomans to not want to integrate their eyalets
+	}
+}
+
+utm_make_into_a_hold = {
+	category = influence
+	require_acceptance = no
+	is_visible = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_amlharaz_leader
+		FROM = {
+			is_subject_of_type_with_overlord = {
+				who = root
+				type = vassal
+			}
+			or = {
+				tag = I01
+				tag = I02
+				tag = I03
+				tag = I04
+				tag = I05
+				tag = I06
+				tag = I07
+				tag = I08
+				tag = I09
+				tag = I10
+				tag = I11
+				tag = I12
+				tag = I13
+				tag = I14
+				tag = I15
+				tag = I16
+				tag = I17
+				tag = I18
+				tag = I19
+				tag = I20
+				tag = I21
+				tag = I22
+				tag = I25
+				tag = H76
+				tag = H77
+				tag = H78
+				tag = F47
+				tag = H79
+				tag = B36
+				tag = F23
+				tag = A20
+				tag = A73
+				tag = Y63
+			}
+		}
+	}
+	is_allowed = {
+		FROM = {
+			has_opinion = {
+				who = ROOT
+				value = 100
+			}
+			not = { liberty_desire = 50 }
+		}
+		FROM = { is_at_war = no }
+	}
+	on_accept = {
+		create_subject = {
+			subject_type = utm_dwarven_vassal
+			subject = from
+		}
+	}
+}
+
+utm_grant_mandate = {
+	category = influence
+	require_acceptance = no
+	is_visible = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_amlharaz_leader
+		from = {is_subject_of = root}
+	}
+	is_allowed = {
+		custom_trigger_tooltip = {
+			tooltip = utm_has_not_used_mandate_slot_tt
+			or = {
+				not = {
+					is_variable_equal = {
+						which = AmldMaximumMandates
+						which = AmldActiveMandates
+					}
+				}
+				FROM = {utm_can_take_owned_mandate = yes}
+			}
+		}
+		FROM = {
+			or = {
+				utm_valid_for_grantable_mandate = yes
+				utm_can_take_owned_mandate = yes
+			}
+		}
+	}
+	on_accept = {
+		FROM = {save_event_target_as = mandate_target}
+		country_event = { id = utm.114 }
+	}
+	on_decline = {
+	}
+	ai_will_do = { # this is a trigger
+		always = no
+	}
+}
+
+utm_retract_mandate = {
+	category = influence
+	require_acceptance = no
+	is_visible = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_amlharaz_leader
+		from = {utm_owns_a_mandate = yes}
+	}
+	is_allowed = {
+		FROM = {
+			not = { liberty_desire = 50 }
+			utm_can_retract_mandate = yes
+		}
+	}
+	on_accept = {
+		FROM = {save_event_target_as = mandate_target}
+		country_event = { id = utm.115 }
+	}
+	on_decline = {
+	}
+	ai_will_do = { # this is a trigger
+		always = no
+	}
+}

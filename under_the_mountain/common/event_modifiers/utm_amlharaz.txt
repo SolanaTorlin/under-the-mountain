@@ -1,0 +1,68 @@
+# GENERE par docs/generer_amlharaz.py (modificateurs) : repris du mod Hold of Amldihr, renomme en utm_
+utm_amlharaz_defence_contribution = {
+	land_forcelimit = 2
+	global_manpower = 2
+}
+
+utm_amlharaz_defence_contributor = {
+	land_forcelimit = -2
+	global_manpower = -2
+}
+
+utm_amlharaz_economic_1 = {
+	build_time = -0.1
+	build_cost = -0.05
+}
+
+utm_amlharaz_economic_2 = {
+	global_trade_goods_size_modifier = 0.1
+}
+
+utm_amlharaz_economic_3 = {
+	trade_efficiency = 0.1
+}
+
+utm_amlharaz_economic_4 = {
+	global_institution_spread = 0.1
+	embracement_cost = -0.1
+}
+
+utm_amlharaz_funding_contribution = {
+	global_tax_income = 18
+}
+
+utm_amlharaz_funding_contributor = {
+	global_tax_income = -18
+}
+
+utm_amlharaz_military_1 = {
+	land_forcelimit_modifier = 0.10
+}
+
+utm_amlharaz_military_2 = {
+	infantry_power = 0.1
+}
+
+utm_amlharaz_military_3 = {
+	manpower_recovery_speed = 0.15
+}
+
+utm_amlharaz_military_4 = {
+	yearly_army_professionalism = 0.005
+}
+
+utm_amlharaz_political_1 = {
+	war_exhaustion = -0.05
+}
+
+utm_amlharaz_political_2 = {
+	expand_infrastructure_cost_modifier = -0.33
+}
+
+utm_amlharaz_political_3 = {
+	advisor_cost = -0.1
+}
+
+utm_amlharaz_political_4 = {
+	liberty_desire = -30
+}

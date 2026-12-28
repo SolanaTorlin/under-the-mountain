@@ -1,0 +1,33 @@
+# GENERE par docs/generer_saga_griffon.py : saga The Griffon and the Hammer
+utm_griffon_wing_1 = {
+	mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+	regiments_per_development = 0.025	# environ 1/4 de la limite de troupes de Marrhold
+	cavalry_weight = 1.0
+	artillery_weight = 0
+	home_province = 4097
+	sprites = { westerngfx_sprite_pack }
+	trigger = {
+		tag = B36
+		has_country_flag = utm_griffon_paid
+	}
+	cost_modifier = 0.33	# entretien au tiers (le recrutement est offert par free_merc)
+	modifier = {
+		cav_to_inf_ratio = 1.0
+	}
+}
+utm_griffon_wing_2 = {
+	mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+	regiments_per_development = 0.025	# environ 1/4 de la limite de troupes de Marrhold
+	cavalry_weight = 1.0
+	artillery_weight = 0
+	home_province = 4097
+	sprites = { westerngfx_sprite_pack }
+	trigger = {
+		tag = B36
+		has_country_flag = utm_griffon_paid
+	}
+	cost_modifier = 0.33	# entretien au tiers (le recrutement est offert par free_merc)
+	modifier = {
+		cav_to_inf_ratio = 1.0
+	}
+}

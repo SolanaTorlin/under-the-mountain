@@ -1,0 +1,58 @@
+# GENERE par docs/generer_restore.py : decision Restore a Hold, reprise du mod Hold of Amldihr (renommee en utm_)
+country_decisions = {
+	utm_all_holds_release_decision = {
+		major = yes
+		potential = {
+			has_country_flag = utm_under_mountain
+			has_country_flag = utm_amlharaz_leader
+		}
+		allow = {
+			is_at_war = no
+			not = {num_of_rebel_armies = 1}
+			not = {num_of_rebel_controlled_provinces = 1}
+			custom_trigger_tooltip = {
+				tooltip = utm_one_of_our_holds_can_be_released_tt
+				or = {
+					utm_hold_release_trigger = {tag = I02 province = 4208}
+					utm_hold_release_trigger = {tag = I03 province = 4020}
+					utm_hold_release_trigger = {tag = I04 province = 4147}
+					utm_hold_release_trigger = {tag = I05 province = 4236}
+					utm_hold_release_trigger = {tag = I06 province = 2931}
+					utm_hold_release_trigger = {tag = I07 province = 2863}
+					utm_hold_release_trigger = {tag = I08 province = 2868}
+					utm_hold_release_trigger = {tag = I09 province = 4056}
+					utm_hold_release_trigger = {tag = I10 province = 2963}
+					utm_hold_release_trigger = {tag = I11 province = 2942}
+					utm_hold_release_trigger = {tag = I12 province = 4238}
+					utm_hold_release_trigger = {tag = I13 province = 4100}
+					utm_hold_release_trigger = {tag = I14 province = 4217}
+					utm_hold_release_trigger = {tag = I15 province = 4078}
+					utm_hold_release_trigger = {tag = I16 province = 4039}
+					utm_hold_release_trigger = {tag = I17 province = 4218}
+					utm_hold_release_trigger = {tag = I18 province = 4265}
+					utm_hold_release_trigger = {tag = I19 province = 4284}
+					utm_hold_release_trigger = {tag = I20 province = 4266}
+					utm_hold_release_trigger = {tag = I21 province = 4350}
+					utm_hold_release_trigger = {tag = I22 province = 4311}
+					utm_hold_release_trigger = {tag = I25 province = 4323}
+					utm_hold_release_trigger = {tag = H76 province = 4093}
+					utm_hold_release_trigger = {tag = H77 province = 2973}
+					utm_hold_release_trigger = {tag = H78 province = 4124}
+					utm_hold_release_trigger = {tag = F47 province = 2914}
+					utm_hold_release_trigger = {tag = H79 province = 4247}
+					utm_hold_release_trigger = {tag = B36 province = 4097}
+					utm_hold_release_trigger = {tag = F23 province = 526}
+					utm_hold_release_trigger = {tag = A20 province = 62}
+					utm_hold_release_trigger = {tag = A73 province = 912}
+					utm_hold_release_trigger = {tag = Y63 province = 5424}
+				}
+			}
+		}
+		effect = {
+			country_event = { id = utm.141}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

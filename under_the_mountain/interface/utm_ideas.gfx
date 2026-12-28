@@ -1,0 +1,27 @@
+# GENERE par docs/generer_idees.py : medaillons des groupes d'idees nains
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_utm_deep_road_ideas"
+		texturefile = "gfx//interface//ideas//idea_utm_deep_road_ideas.dds"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate_linear.lua"
+	}
+	spriteType = {
+		name = "GFX_idea_utm_kinship_ideas"
+		texturefile = "gfx//interface//ideas//idea_utm_kinship_ideas.dds"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate_linear.lua"
+	}
+	spriteType = {
+		name = "GFX_idea_utm_delving_ideas"
+		texturefile = "gfx//interface//ideas//idea_utm_delving_ideas.dds"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate_linear.lua"
+	}
+	spriteType = {
+		name = "GFX_idea_utm_hold_ideas"
+		texturefile = "gfx//interface//ideas//idea_utm_hold_ideas.dds"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate_linear.lua"
+	}
+}

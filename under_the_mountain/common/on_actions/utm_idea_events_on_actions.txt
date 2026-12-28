@@ -1,0 +1,46 @@
+# GENERE par docs/generer_evenements_idees.py : tirage des evenements des groupes d'idees nains
+on_five_year_pulse_4 = {
+	random_events = {
+		1000 = 0
+		100 = utm_idea_events.1
+		100 = utm_idea_events.2
+		100 = utm_idea_events.3
+		100 = utm_idea_events.4
+		100 = utm_idea_events.5
+		100 = utm_idea_events.6
+		100 = utm_idea_events.7
+		100 = utm_idea_events.8
+		100 = utm_idea_events.9
+		100 = utm_idea_events.10
+		100 = utm_idea_events.11
+		100 = utm_idea_events.12
+		100 = utm_idea_events.13
+		100 = utm_idea_events.14
+		100 = utm_idea_events.15
+		100 = utm_idea_events.16
+		100 = utm_idea_events.17
+		100 = utm_idea_events.18
+		100 = utm_idea_events.19
+		100 = utm_idea_events.20
+		100 = utm_idea_events.21
+		100 = utm_idea_events.22
+		100 = utm_idea_events.23
+		100 = utm_idea_events.24
+		100 = utm_idea_events.25
+		100 = utm_idea_events.26
+		100 = utm_idea_events.27
+		100 = utm_idea_events.28
+		100 = utm_idea_events.29
+		100 = utm_idea_events.30
+		100 = utm_idea_events.31
+		100 = utm_idea_events.32
+		100 = utm_idea_events.33
+		100 = utm_idea_events.34
+		100 = utm_idea_events.35
+		100 = utm_idea_events.36
+		100 = utm_idea_events.37
+		100 = utm_idea_events.38
+		100 = utm_idea_events.39
+		100 = utm_idea_events.40
+	}
+}

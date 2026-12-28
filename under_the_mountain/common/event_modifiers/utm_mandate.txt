@@ -1,0 +1,4 @@
+# GENERE par docs/generer_mandats.py : mandats et actions sur les vassaux holds, repris du mod Hold of Amldihr (renomme en utm_)
+utm_has_a_mandate = {
+	liberty_desire = -25
+}

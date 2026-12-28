@@ -1,0 +1,24 @@
+# Nain sous la Montagne (v0.56) : rien n'est evalue chaque mois. Chaque evenement part du changement qui le concerne.
+# Les autres mods gardent leurs propres on_actions : EU4 fusionne les listes d'evenements.
+# Lancement : choix du joueur (utm.1), activation d'office de l'IA (utm.5), savoir (utm.2), horloge annuelle (utm.14)
+on_startup = {
+	events = { utm.1 utm.5 utm.2 utm.14 }
+}
+# Savoir nain : seulement quand une techno diplo est prise
+on_dip_tech_taken = {
+	events = { utm.2 }
+}
+# Pays apparu en cours de partie : decision de l'IA
+on_country_creation = {
+	events = { utm.5 }
+}
+on_country_released = {
+	events = { utm.5 }
+}
+# Le joueur devient nain ou s'installe dans la Serpentspine : le choix lui est propose
+on_primary_culture_changed = {
+	events = { utm.1 }
+}
+on_capital_moved = {
+	events = { utm.9 }
+}

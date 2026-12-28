@@ -1,0 +1,29 @@
+# GENERE par docs/generer_holds.py : domaine Holds (import d'Amldihr corrige)
+
+
+utm_estate_holds_development_of_holds_mod = {
+	local_build_cost = -0.05
+}
+
+utm_estate_holds_enlarge_administation_disloyal = {
+	expand_administration_cost = 0.5
+}
+
+utm_estate_holds_enlarge_administation_loyal = {
+	expand_administration_cost = -0.5
+}
+
+utm_estate_holds_enlarge_administation_neutral = {
+	expand_administration_cost = -0.25
+}
+
+utm_estate_holds_many_capitals_mod = {
+	local_manpower_modifier = 0.1
+	trade_goods_size_modifier = 0.1
+}
+
+utm_estate_holds_promote_local_administration_scaling = {
+	global_autonomy = -0.05
+	state_maintenance_modifier = -0.25
+}
+

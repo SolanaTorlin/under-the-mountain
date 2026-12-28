@@ -1,0 +1,5 @@
+# GENERE par docs/generer_saga_harbour.py : saga The Copper Harbour (Ovdal Tungr devient notre Fleet Harbour)
+utm_harbour_copper_charter = {
+	global_trade_power = -0.05
+	naval_maintenance_modifier = -0.05
+}

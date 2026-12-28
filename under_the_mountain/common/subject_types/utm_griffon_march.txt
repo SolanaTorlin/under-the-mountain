@@ -1,0 +1,71 @@
+# GENERE par docs/generer_saga_griffon.py : saga The Griffon and the Hammer
+# Vassal spécial : jamais déloyal quelle que soit sa taille, jamais annexable ni intégrable (copy_from = march)
+utm_griffon_march = {
+	copy_from = march
+
+	is_potential_overlord = {
+		has_country_flag = utm_under_mountain
+	}
+
+	sprite = GFX_icon_ilatanimarch
+	diplomacy_overlord_sprite = GFX_diplomacy_leadilatanimarch
+	diplomacy_subject_sprite = GFX_diplomacy_weakilatanimarch
+
+	max_government_rank = 0
+	counts_for_borders = yes
+
+	embargo_rivals = yes
+	subsidize_armies = yes
+	send_officers = yes
+	divert_trade = yes
+	placate_rulers = yes
+	place_relative_on_throne = no
+	enforce_religion = no
+	customize_subject = no
+	replace_governor = no
+	grant_province = yes
+	enforce_culture = no
+	siphon_income = no
+	fortify_march = yes
+	seize_territory = no
+	start_colonial_war = no
+	grant_core_claim = yes
+	sacrifice_ruler = no
+	sacrifice_heir = no
+	increase_tariffs = no
+	decrease_tariffs = no
+	takeondebt = yes
+	bestow_gifts = no
+	send_additional_troops = no
+	demand_artifacts = no
+	demand_additional_tribute = no
+	force_seppuku = no
+	press_sailors = no
+	contribute_to_capital = no
+	force_isolation = no
+	return_land = no
+	conscript_general = no
+	knowledge_sharing = yes
+	block_settlement_growth = yes
+	allow_settlement_growth = yes
+	change_colonial_type = no
+	upgrade_subject_type = no
+
+	relative_power_class = 1
+	liberty_desire_development_ratio = 0.05
+	base_liberty_desire = -50.0
+
+	forcelimit_to_overlord = 0.0
+	naval_forcelimit_to_overlord = 0.0
+	manpower_to_overlord = 0.0
+	sailors_to_overlord = 0.0
+
+	modifier_overlord = clear
+	modifier_subject = clear
+	modifier_subject = {
+		modifier = march_bonus
+		trigger = { always = yes }
+		expiration_message_overlord = MARCHTOOLARGE
+		expiration_message_subject = MARCHTOOLARGEUS
+	}
+}

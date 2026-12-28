@@ -1,0 +1,9 @@
+# GENERE par docs/generer_underhill.py : Underhill, mission II des Missions of the King
+defined_text = {
+	name = GetUtmUnderhillGoal
+	text = { localisation_key = utm_underhill_goal trigger = { capital_scope = { OR = { region = west_dwarovar_region region = serpents_vale_region } } } }
+	text = { localisation_key = utm_underhill_goal_h76 trigger = { capital_scope = { OR = { region = serpentreach_region } } } }
+	text = { localisation_key = utm_underhill_goal_h78 trigger = { capital_scope = { OR = { region = middle_dwarovar_region } } } }
+	text = { localisation_key = utm_underhill_goal_i22 trigger = { capital_scope = { OR = { region = tree_of_stone_region region = jade_mines_region } } } }
+	text = { localisation_key = utm_underhill_goal_none }
+}

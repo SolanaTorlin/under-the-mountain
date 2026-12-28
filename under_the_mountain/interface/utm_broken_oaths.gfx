@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_disaster_utm_broken_oaths"
+		texturefile = "gfx/interface/disasters/utm_broken_oaths.dds"
+	}
+}

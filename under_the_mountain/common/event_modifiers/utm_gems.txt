@@ -1,0 +1,33 @@
+# GENERE par docs/generer_gemmes.py : pieces du Dwarovkron
+
+utm_stolen_heirloom = {
+	local_unrest = 4
+	local_manpower_modifier = -0.25
+	local_tax_modifier = -0.15
+}
+
+utm_keepers_pride = {
+	local_unrest = -2
+	local_development_cost = -0.1
+}
+
+utm_watch_ended = {
+	local_unrest = 2
+	local_tax_modifier = -0.1
+}
+
+utm_heirloom_taken = {
+	holds_loyalty_modifier = -0.05
+	diplomatic_reputation = -1
+}
+
+utm_crown_shared_mod = {
+	holds_loyalty_modifier = 0.05
+	reduced_liberty_desire = 5
+}
+
+utm_crown_worn_mod = {
+	prestige = 1
+	diplomatic_reputation = 1
+	holds_loyalty_modifier = -0.05
+}

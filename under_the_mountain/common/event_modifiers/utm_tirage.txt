@@ -1,0 +1,53 @@
+# GENERE par docs/generer_evenements.py : evenements de tirage et rencontres d'expedition
+utm_ev_warrior_generation = {
+	global_manpower_modifier = 0.1
+}
+utm_ev_miner_generation = {
+	local_production_efficiency = 0.1
+	local_build_cost = -0.15
+}
+utm_ev_first_order = {
+	local_production_efficiency = -0.1
+}
+utm_ev_old_rail = {
+	local_friendly_movement_speed = 0.25
+	province_trade_power_modifier = 0.1
+}
+utm_ev_peerless_lock = {
+	fort_level = 1
+}
+utm_ev_masons_away = {
+	local_development_cost = 0.1
+}
+utm_ev_masons = {
+	local_build_cost = -0.25
+}
+utm_ev_brewers_hold = {
+	trade_goods_size = 1
+}
+utm_ev_surface_brew = {
+	trade_efficiency = 0.05
+}
+utm_ev_dry_year = {
+	production_efficiency = 0.05
+	global_unrest = 2
+}
+utm_ev_goblin_crews = {
+	production_efficiency = 0.05
+}
+utm_ev_flooded_mine = {
+	local_production_efficiency = -0.25
+}
+utm_ev_gas_forges = {
+	trade_goods_size = 1
+	local_build_cost = -0.1
+}
+utm_ev_guard_shift = {
+	local_production_efficiency = -0.1
+}
+utm_ev_changed_guard = {
+	discipline = 0.025
+}
+utm_ninth_lamp_trail = {
+	supply_limit_modifier = 0.25
+}

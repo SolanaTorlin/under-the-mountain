@@ -1,0 +1,13 @@
+# GENERE par docs/variantes_races.py : variantes par race naine
+utm_var_segbandal_toast = {
+	opinion = 40
+	yearly_decay = 1
+}
+utm_var_surface_kin = {
+	opinion = 50
+	yearly_decay = 1
+}
+utm_var_balgar_pardon = {
+	opinion = 75
+	yearly_decay = 1
+}

@@ -1,0 +1,185 @@
+# Nain sous la Montagne : evenements
+# Textes dans localisation/utm_savoirs_l_english.yml (genere). Cadres "folio" : procede AKT (icone de texte geante dans le titre).
+namespace = utm
+
+# Choix force pour un nain joue par un humain (au lancement, puis a chaque changement de culture ou de capitale : utm_on_actions.txt)
+country_event = {
+	id = utm.1
+	title = utm.1.t
+	desc = utm.1.d
+	picture = utm_choice_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		NOT = { has_country_flag = utm_choice_done }
+		NOT = { utm_excluded = yes }
+		OR = {
+			culture_is_dwarven = yes
+			capital_scope = { continent = serpentspine }
+		}
+	}
+
+	# Sous la Montagne
+	option = {
+		name = utm.1.a
+		custom_tooltip = utm.1.a.tt
+		hidden_effect = { utm_enter_under_mountain = yes }
+		ai_chance = { factor = 0 }
+	}
+
+	# Rester a la surface
+	option = {
+		name = utm.1.b
+		custom_tooltip = utm.1.b.tt
+		hidden_effect = {
+			set_country_flag = utm_choice_done
+			clr_country_flag = utm_under_mountain
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Cache, au lancement et a l'apparition d'un pays, pour l'IA : activation d'office d'Under the Mountain (phase 8, decision user du 21/12)
+# Chaque pays IA est decide UNE fois (capitale dans la Serpentspine a ce moment-la, hors The Command, Ovdal Tungr et leurs sujets),
+# puis marque utm_choice_done et n'est plus jamais reexamine. Un pays apparu en cours de partie est decide a son apparition.
+country_event = {
+	id = utm.5
+	title = utm.2.t
+	desc = utm.2.d
+	picture = utm_knowledge_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ai = yes
+		NOT = { has_country_flag = utm_choice_done }
+	}
+
+	immediate = {
+		if = {
+			limit = { utm_eligible = yes }
+			utm_enter_under_mountain = yes
+		}
+		set_country_flag = utm_choice_done
+	}
+
+	option = { name = utm.2.a }
+}
+
+# Cache, au lancement et a chaque techno diplo prise : met le modificateur unique au niveau de la tech diplo (lance utm.3 si le niveau change)
+# v0.56 : les compensations des idees navales et des pactes de restauration sont des modificateurs declenches (common/triggered_modifiers),
+# Voice in the Amlharaz suit l'evenement mensuel du High King (utm.132)
+country_event = {
+	id = utm.2
+	title = utm.2.t
+	desc = utm.2.d
+	picture = utm_knowledge_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = utm_under_mountain }
+
+	immediate = {
+		utm_update_knowledge = yes
+	}
+
+	option = { name = utm.2.a }
+}
+
+# Nouveau savoir acquis (cadre folio "Deep Knowledge")
+country_event = {
+	id = utm.3
+	title = utm.3.t
+	desc = utm.3.d
+	picture = utm_knowledge_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm.3.a
+		custom_tooltip = utm.3.a.tt
+	}
+}
+
+# Cache : referme la fenetre detaillee 1 jour apres son ouverture (le jeu ne signale pas les changements d'onglet)
+country_event = {
+	id = utm.4
+	title = utm.4.t
+	desc = utm.4.d
+	picture = utm_knowledge_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = { clr_country_flag = utm_detail_open }
+
+	option = { name = utm.4.a }
+}
+
+# Cache : horloge annuelle Under the Mountain (v0.56). Remplace les pulses annuels qui evaluaient TOUS les pays :
+# seuls les pays sous la Montagne passent ici, une fois par an, et chaque evenement garde ses propres conditions.
+country_event = {
+	id = utm.8
+	title = utm.2.t
+	desc = utm.2.d
+	picture = utm_knowledge_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = utm_under_mountain }
+
+	immediate = {
+		clr_country_flag = utm_clock_running
+		set_country_flag = utm_clock_running
+		# Serments des Holds : premier serment, mesure du delaissement
+		country_event = { id = utm_oath.1 }
+		country_event = { id = utm_oath.2 }
+		# The Broken Oaths : evenements dates (1520, 1590) et parole tenue
+		country_event = { id = utm_oath.20 }
+		country_event = { id = utm_oath.21 }
+		country_event = { id = utm_oath.22 }
+		# Pieces du Dwarovkron : don spontane, Who Wears the Crown?
+		country_event = { id = utm_gem.3 }
+		country_event = { id = utm_gem.20 }
+		# Histoires uniques (generer_histoires.py)
+		country_event = { id = utm_story.0 }
+		country_event = { id = utm.8 days = 365 }
+	}
+
+	option = { name = utm.2.a }
+}
+
+# Cache : la capitale change de province (relais vers le choix du joueur, utm.1)
+province_event = {
+	id = utm.9
+	title = utm.2.t
+	desc = utm.2.d
+	picture = utm_knowledge_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = { owner = { ai = no NOT = { has_country_flag = utm_choice_done } } }
+
+	immediate = { owner = { country_event = { id = utm.1 } } }
+
+	option = { name = utm.2.a }
+}
+
+# Cache, au lancement : demarre l'horloge annuelle des pays deja sous la Montagne
+country_event = {
+	id = utm.14
+	title = utm.2.t
+	desc = utm.2.d
+	picture = utm_knowledge_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = { has_country_flag = utm_under_mountain }
+
+	immediate = {
+		utm_start_clock = yes
+		# Pays qui demarre avec 2 holds : The First Oath sans attendre l'horloge (v0.60)
+		country_event = { id = utm_oath.7 }
+	}
+
+	option = { name = utm.2.a }
+}

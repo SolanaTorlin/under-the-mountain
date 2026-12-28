@@ -1,0 +1,125 @@
+# GENERE par docs/generer_amlharaz.py (decisions de l'Amlharaz) : repris du mod Hold of Amldihr, renomme en utm_
+country_decisions = {
+utm_claim_amlharaz_leadership = {
+		major = yes
+		potential = {
+			ai = no
+			not = {has_country_flag = utm_amlharaz_leader}
+			culture_group = dwarven
+			capital_scope = { continent = serpentspine }
+			capital_scope = { province_group = hold_province }
+		}
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = utm_180_days_leader
+				not = { 
+					any_country = {
+						had_country_flag = {
+							flag = utm_amlharaz_leader
+							days = 180
+						}
+						calc_true_if = {
+							amount = 1
+							all_subject_country = { is_subject_of_type = utm_amlharaz_independent_hold }
+						}
+					} 
+				}
+			}
+			or = {
+				calc_true_if = {
+					amount = 2
+					all_ally = { capital_scope = { province_group = hold_province } }
+				}
+				calc_true_if = {
+					amount = 2
+					all_subject_country = { capital_scope = { province_group = hold_province } }
+				}
+			}
+		}
+		effect = {
+			hidden_effect = {
+				every_country = {
+					clr_country_flag = utm_amlharaz_leader
+				}
+				set_country_flag = utm_amlharaz_leader
+				set_country_flag = utm_not_yes_formed_amlharaz
+			}
+			custom_tooltip = utm_enable_diplomatic_amlharaz_tt
+		}
+	}
+
+utm_high_king_flip_ec_obligations = {
+		major = yes
+		potential = {
+			has_country_flag = utm_amlharaz_leader
+			has_global_flag = utm_amlharaz_funding_contribution
+		}
+		allow = {
+			
+		}
+		effect = {
+			if = {limit = {not = { has_global_flag = utm_amlharaz_ec_flipped }}
+			set_global_flag = utm_amlharaz_ec_flipped }
+			else = {clr_global_flag = utm_amlharaz_ec_flipped}
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = { has_global_flag = utm_amlharaz_ec_flipped }
+			}
+		}
+	}
+
+utm_high_king_flip_mil_obligations = {
+		major = yes
+		potential = {
+			has_country_flag = utm_amlharaz_leader
+			has_global_flag = utm_amlharaz_defence_contribution
+		}
+		allow = {
+			
+		}
+		effect = {
+			if = {limit = {not = { has_global_flag = utm_amlharaz_mil_flipped }}
+			set_global_flag = utm_amlharaz_mil_flipped }
+			else = {clr_global_flag = utm_amlharaz_mil_flipped}
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = { has_global_flag = utm_amlharaz_mil_flipped }
+			}
+		}
+	}
+
+utm_high_king_pass_reform = {
+		major = yes
+		potential = {
+			not = { has_global_flag = utm_amlharaz_absolute_authority }
+			has_country_flag = utm_amlharaz_leader
+		}
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = utm_has_100_HKA_tt
+				is_variable_equal = {
+					which = utm_high_king_authority
+					value = 100
+				}
+			}
+		}
+		effect = {
+			country_event = { id = utm.133 }
+			change_variable = {
+				which = utm_high_king_authority
+				value = -50
+			}
+			custom_tooltip = utm_high_king_authority_tt
+			custom_tooltip = utm_all_reforms_tt
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}

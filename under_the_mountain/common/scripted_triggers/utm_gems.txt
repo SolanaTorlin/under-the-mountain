@@ -1,0 +1,12 @@
+# GENERE par docs/generer_gemmes.py : pieces du Dwarovkron
+
+utm_holds_crown_piece = {
+	OR = { has_country_modifier = dwarovkron_crown has_country_modifier = dwarovkron_amethyst has_country_modifier = dwarovkron_diamond has_country_modifier = dwarovkron_citrine has_country_modifier = dwarovkron_ruby has_country_modifier = dwarovkron_jade has_country_modifier = dwarovkron_sapphire has_country_modifier = dwarovkron_agate has_country_modifier = dwarovkron_full }
+}
+
+# Sujet nain d'un suzerain Under the Mountain : il garde sa piece tant qu'il n'a pas accepte de la donner
+utm_gem_is_guarded = {
+	culture_group = dwarven
+	overlord = { has_country_flag = utm_under_mountain }
+	NOT = { has_country_flag = utm_gem_given }
+}

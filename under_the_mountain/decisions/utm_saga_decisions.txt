@@ -1,0 +1,58 @@
+# GENERE par docs/generer_saga_griffon.py : saga The Griffon and the Hammer
+country_decisions = {
+	utm_saga_call_balgarsmiths = {
+		major = yes
+		potential = {
+			ai = no
+			has_country_flag = utm_under_mountain
+			NOT = { tag = I07 }
+			NOT = { has_country_flag = utm_saga_d2_done }
+			has_country_flag = utm_saga_a2
+			Z36 = { exists = yes is_subject = no }
+		}
+		allow = {
+			Z36 = { has_opinion = { who = ROOT value = 150 } }
+			NOT = { has_country_flag = utm_saga_d2_running }
+			OR = {
+				NOT = { has_country_flag = utm_saga_d2_failed }
+				had_country_flag = { flag = utm_saga_d2_failed days = 7300 }
+			}
+		}
+		effect = {
+			clr_country_flag = utm_saga_d2_failed
+			set_country_flag = utm_saga_d2_running
+			custom_tooltip = utm_saga_call_balgarsmiths_tt
+			country_event = { id = utm_saga.40 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	# B2 « Free them both » : rendre le berceau à son peuple
+	utm_saga_return_cradle = {
+		major = yes
+		potential = {
+			ai = no
+			OR = {
+				AND = { has_country_flag = utm_saga_return_817 owns = 817 Z36 = { exists = yes } }
+				AND = { has_country_flag = utm_saga_return_4097 owns = 4097 B36 = { exists = yes } }
+			}
+		}
+		allow = { is_at_war = no }
+		effect = {
+			if = {
+				limit = { has_country_flag = utm_saga_return_817 owns = 817 Z36 = { exists = yes } }
+				Z36 = { add_opinion = { who = ROOT modifier = utm_saga_backed } }
+				hidden_effect = { 817 = { cede_province = Z36 } }
+				custom_tooltip = utm_saga_return_817_tt
+				clr_country_flag = utm_saga_return_817
+			}
+			else = {
+				B36 = { add_opinion = { who = ROOT modifier = utm_saga_backed } }
+				hidden_effect = { 4097 = { cede_province = B36 } }
+				custom_tooltip = utm_saga_return_4097_tt
+				clr_country_flag = utm_saga_return_4097
+			}
+			add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

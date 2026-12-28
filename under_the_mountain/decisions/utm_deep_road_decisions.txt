@@ -1,0 +1,29 @@
+# GENERE par docs/generer_idees.py : bonus final des Deep Road Ideas
+country_decisions = {
+	utm_rebuild_road = {
+		color = { 33 64 96 }
+		major = yes
+		potential = {
+			has_country_flag = utm_under_mountain
+			full_idea_group = utm_deep_road_ideas
+			rail_potential_trigger = { adm_tech_req = 10 rail_to_replace = dwarovar_rail }
+			NOT = { adm_tech = 16 }
+			NOT = { AND = { has_country_flag = rail_repair_knowledge adm_tech = 14 } }
+		}
+		provinces_to_highlight = {
+			rail_province_eligibility_trigger = { rail_to_replace = dwarovar_rail repair = yes }
+		}
+		allow = {
+			custom_trigger_tooltip = { tooltip = utm_rebuild_road_tt full_idea_group = utm_deep_road_ideas }
+			treasury = 30
+			rail_can_construct = { current_rail = dwarovar_rail upgraded_rail = repair }
+		}
+		effect = {
+			custom_tooltip = rebuild_road_tooltip
+			hidden_effect = {
+				rail_construct_every_rail_road = { current_rail = dwarovar_rail upgraded_rail = repair speed = 1 cost = 1 }
+			}
+		}
+		ai_will_do = { factor = 400 }
+	}
+}

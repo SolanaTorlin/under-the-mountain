@@ -1,0 +1,37 @@
+# Firebomb Bats
+# Deals less strength damage than Culverin, but propagates 1 shock defense to front row, which is especially good vs cavalry
+# This mirrors its historical use as a more defensive, short-range weapon
+
+type = artillery
+unit_type = tech_cave_goblin
+
+maneuver = 2
+offensive_morale = 1
+defensive_morale = 0
+offensive_fire = 1
+defensive_fire = 0
+offensive_shock = 0
+defensive_shock = 2
+
+trigger = {
+NOT = {
+	OR = {
+		tag = H82
+		was_tag = H82
+		tag = H84
+		was_tag = H84
+		tag = H75
+		was_tag = H75
+		tag = H89
+		was_tag = H89
+		tag = H90
+		was_tag = H90
+		tag = H87
+		was_tag = H87
+		tag = H85
+		was_tag = H85
+		tag = H74
+		was_tag = H74
+		}
+}
+}

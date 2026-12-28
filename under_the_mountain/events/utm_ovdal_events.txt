@@ -1,0 +1,145 @@
+# Nain sous la Montagne, phase 4 : contrat de flotte Ovdal Tungr (genere par docs/generer_ovdal.py)
+# Textes dans localisation/utm_ovdal_l_english.yml. Cadre folio : procede AKT (icone de texte geante dans le titre).
+namespace = utm
+
+# Choix de la flotte (ouvert par la decision)
+country_event = {
+	id = utm.10
+	title = utm.10.t
+	desc = utm.10.d
+	picture = utm_ovdal_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm.10.small
+		trigger = { NOT = { has_country_flag = utm_ovdal_tungr_bound } years_of_income = 0.5 }
+		add_years_of_income = -0.5
+		custom_tooltip = utm.10.small.tt
+		hidden_effect = {
+			utm_ovdal_fleet_small = yes
+			utm_ovdal_start = yes
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.10.small_half
+		trigger = { has_country_flag = utm_ovdal_tungr_bound years_of_income = 0.25 }
+		add_years_of_income = -0.25
+		custom_tooltip = utm.10.small.tt
+		hidden_effect = {
+			utm_ovdal_fleet_small = yes
+			utm_ovdal_start = yes
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.10.medium
+		trigger = { NOT = { has_country_flag = utm_ovdal_tungr_bound } years_of_income = 1.5 }
+		add_years_of_income = -1.5
+		custom_tooltip = utm.10.medium.tt
+		hidden_effect = {
+			utm_ovdal_fleet_medium = yes
+			utm_ovdal_start = yes
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.10.medium_half
+		trigger = { has_country_flag = utm_ovdal_tungr_bound years_of_income = 0.75 }
+		add_years_of_income = -0.75
+		custom_tooltip = utm.10.medium.tt
+		hidden_effect = {
+			utm_ovdal_fleet_medium = yes
+			utm_ovdal_start = yes
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.10.large
+		trigger = { NOT = { has_country_flag = utm_ovdal_tungr_bound } years_of_income = 3 }
+		add_years_of_income = -3
+		custom_tooltip = utm.10.large.tt
+		hidden_effect = {
+			utm_ovdal_fleet_large = yes
+			utm_ovdal_start = yes
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.10.large_half
+		trigger = { has_country_flag = utm_ovdal_tungr_bound years_of_income = 1.5 }
+		add_years_of_income = -1.5
+		custom_tooltip = utm.10.large.tt
+		hidden_effect = {
+			utm_ovdal_fleet_large = yes
+			utm_ovdal_start = yes
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = utm.10.no
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Avertissement 30 jours avant la fin
+country_event = {
+	id = utm.11
+	title = utm.11.t
+	desc = utm.11.d
+	picture = utm_ovdal_eventPicture
+	is_triggered_only = yes
+	trigger = { has_country_flag = utm_ovdal_contract }
+
+	option = { name = utm.11.a }
+}
+
+# Echeance (cachee) : si des navires sont en mer, sursis d'une semaine (8 au maximum) pour ne pas noyer les troupes
+country_event = {
+	id = utm.12
+	title = utm.12.t
+	desc = utm.12.d
+	picture = utm_ovdal_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_country_flag = utm_ovdal_contract }
+
+	immediate = {
+		if = {
+			limit = {
+				any_province = { is_sea = yes units_in_province = ROOT }
+				NOT = { has_country_flag = utm_ovdal_grace_8 }
+			}
+			if = { limit = { NOT = { has_country_flag = utm_ovdal_grace_1 } } set_country_flag = utm_ovdal_grace_1 }
+			else_if = { limit = { NOT = { has_country_flag = utm_ovdal_grace_2 } } set_country_flag = utm_ovdal_grace_2 }
+			else_if = { limit = { NOT = { has_country_flag = utm_ovdal_grace_3 } } set_country_flag = utm_ovdal_grace_3 }
+			else_if = { limit = { NOT = { has_country_flag = utm_ovdal_grace_4 } } set_country_flag = utm_ovdal_grace_4 }
+			else_if = { limit = { NOT = { has_country_flag = utm_ovdal_grace_5 } } set_country_flag = utm_ovdal_grace_5 }
+			else_if = { limit = { NOT = { has_country_flag = utm_ovdal_grace_6 } } set_country_flag = utm_ovdal_grace_6 }
+			else_if = { limit = { NOT = { has_country_flag = utm_ovdal_grace_7 } } set_country_flag = utm_ovdal_grace_7 }
+			else_if = { limit = { NOT = { has_country_flag = utm_ovdal_grace_8 } } set_country_flag = utm_ovdal_grace_8 }
+			if = { limit = { NOT = { has_country_modifier = utm_ovdal_grace } } add_country_modifier = { name = utm_ovdal_grace duration = 56 } }
+			country_event = { id = utm.12 days = 7 }
+		}
+		else = {
+			country_event = { id = utm.13 }
+		}
+	}
+
+	option = { name = utm.12.a }
+}
+
+# Fin du contrat : la flotte rentre a Ovdal Tungr
+country_event = {
+	id = utm.13
+	title = utm.13.t
+	desc = utm.13.d
+	picture = utm_ovdal_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm.13.a
+		custom_tooltip = utm.13.a.tt
+		hidden_effect = { utm_ovdal_end = yes }
+	}
+}

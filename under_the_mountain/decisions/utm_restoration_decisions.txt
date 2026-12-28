@@ -1,0 +1,50 @@
+# GENERE par docs/generer_restauration.py : idee The Hold Mandate (menu de restauration des holds)
+country_decisions = {
+	utm_bind_hold = {
+		major = yes
+		potential = {
+			has_country_flag = utm_amlharaz_leader # v0.82 : réservé au High King (avant : idée The Hold Mandate)
+		}
+		allow = {
+			hidden_trigger = { NOT = { has_country_flag = utm_bind_menu } }
+			custom_trigger_tooltip = {
+				tooltip = utm_bind_hold_ready_tt
+				OR = {
+					AND = { 2868 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_haraz_orldhum_bound } }
+					AND = { 2863 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_khugdihr_bound } }
+					AND = { 4236 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_mithradhum_bound } }
+					AND = { 4097 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_anumdihr_bound } }
+					AND = { 2973 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovlad_lodhum_bound } }
+					AND = { 4100 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_skomdihr_bound } }
+					AND = { 4093 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_arg_ordstun_bound } }
+					AND = { 4238 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_orlghelovar_bound } }
+					AND = { 4039 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gor_burad_bound } }
+					AND = { 2942 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_shazstundihr_bound } }
+					AND = { 526 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovdal_tungr_bound } }
+					AND = { 4147 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_orlazam_az_dihr_bound } }
+					AND = { 2931 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_er_natvir_bound } }
+					AND = { 4056 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_kozenad_bound } }
+					AND = { 2963 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_hul_jorkad_bound } }
+					AND = { 2914 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_gulan_bound } }
+					AND = { 4218 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gor_ozumbrog_bound } }
+					AND = { 4247 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovlad_kanzad_bound } }
+					AND = { 4265 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_grozumdihr_bound } }
+					AND = { 4284 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovlad_az_an_bound } }
+					AND = { 4020 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_dur_vazhatun_bound } }
+					AND = { 4208 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_krakdhumvror_bound } }
+					AND = { 4217 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gor_vazumbrog_bound } }
+					AND = { 4078 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_hehodovar_bound } }
+					AND = { 4124 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_seghdihr_bound } }
+					AND = { 4266 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_hul_az_krakazol_bound } }
+					AND = { 4350 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_tuwad_dhumankon_bound } }
+					AND = { 4311 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gronstunad_bound } }
+					AND = { 4323 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_dromak_bound } }
+				}
+			}
+		}
+		effect = {
+			country_event = { id = utm.20 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

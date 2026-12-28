@@ -1,0 +1,1324 @@
+# GENERE par docs/generer_histoires.py : histoires uniques
+namespace = utm_story
+
+# F : le dé, à chaque nouveau souverain (on_new_monarch)
+country_event = {
+	id = utm_story.60
+	title = utm_story.61.t
+	desc = utm_story.61.d
+	picture = COURT_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_country_flag = utm_under_mountain
+		NOT = { has_country_flag = utm_story_f }
+		OR = { has_country_flag = utm_oath_anvil has_country_flag = utm_oath_throne }
+		NOT = { has_regency = yes }
+	}
+	immediate = {
+		random = {
+			chance = 25
+			set_country_flag = utm_story_f
+			set_variable = { which = utm_heir_support value = 5 }
+			country_event = { id = utm_story.61 days = 30 }
+		}
+	}
+	option = { name = utm_story.61.a }
+}
+
+country_event = {
+	id = utm_story.61
+	title = utm_ct_utm_story_61
+	desc = { trigger = { NOT = { government = republic } } desc = utm_story.61.d }
+	desc = { trigger = { government = republic } desc = utm_story.61.d_rep }
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	after = { country_event = { id = utm_story.62 days = 90 random = 90 } }
+	option = {
+		name = utm_story.61.a
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.gauge_p1 hidden_effect = { change_variable = { which = utm_heir_support value = 1 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+	}
+	option = {
+		name = utm_story.61.b
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.gauge_m2 hidden_effect = { change_variable = { which = utm_heir_support value = -2 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } }
+		if = { limit = { government = republic } add_republican_tradition = 10 } else = { add_legitimacy = 10 }
+	}
+	option = {
+		name = utm_story.61.c
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.gauge_p1 hidden_effect = { change_variable = { which = utm_heir_support value = 1 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } }
+		add_adm_power = -25
+	}
+}
+
+country_event = {
+	id = utm_story.62
+	title = utm_story.62.t
+	desc = utm_story.62.d
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+	after = { country_event = { id = utm_story.63 days = 180 } }
+	option = {
+		name = utm_story.62.a
+		ai_chance = { factor = 10 }
+		if = {
+			limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 50 } }
+			custom_tooltip = utm_story.gauge_p2 hidden_effect = { change_variable = { which = utm_heir_support value = 2 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } }
+		}
+		else = { custom_tooltip = utm_story.gauge_m2 hidden_effect = { change_variable = { which = utm_heir_support value = -2 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } } }
+	}
+	option = {
+		name = utm_story.62.b
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.gauge_p1 hidden_effect = { change_variable = { which = utm_heir_support value = 1 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } }
+		utm_holds_add_grief = yes
+	}
+	option = {
+		name = utm_story.62.c
+		ai_chance = { factor = 10 }
+		add_dip_power = -50
+		custom_tooltip = utm_story.gauge_p1 hidden_effect = { change_variable = { which = utm_heir_support value = 1 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+}
+
+country_event = {
+	id = utm_story.63
+	title = utm_story.63.t
+	desc = utm_story.63.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	after = { country_event = { id = utm_story.64 days = 365 } }
+	option = {
+		name = utm_story.63.a
+		trigger = { calc_true_if = { has_country_flag = utm_recorded_architectural_visionary has_country_flag = utm_recorded_benevolent has_country_flag = utm_recorded_bold_fighter has_country_flag = utm_recorded_calm has_country_flag = utm_recorded_careful has_country_flag = utm_recorded_charismatic_negotiator has_country_flag = utm_recorded_conqueror has_country_flag = utm_recorded_entrepreneur has_country_flag = utm_recorded_expansionist has_country_flag = utm_recorded_fierce_negotiator has_country_flag = utm_recorded_free_thinker has_country_flag = utm_recorded_humane has_country_flag = utm_recorded_incorruptible has_country_flag = utm_recorded_industrious has_country_flag = utm_recorded_inspiring_leader has_country_flag = utm_recorded_intricate_web_weaver has_country_flag = utm_recorded_just has_country_flag = utm_recorded_kind_hearted has_country_flag = utm_recorded_lawgiver has_country_flag = utm_recorded_martial_educator has_country_flag = utm_recorded_midas_touched has_country_flag = utm_recorded_navigator has_country_flag = utm_recorded_patron_of_arts has_country_flag = utm_recorded_pious has_country_flag = utm_recorded_reformist has_country_flag = utm_recorded_renowned_adventurer has_country_flag = utm_recorded_righteous has_country_flag = utm_recorded_scholar has_country_flag = utm_recorded_secretive has_country_flag = utm_recorded_silver_tongue has_country_flag = utm_recorded_strict has_country_flag = utm_recorded_tactical_genius has_country_flag = utm_recorded_well_advised has_country_flag = utm_recorded_well_connected has_country_flag = utm_recorded_zealot amount = 5 } }
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.gauge_p2 hidden_effect = { change_variable = { which = utm_heir_support value = 2 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } }
+	}
+	option = {
+		name = utm_story.63.b
+		trigger = { NOT = { calc_true_if = { has_country_flag = utm_recorded_architectural_visionary has_country_flag = utm_recorded_benevolent has_country_flag = utm_recorded_bold_fighter has_country_flag = utm_recorded_calm has_country_flag = utm_recorded_careful has_country_flag = utm_recorded_charismatic_negotiator has_country_flag = utm_recorded_conqueror has_country_flag = utm_recorded_entrepreneur has_country_flag = utm_recorded_expansionist has_country_flag = utm_recorded_fierce_negotiator has_country_flag = utm_recorded_free_thinker has_country_flag = utm_recorded_humane has_country_flag = utm_recorded_incorruptible has_country_flag = utm_recorded_industrious has_country_flag = utm_recorded_inspiring_leader has_country_flag = utm_recorded_intricate_web_weaver has_country_flag = utm_recorded_just has_country_flag = utm_recorded_kind_hearted has_country_flag = utm_recorded_lawgiver has_country_flag = utm_recorded_martial_educator has_country_flag = utm_recorded_midas_touched has_country_flag = utm_recorded_navigator has_country_flag = utm_recorded_patron_of_arts has_country_flag = utm_recorded_pious has_country_flag = utm_recorded_reformist has_country_flag = utm_recorded_renowned_adventurer has_country_flag = utm_recorded_righteous has_country_flag = utm_recorded_scholar has_country_flag = utm_recorded_secretive has_country_flag = utm_recorded_silver_tongue has_country_flag = utm_recorded_strict has_country_flag = utm_recorded_tactical_genius has_country_flag = utm_recorded_well_advised has_country_flag = utm_recorded_well_connected has_country_flag = utm_recorded_zealot amount = 5 } } }
+		ai_chance = { factor = 10 }
+		add_adm_power = -25
+		custom_tooltip = utm_story.gauge_p1 hidden_effect = { change_variable = { which = utm_heir_support value = 1 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } }
+	}
+	option = {
+		name = utm_story.63.c
+		trigger = { NOT = { calc_true_if = { has_country_flag = utm_recorded_architectural_visionary has_country_flag = utm_recorded_benevolent has_country_flag = utm_recorded_bold_fighter has_country_flag = utm_recorded_calm has_country_flag = utm_recorded_careful has_country_flag = utm_recorded_charismatic_negotiator has_country_flag = utm_recorded_conqueror has_country_flag = utm_recorded_entrepreneur has_country_flag = utm_recorded_expansionist has_country_flag = utm_recorded_fierce_negotiator has_country_flag = utm_recorded_free_thinker has_country_flag = utm_recorded_humane has_country_flag = utm_recorded_incorruptible has_country_flag = utm_recorded_industrious has_country_flag = utm_recorded_inspiring_leader has_country_flag = utm_recorded_intricate_web_weaver has_country_flag = utm_recorded_just has_country_flag = utm_recorded_kind_hearted has_country_flag = utm_recorded_lawgiver has_country_flag = utm_recorded_martial_educator has_country_flag = utm_recorded_midas_touched has_country_flag = utm_recorded_navigator has_country_flag = utm_recorded_patron_of_arts has_country_flag = utm_recorded_pious has_country_flag = utm_recorded_reformist has_country_flag = utm_recorded_renowned_adventurer has_country_flag = utm_recorded_righteous has_country_flag = utm_recorded_scholar has_country_flag = utm_recorded_secretive has_country_flag = utm_recorded_silver_tongue has_country_flag = utm_recorded_strict has_country_flag = utm_recorded_tactical_genius has_country_flag = utm_recorded_well_advised has_country_flag = utm_recorded_well_connected has_country_flag = utm_recorded_zealot amount = 5 } } }
+		ai_chance = { factor = 10 }
+		add_prestige = 5
+	}
+}
+
+country_event = {
+	id = utm_story.64
+	title = utm_story.64.t
+	desc = utm_story.64.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	after = { country_event = { id = utm_story.65 days = 180 } }
+	option = {
+		name = utm_story.64.a
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.gauge_m1 hidden_effect = { change_variable = { which = utm_heir_support value = -1 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_story.64.b
+		ai_chance = { factor = 10 }
+		add_dip_power = -25
+		custom_tooltip = utm_story.gauge_p1 hidden_effect = { change_variable = { which = utm_heir_support value = 1 } if = { limit = { check_variable = { which = utm_heir_support value = 11 } } set_variable = { which = utm_heir_support value = 10 } } if = { limit = { NOT = { check_variable = { which = utm_heir_support value = 0 } } } set_variable = { which = utm_heir_support value = 0 } } }
+	}
+	option = {
+		name = utm_story.64.c
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.64.c.tt
+		set_country_flag = utm_story_f_cousin
+	}
+}
+
+country_event = {
+	id = utm_story.65
+	title = utm_story.65.t
+	desc = { trigger = { check_variable = { which = utm_heir_support value = 7 } } desc = utm_story.65.d_high }
+	desc = { trigger = { check_variable = { which = utm_heir_support value = 4 } NOT = { check_variable = { which = utm_heir_support value = 7 } } } desc = utm_story.65.d_mid }
+	desc = { trigger = { NOT = { check_variable = { which = utm_heir_support value = 4 } } } desc = utm_story.65.d_low }
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+	after = { clr_country_flag = utm_story_f_cousin }
+	option = {
+		name = utm_story.65.a
+		trigger = { check_variable = { which = utm_heir_support value = 7 } NOT = { AND = { has_country_flag = utm_oath_anvil utm_diet_bound = yes } } }
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.65.a.tt
+		if = {
+			limit = { has_country_flag = utm_oath_anvil }
+			clr_country_flag = utm_oath_anvil
+			remove_country_modifier = utm_oath_anvil_mod
+			set_country_flag = utm_oath_throne
+			add_country_modifier = { name = utm_oath_throne_mod duration = -1 }
+		}
+		else = {
+			clr_country_flag = utm_oath_throne
+			remove_country_modifier = utm_oath_throne_mod
+			set_country_flag = utm_oath_anvil
+			add_country_modifier = { name = utm_oath_anvil_mod duration = -1 }
+		}
+		hidden_effect = { utm_oath_hold_control = yes }
+		add_stability = 1
+		add_country_modifier = { name = utm_renewed_oath duration = 3650 }
+	}
+	option = {
+		name = utm_story.65.b
+		trigger = { check_variable = { which = utm_heir_support value = 7 } }
+		ai_chance = { factor = 10 }
+		change_adm = 1
+		if = { limit = { government = republic } add_republican_tradition = 5 } else = { add_legitimacy = 5 }
+	}
+	option = {
+		name = utm_story.65.c
+		trigger = { check_variable = { which = utm_heir_support value = 4 } NOT = { check_variable = { which = utm_heir_support value = 7 } } }
+		ai_chance = { factor = 10 }
+		if = { limit = { government = republic } add_republican_tradition = 10 } else = { add_legitimacy = 10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+		add_estate_influence_modifier = { estate = utm_estate_holds desc = utm_story.voice_heard influence = 5 duration = 7300 }
+	}
+	option = {
+		name = utm_story.65.d
+		trigger = { NOT = { check_variable = { which = utm_heir_support value = 4 } } }
+		ai_chance = { factor = 10 }
+		change_adm = -1
+		if = { limit = { government = republic } add_republican_tradition = 10 } else = { add_legitimacy = 10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+	option = {
+		name = utm_story.65.e
+		trigger = { NOT = { check_variable = { which = utm_heir_support value = 4 } } has_country_flag = utm_story_f_cousin NOT = { government = republic } }
+		ai_chance = { factor = 10 }
+		define_ruler = { adm = 3 dip = 3 mil = 2 }
+		add_stability = -1
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+}
+
+country_event = {
+	id = utm_story.40
+	title = utm_story.40.t
+	desc = utm_story.40.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_d } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_d } save_event_target_as = utm_story_d } } }
+	option = {
+		name = utm_story.40.a
+		trigger = { NOT = { government = republic } }
+		ai_chance = { factor = 10 }
+		country_event = { id = utm_story.41 days = 1825 }
+	}
+	option = {
+		name = utm_story.40.b
+		trigger = { NOT = { government = republic } has_heir = yes }
+		ai_chance = { factor = 10 }
+		if = { limit = { government = republic } add_republican_tradition = 10 } else = { add_legitimacy = 10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+	option = {
+		name = utm_story.40.c
+		trigger = { NOT = { government = republic } }
+		ai_chance = { factor = 10 }
+		add_years_of_income = 0.5
+		utm_holds_add_grief = yes
+		country_event = { id = utm_story.42 days = 3650 }
+	}
+	option = {
+		name = utm_story.40.a_rep
+		trigger = { government = republic }
+		ai_chance = { factor = 10 }
+		country_event = { id = utm_story.41 days = 1825 }
+	}
+	option = {
+		name = utm_story.40.b_rep
+		trigger = { government = republic }
+		ai_chance = { factor = 10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_story.40.c_rep
+		trigger = { government = republic }
+		ai_chance = { factor = 10 }
+		add_republican_tradition = 5
+		country_event = { id = utm_story.42 days = 3650 }
+	}
+}
+
+country_event = {
+	id = utm_story.41
+	goto = utm_story_d   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.41.t
+	desc = utm_story.41.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_d } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_d } save_event_target_as = utm_story_d } } }
+	option = {
+		name = utm_story.41.a
+		ai_chance = { factor = 10 }
+		add_prestige = 25
+		event_target:utm_story_d = { add_province_modifier = { name = utm_ironvein_seat duration = -1 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+	option = {
+		name = utm_story.41.b
+		ai_chance = { factor = 10 }
+		event_target:utm_story_d = { add_province_modifier = { name = utm_ironvein_wardens duration = -1 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+}
+
+country_event = {
+	id = utm_story.42
+	goto = utm_story_d   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.42.t
+	desc = utm_story.42.d
+	picture = BATTLE_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_d } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_d } save_event_target_as = utm_story_d } } }
+	option = {
+		name = utm_story.42.a
+		ai_chance = { factor = 10 }
+		add_prestige = 10
+		event_target:utm_story_d = { add_province_modifier = { name = utm_ironvein_seat duration = -1 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_story.42.b
+		ai_chance = { factor = 10 }
+		add_prestige = 10
+		event_target:utm_story_d = { spawn_rebels = { type = pretender_rebels size = 2 } }
+	}
+}
+
+country_event = {
+	id = utm_story.50
+	goto = 2934   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.50.t
+	desc = utm_story.50.d
+	picture = DWARVEN_RAIL_eventPicture
+	is_triggered_only = yes
+	trigger = { 2934 = { owned_by = ROOT } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_e } save_event_target_as = utm_story_e } } }
+	option = {
+		name = utm_story.50.a
+		ai_chance = { factor = 10 }
+		add_years_of_income = -1
+		2934 = { add_province_modifier = { name = utm_lit_platform duration = 18250 }
+			every_neighbor_province = { limit = { owned_by = ROOT } add_province_modifier = { name = utm_lit_platform duration = 18250 } } }
+		country_event = { id = utm_story.51 days = 2555 }
+	}
+	option = {
+		name = utm_story.50.b
+		ai_chance = { factor = 10 }
+		add_country_modifier = { name = utm_lantern_scouts duration = 9125 }
+		country_event = { id = utm_story.51 days = 2555 }
+	}
+	option = {
+		name = utm_story.50.c
+		ai_chance = { factor = 10 }
+		2934 = { add_base_tax = 1 add_base_production = 1 }
+	}
+}
+
+country_event = {
+	id = utm_story.51
+	goto = 2934   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.51.t
+	desc = utm_story.51.d
+	picture = DA_Railway_HQ_Wonder_eventPicture
+	is_triggered_only = yes
+	trigger = { 2934 = { owned_by = ROOT } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_e } save_event_target_as = utm_story_e } } }
+	option = {
+		name = utm_story.51.a
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.exp_tt
+		hidden_effect = { 2934 = { if = { limit = { can_spawn_expedition = yes } spawn_expedition = yes generate_expedition = { base_floor = 3 base_danger = 4 } } else = { random_neighbor_province = { limit = { can_spawn_expedition = yes } spawn_expedition = yes generate_expedition = { base_floor = 3 base_danger = 4 } } } } }
+	}
+	option = {
+		name = utm_story.51.b
+		ai_chance = { factor = 10 }
+		change_innovativeness = 5
+		add_country_modifier = { name = utm_lantern_register duration = 18250 }
+	}
+}
+
+country_event = {
+	id = utm_story.1
+	goto = utm_story_a   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.1.t
+	desc = utm_story.1.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_a } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_a } save_event_target_as = utm_story_a } random_province = { limit = { has_province_flag = utm_story_a_dest } save_event_target_as = utm_story_a_dest } } }
+	option = {
+		name = utm_story.1.a
+		ai_chance = { factor = 10 }
+		add_yearly_manpower = -0.5
+		if = { limit = { has_country_flag = utm_oath_anvil } add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 } } else = { add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 } }
+		set_country_flag = utm_story_a_left
+		country_event = { id = utm_story.2 days = 2920 random = 1460 }
+		country_event = { id = utm_story.3 days = 7300 }
+		country_event = { id = utm_story.4 days = 18250 }
+	}
+	option = {
+		name = utm_story.1.b
+		ai_chance = { factor = 10 }
+		if = { limit = { has_country_flag = utm_oath_anvil } add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 } } else = { add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 } }
+		utm_holds_add_grief = yes
+		set_country_flag = utm_story_a_shut
+		country_event = { id = utm_story.2 days = 2920 random = 1460 }
+	}
+	option = {
+		name = utm_story.1.c
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.5
+		event_target:utm_story_a = { add_base_tax = 1 }
+		if = { limit = { has_country_flag = utm_oath_anvil } add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 } } else = { add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 } }
+		set_country_flag = utm_story_a_stayed
+		country_event = { id = utm_story.2 days = 2920 random = 1460 }
+	}
+	option = { # variante par race (docs/variantes_races.py)
+		name = utm_var.sun_silver
+		trigger = { OR = { culture = silver_dwarf  } }
+		ai_chance = { factor = 0 }
+		add_prestige = 5
+		every_country = {
+			limit = { culture = silver_dwarf NOT = { tag = ROOT } }
+			add_opinion = { who = ROOT modifier = utm_var_surface_kin }
+		}
+		add_country_modifier = { name = utm_var_surface_born duration = 7300 }
+	}
+}
+
+country_event = {
+	id = utm_story.2
+	goto = utm_story_a_dest   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_ct_utm_story_2
+	desc = { trigger = { has_country_flag = utm_story_a_left } desc = utm_story.2.d_left }
+	desc = { trigger = { has_country_flag = utm_story_a_shut } desc = utm_story.2.d_shut }
+	desc = { trigger = { has_country_flag = utm_story_a_stayed } desc = utm_story.2.d_stayed }
+	picture = CITY_VIEW_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_a } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_a } save_event_target_as = utm_story_a } random_province = { limit = { has_province_flag = utm_story_a_dest } save_event_target_as = utm_story_a_dest } } }
+	option = {
+		name = utm_story.2.a
+		trigger = { has_country_flag = utm_story_a_left event_target:utm_story_a_dest = { owned_by = ROOT } }
+		ai_chance = { factor = 10 }
+		event_target:utm_story_a_dest = { add_base_tax = 1 add_base_production = 1 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_story.2.b
+		trigger = { has_country_flag = utm_story_a_left event_target:utm_story_a_dest = { owned_by = ROOT } }
+		ai_chance = { factor = 10 }
+		event_target:utm_story_a_dest = { add_base_tax = 1 add_base_production = 1 }
+		add_years_of_income = 0.5
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+	}
+	option = {
+		name = utm_story.2.c
+		trigger = { has_country_flag = utm_story_a_left NOT = { event_target:utm_story_a_dest = { owned_by = ROOT } } }
+		ai_chance = { factor = 10 }
+		event_target:utm_story_a_dest = { add_base_tax = 1 add_base_production = 1 }
+		add_prestige = 10
+	}
+	option = {
+		name = utm_story.2.d
+		trigger = { has_country_flag = utm_story_a_shut }
+		ai_chance = { factor = 10 }
+		utm_holds_heal_grief = yes
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+		event_target:utm_story_a = { add_province_modifier = { name = utm_story_a_tunnel duration = 7300 } }
+	}
+	option = {
+		name = utm_story.2.e
+		trigger = { has_country_flag = utm_story_a_shut }
+		ai_chance = { factor = 10 }
+		add_prestige = 5
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+	}
+	option = {
+		name = utm_story.2.f
+		trigger = { has_country_flag = utm_story_a_stayed }
+		ai_chance = { factor = 10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+	option = {
+		name = utm_story.2.g
+		trigger = { has_country_flag = utm_story_a_stayed }
+		ai_chance = { factor = 10 }
+		add_prestige = 10
+		if = { limit = { has_country_flag = utm_oath_anvil } add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 } } else = { add_estate_loyalty = { estate = utm_estate_holds loyalty = 0 } }
+	}
+}
+
+country_event = {
+	id = utm_story.3
+	goto = utm_story_a_dest   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.3.t
+	desc = utm_story.3.d
+	picture = CITY_VIEW_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_a } has_country_flag = utm_story_a_left }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_a } save_event_target_as = utm_story_a } random_province = { limit = { has_province_flag = utm_story_a_dest } save_event_target_as = utm_story_a_dest } } }
+	option = {
+		name = utm_story.3.a
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.5
+		event_target:utm_story_a = { add_province_modifier = { name = utm_sunward_road duration = 10950 } }
+		event_target:utm_story_a_dest = { if = { limit = { owned_by = ROOT } add_province_modifier = { name = utm_sunward_road duration = 10950 } } }
+	}
+	option = {
+		name = utm_story.3.b
+		ai_chance = { factor = 10 }
+		capital_scope = { add_base_tax = 1 add_base_production = 1 }
+		add_yearly_manpower = 0.5
+		if = { limit = { has_country_flag = utm_oath_anvil } add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 } } else = { add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 } }
+	}
+	option = { # variante par race (docs/variantes_races.py)
+		name = utm_var.kin_diamond
+		trigger = { OR = { culture = diamond_dwarf  } }
+		ai_chance = { factor = 0 }
+		add_adm_power = -25
+		capital_scope = { add_base_production = 1 add_base_manpower = 1 }
+		add_yearly_manpower = 0.5
+	}
+}
+
+country_event = {
+	id = utm_story.4
+	goto = utm_story_a_dest   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.4.t
+	desc = utm_story.4.d
+	picture = BATTLE_eventPicture
+	is_triggered_only = yes
+	trigger = { has_country_flag = utm_story_a_left any_province = { has_province_flag = utm_story_a_dest is_city = yes } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_a } save_event_target_as = utm_story_a } random_province = { limit = { has_province_flag = utm_story_a_dest } save_event_target_as = utm_story_a_dest } } }
+	option = {
+		name = utm_story.4.a
+		trigger = { event_target:utm_story_a_dest = { owned_by = ROOT } }
+		ai_chance = { factor = 10 }
+		event_target:utm_story_a_dest = { change_culture = ROOT change_religion = ROOT add_province_modifier = { name = utm_dwarf_baron duration = -1 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+		add_estate_influence_modifier = { estate = utm_estate_holds desc = utm_story.baron_seat influence = 5 duration = 7300 }
+	}
+	option = {
+		name = utm_story.4.b
+		trigger = { event_target:utm_story_a_dest = { owned_by = ROOT } }
+		ai_chance = { factor = 10 }
+		event_target:utm_story_a_dest = { change_culture = ROOT change_religion = ROOT add_province_modifier = { name = utm_dwarf_baron duration = -1 } }
+		add_prestige = 10
+		add_stability = 1
+	}
+	option = {
+		name = utm_story.4.c
+		trigger = { NOT = { event_target:utm_story_a_dest = { owned_by = ROOT } } }
+		ai_chance = { factor = 10 }
+		event_target:utm_story_a_dest = { change_culture = ROOT owner = { add_opinion = { who = ROOT modifier = utm_story_baron } } add_claim = ROOT }
+	}
+	option = {
+		name = utm_story.4.d
+		trigger = { NOT = { event_target:utm_story_a_dest = { owned_by = ROOT } } }
+		ai_chance = { factor = 10 }
+		event_target:utm_story_a_dest = { change_culture = ROOT owner = { add_opinion = { who = ROOT modifier = utm_story_baron } } }
+		add_country_modifier = { name = utm_baron_trade duration = 10950 }
+	}
+}
+
+country_event = {
+	id = utm_story.10
+	goto = utm_story_b   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.10.t
+	desc = utm_story.10.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_b } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_b } save_event_target_as = utm_story_b } } }
+	option = {
+		name = utm_story.10.a
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.exp_tt
+		hidden_effect = { event_target:utm_story_b = { if = { limit = { can_spawn_expedition = yes } spawn_expedition = yes generate_expedition = { base_floor = 2 base_danger = 3 } } else = { random_neighbor_province = { limit = { can_spawn_expedition = yes } spawn_expedition = yes generate_expedition = { base_floor = 2 base_danger = 3 } } } } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+		country_event = { id = utm_story.12 days = 1095 }
+	}
+	option = {
+		name = utm_story.10.b
+		ai_chance = { factor = 10 }
+		if = { limit = { has_country_flag = utm_oath_anvil } add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 } } else = { add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 } }
+		utm_holds_add_grief = yes
+		set_country_flag = utm_story_b_walled
+		country_event = { id = utm_story.11 days = 3650 }
+	}
+	option = {
+		name = utm_story.10.c
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.25
+		add_adm_power = -25
+		country_event = { id = utm_story.11 days = 3650 }
+	}
+	option = { # variante par race (docs/variantes_races.py)
+		name = utm_var.silent_quartz
+		trigger = { OR = { culture = quartz_dwarf  } }
+		ai_chance = { factor = 0 }
+		add_prestige = 15
+		set_country_flag = utm_story_b_walled
+		custom_tooltip = utm_var.silent_quartz.tt
+	}
+}
+
+country_event = {
+	id = utm_story.11
+	goto = utm_story_b   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.11.t
+	desc = utm_story.11.d
+	picture = DA_EV_sealed_ring_descent_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_b } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_b } save_event_target_as = utm_story_b } } }
+	option = {
+		name = utm_story.11.a
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.11.a.tt
+		random_list = {
+			50 = {
+				modifier = { factor = 3 NOT = { has_country_flag = utm_story_b_walled } }
+				add_yearly_manpower = 0.5
+				add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+				if = { limit = { has_country_flag = utm_story_b_walled } add_prestige = -10 }
+				country_event = { id = utm_story.12 days = 30 }
+			}
+			50 = {
+				event_target:utm_story_b = { add_devastation = 25 }
+				add_yearly_manpower = -0.5
+			}
+		}
+	}
+	option = {
+		name = utm_story.11.b
+		ai_chance = { factor = 10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+		if = { limit = { government = republic } add_republican_tradition = -5 } else = { add_legitimacy = -5 }
+	}
+	option = { # variante par race (docs/variantes_races.py)
+		name = utm_var.knocks_lead
+		trigger = { OR = { culture = lead_dwarf  } }
+		ai_chance = { factor = 0 }
+		add_years_of_income = -0.25
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 } }
+		event_target:utm_story_b = { add_devastation = 10 }
+		custom_tooltip = utm_var.knocks_lead.tt
+	}
+}
+
+country_event = {
+	id = utm_story.12
+	goto = utm_story_b   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.12.t
+	desc = utm_story.12.d
+	picture = DA_EV_sealed_ring_descent_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_b } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_b } save_event_target_as = utm_story_b } } }
+	option = {
+		name = utm_story.12.a
+		ai_chance = { factor = 10 }
+		event_target:utm_story_b = { add_province_modifier = { name = utm_eleventh_seat duration = -1 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_story.12.b
+		ai_chance = { factor = 10 }
+		change_innovativeness = 5
+		if = {
+			limit = { has_country_flag = DA_research_in_progress }
+			custom_tooltip = utm_story.akt_10_tt
+			hidden_effect = {
+				set_variable = { which = utm_story_tmp which = DA_research_progress_MAX }
+				multiply_variable = { which = utm_story_tmp value = 0.10 }
+				change_variable = { which = DA_research_progress which = utm_story_tmp }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = utm_story.20
+	title = utm_story.20.t
+	desc = utm_story.20.d
+	picture = MERCHANTS_TALKING_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_c } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_c } save_event_target_as = utm_story_c } } }
+	option = {
+		name = utm_story.20.a
+		ai_chance = { factor = 10 }
+		add_years_of_income = -1
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+		add_prestige = 10
+		add_inflation = -2
+		set_country_flag = utm_story_c_recast
+		country_event = { id = utm_story.21 days = 3650 random = 1825 }
+	}
+	option = {
+		name = utm_story.20.b
+		ai_chance = { factor = 10 }
+		add_years_of_income = 0.5
+		add_inflation = 2
+		add_corruption = 1
+		set_country_flag = utm_story_c_silent
+		country_event = { id = utm_story.21 days = 3650 random = 1825 }
+	}
+	option = {
+		name = utm_story.20.c
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.25
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+		set_country_flag = utm_story_c_blamed
+		country_event = { id = utm_story.21 days = 3650 random = 1825 }
+	}
+	option = { # variante par race (docs/variantes_races.py)
+		name = utm_var.false_gold_gold
+		trigger = { OR = { culture = gold_dwarf  } years_of_income = 1.5 }
+		ai_chance = { factor = 0 }
+		add_years_of_income = -1.5
+		add_country_modifier = { name = utm_var_honest_vaults duration = 7300 }
+		if = { limit = { government = republic } add_republican_tradition = 5 } else = { add_legitimacy = 5 }
+	}
+}
+
+country_event = {
+	id = utm_story.21
+	goto = utm_story_c   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.21.t
+	desc = { trigger = { has_country_flag = utm_story_c_recast } desc = utm_story.21.d_recast }
+	desc = { trigger = { has_country_flag = utm_story_c_silent } desc = utm_story.21.d_silent }
+	desc = { trigger = { has_country_flag = utm_story_c_blamed } desc = utm_story.21.d_blamed }
+	picture = DA_EV_runesmith_invention_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_c } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_c } save_event_target_as = utm_story_c } } }
+	option = {
+		name = utm_story.21.a
+		trigger = { has_country_flag = utm_story_c_recast }
+		ai_chance = { factor = 10 }
+		define_advisor = { type = master_of_mint skill = 3 discount = yes female = yes }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+		country_event = { id = utm_story.22 days = 1825 }
+	}
+	option = {
+		name = utm_story.21.b
+		trigger = { has_country_flag = utm_story_c_recast }
+		ai_chance = { factor = 10 }
+		event_target:utm_story_c = { add_base_production = 2 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+		country_event = { id = utm_story.22 days = 1825 }
+	}
+	option = {
+		name = utm_story.21.c
+		trigger = { has_country_flag = utm_story_c_silent }
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.75
+		add_prestige = -10
+		add_corruption = -1
+		if = { limit = { has_country_flag = utm_oath_anvil } add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 } } else = { add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 } }
+		country_event = { id = utm_story.22 days = 1825 }
+	}
+	option = {
+		name = utm_story.21.d
+		trigger = { has_country_flag = utm_story_c_silent }
+		ai_chance = { factor = 10 }
+		define_advisor = { type = master_of_mint skill = 3 discount = yes female = yes }
+		add_corruption = 1
+		country_event = { id = utm_story.22 days = 1825 }
+	}
+	option = {
+		name = utm_story.21.e
+		trigger = { has_country_flag = utm_story_c_silent }
+		ai_chance = { factor = 10 }
+		if = { limit = { has_country_flag = utm_oath_anvil } add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 } } else = { add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 } }
+		utm_holds_add_grief = yes
+	}
+	option = {
+		name = utm_story.21.f
+		trigger = { has_country_flag = utm_story_c_blamed }
+		ai_chance = { factor = 10 }
+		add_prestige = -10
+		add_years_of_income = -0.25
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 15 }
+		event_target:utm_story_c = { add_base_production = 1 }
+		country_event = { id = utm_story.22 days = 1825 }
+	}
+	option = {
+		name = utm_story.21.g
+		trigger = { has_country_flag = utm_story_c_blamed }
+		ai_chance = { factor = 10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+	}
+}
+
+country_event = {
+	id = utm_story.22
+	title = utm_story.22.t
+	desc = utm_story.22.d
+	picture = DA_EV_runesmith_invention_eventPicture
+	is_triggered_only = yes
+	trigger = { any_owned_province = { has_province_flag = utm_story_c } }
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_c } save_event_target_as = utm_story_c } } }
+	option = {
+		name = utm_story.22.a
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.5
+		add_country_modifier = { name = utm_honest_coin duration = 10950 }
+	}
+	option = {
+		name = utm_story.22.b
+		ai_chance = { factor = 10 }
+		add_years_of_income = 0.25
+	}
+}
+
+country_event = {
+	id = utm_story.70
+	title = utm_story.70.t
+	desc = utm_story.70.d
+	picture = DWARVEN_RAIL_eventPicture
+	is_triggered_only = yes
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_g } save_event_target_as = utm_story_g } } }
+	option = {
+		name = utm_story.70.a
+		ai_chance = { factor = 10 }
+		add_adm_power = -25
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+		country_event = { id = utm_story.71 days = 1825 }
+	}
+	option = {
+		name = utm_story.70.b
+		ai_chance = { factor = 10 }
+		add_years_of_income = 1
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+		utm_holds_add_grief = yes
+		country_event = { id = utm_story.71 days = 1825 }
+	}
+	option = {
+		name = utm_story.70.c
+		ai_chance = { factor = 10 }
+		add_prestige = 15
+		country_event = { id = utm_story.71 days = 1825 }
+	}
+	option = { # variante par race (docs/variantes_races.py)
+		name = utm_var.train_dagrite
+		trigger = { OR = { culture = dagrite_dwarf  } }
+		ai_chance = { factor = 0 }
+		add_adm_power = -50
+		custom_tooltip = utm_var.train_dagrite.tt
+		add_country_modifier = { name = utm_works_on_line duration = 365 }
+		country_event = { id = utm_story.72 days = 365 }
+	}
+}
+
+country_event = {
+	id = utm_story.71
+	title = utm_story.71.t
+	desc = utm_story.71.d
+	picture = DA_Railway_HQ_Wonder_eventPicture
+	is_triggered_only = yes
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_g } save_event_target_as = utm_story_g } } }
+	option = {
+		name = utm_story.71.a
+		ai_chance = { factor = 10 }
+		add_years_of_income = -1
+		add_country_modifier = { name = utm_works_on_line duration = 548 }
+		custom_tooltip = utm_story.71.a.tt
+		country_event = { id = utm_story.72 days = 548 }
+	}
+	option = {
+		name = utm_story.71.b
+		ai_chance = { factor = 10 }
+		change_innovativeness = 5
+		add_mil_power = 25
+	}
+}
+
+country_event = {
+	id = utm_story.72
+	title = utm_story.72.t
+	desc = utm_story.72.d
+	picture = DWARVEN_RAIL_eventPicture
+	is_triggered_only = yes
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_g } save_event_target_as = utm_story_g } } }
+	option = {
+		name = utm_story.72.a
+		ai_chance = { factor = 10 }
+		every_owned_province = { limit = { OR = { province_id = 2864 province_id = 2935 province_id = 2865 province_id = 2866 province_id = 2867 province_id = 2871 province_id = 4043 province_id = 2872 province_id = 2933 province_id = 2873 province_id = 2874 province_id = 2934 province_id = 2875 province_id = 2932 province_id = 2877 province_id = 2937 province_id = 2878 province_id = 2879 province_id = 2880 province_id = 2881 province_id = 2882 province_id = 2883 province_id = 4029 province_id = 2884 } } add_province_modifier = { name = utm_last_train duration = 18250 } }
+		if = {
+			limit = { has_country_flag = DA_research_in_progress }
+			custom_tooltip = utm_story.akt_15_tt
+			hidden_effect = {
+				set_variable = { which = utm_story_tmp which = DA_research_progress_MAX }
+				multiply_variable = { which = utm_story_tmp value = 0.15 }
+				change_variable = { which = DA_research_progress which = utm_story_tmp }
+			}
+		}
+		country_event = { id = utm_story.73 days = 365 }
+	}
+}
+
+country_event = {
+	id = utm_story.73
+	goto = utm_story_g   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.73.t
+	desc = utm_story.73.d
+	picture = DARK_EXPEDITION_eventPicture
+	is_triggered_only = yes
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_g } save_event_target_as = utm_story_g } } }
+	option = {
+		name = utm_story.73.a
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.exp_tt
+		hidden_effect = { event_target:utm_story_g = { if = { limit = { can_spawn_expedition = yes } spawn_expedition = yes generate_expedition = { base_floor = 2 base_danger = 3 } } else = { random_neighbor_province = { limit = { can_spawn_expedition = yes } spawn_expedition = yes generate_expedition = { base_floor = 2 base_danger = 3 } } } } }
+		add_prestige = 5
+	}
+}
+
+country_event = {
+	id = utm_story.80
+	goto = 2977   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.80.t
+	desc = utm_story.80.d
+	picture = MERCHANTS_TALKING_eventPicture
+	is_triggered_only = yes
+	trigger = { 2977 = { owned_by = ROOT } }
+	option = {
+		name = utm_story.80.a
+		ai_chance = { factor = 10 }
+		add_dip_power = -25
+		2977 = { add_province_modifier = { name = utm_neutral_ground duration = -1 } add_goblin_minority_size_effect = yes }
+		set_country_flag = utm_story_h_charter
+		country_event = { id = utm_story.81 days = 2190 random = 1460 }
+	}
+	option = {
+		name = utm_story.80.b
+		ai_chance = { factor = 10 }
+		2977 = { add_province_modifier = { name = utm_rest_garrison duration = -1 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+		set_country_flag = utm_story_h_garrison
+		country_event = { id = utm_story.81 days = 2190 random = 1460 }
+	}
+	option = {
+		name = utm_story.80.c
+		ai_chance = { factor = 10 }
+		add_years_of_income = 0.5
+		set_country_flag = utm_story_h_taxed
+		country_event = { id = utm_story.81 days = 2190 random = 1460 }
+	}
+}
+
+country_event = {
+	id = utm_story.81
+	goto = 2977   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_ct_utm_story_81
+	desc = { trigger = { has_country_flag = utm_story_h_charter } desc = utm_story.81.d_charter }
+	desc = { trigger = { has_country_flag = utm_story_h_garrison } desc = utm_story.81.d_garrison }
+	desc = { trigger = { has_country_flag = utm_story_h_taxed } desc = utm_story.81.d_taxed }
+	picture = CITY_VIEW_eventPicture
+	is_triggered_only = yes
+	trigger = { 2977 = { owned_by = ROOT } }
+	option = {
+		name = utm_story.81.a
+		trigger = { has_country_flag = utm_story_h_charter }
+		ai_chance = { factor = 10 }
+		2977 = { add_center_of_trade_level = 1 }
+	}
+	option = {
+		name = utm_story.81.b
+		trigger = { has_country_flag = utm_story_h_charter }
+		ai_chance = { factor = 10 }
+		add_stability = 1
+	}
+	option = {
+		name = utm_story.81.c
+		trigger = { has_country_flag = utm_story_h_garrison }
+		ai_chance = { factor = 10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+		2977 = { remove_province_modifier = utm_rest_garrison add_province_modifier = { name = utm_neutral_ground duration = -1 } }
+	}
+	option = {
+		name = utm_story.81.d
+		trigger = { has_country_flag = utm_story_h_garrison }
+		ai_chance = { factor = 10 }
+		add_prestige = 5
+	}
+	option = {
+		name = utm_story.81.e
+		trigger = { has_country_flag = utm_story_h_taxed }
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.5
+		2977 = { add_province_modifier = { name = utm_neutral_ground duration = -1 } }
+	}
+	option = {
+		name = utm_story.81.f
+		trigger = { has_country_flag = utm_story_h_taxed }
+		ai_chance = { factor = 10 }
+		add_years_of_income = 0.25
+		2977 = { add_base_tax = -1 add_base_production = -1 add_province_modifier = { name = utm_rest_regie duration = -1 } }
+	}
+}
+
+country_event = {
+	id = utm_story.85
+	goto = 4059   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.85.t
+	desc = utm_story.85.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+	trigger = { 4059 = { owned_by = ROOT } }
+	option = {
+		name = utm_story.85.a
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.exp_tt
+		hidden_effect = { 4059 = { if = { limit = { can_spawn_expedition = yes } spawn_expedition = yes generate_expedition = { base_floor = 3 base_danger = 4 } } else = { random_neighbor_province = { limit = { can_spawn_expedition = yes } spawn_expedition = yes generate_expedition = { base_floor = 3 base_danger = 4 } } } } }
+		country_event = { id = utm_story.86 days = 3650 }
+	}
+	option = {
+		name = utm_story.85.b
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.5
+		4059 = { add_province_modifier = { name = utm_zokkorna_span duration = -1 } }
+	}
+	option = {
+		name = utm_story.85.c
+		ai_chance = { factor = 10 }
+		country_event = { id = utm_story.86 days = 3650 }
+	}
+}
+
+country_event = {
+	id = utm_story.86
+	goto = 4059   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.86.t
+	desc = utm_story.86.d
+	picture = DARK_EXPEDITION_eventPicture
+	is_triggered_only = yes
+	trigger = { 4059 = { owned_by = ROOT } }
+	option = {
+		name = utm_story.86.a
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.86.a.tt
+		random_list = {
+			50 = { add_prestige = 10 define_advisor = { type = natural_scientist skill = 2 discount = yes } }
+			50 = { add_stability = -1 4059 = { add_province_modifier = { name = utm_chasm_sealed duration = 3650 } } }
+		}
+	}
+	option = {
+		name = utm_story.86.b
+		ai_chance = { factor = 10 }
+		if = { limit = { government = republic } add_republican_tradition = -5 } else = { add_legitimacy = -5 }
+	}
+}
+
+country_event = {
+	id = utm_story.90
+	goto = 4045   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.90.t
+	desc = utm_story.90.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+	trigger = { 4045 = { owned_by = ROOT } }
+	option = {
+		name = utm_story.90.a
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.75
+		4045 = { change_trade_goods = iron add_base_production = 1 }
+		country_event = { id = utm_story.91 days = 1095 }
+	}
+	option = {
+		name = utm_story.90.b
+		ai_chance = { factor = 10 }
+		add_yearly_manpower = -0.25
+		add_prestige = 10
+		country_event = { id = utm_story.91 days = 1095 }
+	}
+	option = {
+		name = utm_story.90.c
+		ai_chance = { factor = 10 }
+		4045 = { add_province_modifier = { name = utm_bell_tolls duration = 18250 } }
+	}
+}
+
+country_event = {
+	id = utm_story.91
+	goto = 4045   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.91.t
+	desc = utm_story.91.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	trigger = { 4045 = { owned_by = ROOT } }
+	option = {
+		name = utm_story.91.a
+		ai_chance = { factor = 10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+		utm_holds_add_grief = yes
+		add_stability = 1
+		if = { limit = { government = republic } add_republican_tradition = 10 } else = { add_legitimacy = 10 }
+	}
+	option = {
+		name = utm_story.91.b
+		ai_chance = { factor = 10 }
+		add_estate_influence_modifier = { estate = utm_estate_holds desc = utm_story.j_secret influence = -10 duration = 7300 }
+		add_years_of_income = 0.5
+		add_corruption = 1
+	}
+	option = {
+		name = utm_story.91.c
+		ai_chance = { factor = 10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+		add_prestige = 10
+	}
+}
+
+country_event = {
+	id = utm_story.95
+	goto = 4110   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.95.t
+	desc = utm_story.95.d
+	picture = DA_EV_boomworks_2_eventPicture
+	is_triggered_only = yes
+	trigger = { 4110 = { owned_by = ROOT } }
+	option = {
+		name = utm_story.95.a
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.5
+		4110 = { add_province_modifier = { name = utm_steamsource_works duration = -1 } }
+		if = {
+			limit = { has_country_flag = DA_research_in_progress }
+			custom_tooltip = utm_story.akt_10_tt
+			hidden_effect = {
+				set_variable = { which = utm_story_tmp which = DA_research_progress_MAX }
+				multiply_variable = { which = utm_story_tmp value = 0.10 }
+				change_variable = { which = DA_research_progress which = utm_story_tmp }
+			}
+		}
+		set_country_flag = utm_story_k_works
+		country_event = { id = utm_story.96 days = 1460 random = 1460 }
+	}
+	option = {
+		name = utm_story.95.b
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.25
+		add_country_modifier = { name = utm_steamsource_baths duration = -1 }
+		set_country_flag = utm_story_k_baths
+		country_event = { id = utm_story.96 days = 1460 random = 1460 }
+	}
+	option = {
+		name = utm_story.95.c
+		ai_chance = { factor = 10 }
+		add_stability = 1
+	}
+}
+
+country_event = {
+	id = utm_story.96
+	goto = 4110   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_ct_utm_story_96
+	desc = { trigger = { has_country_flag = utm_story_k_works } desc = utm_story.96.d_works }
+	desc = { trigger = { has_country_flag = utm_story_k_baths } desc = utm_story.96.d_baths }
+	picture = DA_Dwarven_Workshop_image_eventPicture
+	is_triggered_only = yes
+	trigger = { 4110 = { owned_by = ROOT } }
+	option = {
+		name = utm_story.96.a
+		trigger = { has_country_flag = utm_story_k_works }
+		ai_chance = { factor = 10 }
+		add_years_of_income = -0.25
+	}
+	option = {
+		name = utm_story.96.b
+		trigger = { has_country_flag = utm_story_k_works }
+		ai_chance = { factor = 10 }
+		4110 = { add_base_production = 1 }
+		custom_tooltip = utm_story.96.b.tt
+		hidden_effect = { random = { chance = 15 4110 = { add_devastation = 30 } } }
+	}
+	option = {
+		name = utm_story.96.c
+		trigger = { has_country_flag = utm_story_k_baths any_neighbor_country = { always = yes } }
+		ai_chance = { factor = 10 }
+		random_neighbor_country = { add_opinion = { who = ROOT modifier = utm_story_bath } }
+	}
+	option = {
+		name = utm_story.96.d
+		trigger = { has_country_flag = utm_story_k_baths }
+		ai_chance = { factor = 10 }
+		add_country_modifier = { name = utm_bath_treaty duration = 7300 }
+	}
+}
+
+country_event = {
+	id = utm_story.100
+	goto = 4188   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.100.t
+	desc = utm_story.100.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	trigger = { 4188 = { owned_by = ROOT } }
+	option = {
+		name = utm_story.100.a
+		ai_chance = { factor = 10 }
+		custom_tooltip = utm_story.100.a.tt
+		hidden_effect = { random_province = { limit = { can_spawn_expedition = yes any_neighbor_province = { owned_by = ROOT } } spawn_expedition = yes generate_expedition = { base_floor = 1 base_danger = 2 } } random_province = { limit = { can_spawn_expedition = yes any_neighbor_province = { owned_by = ROOT } } spawn_expedition = yes generate_expedition = { base_floor = 2 base_danger = 3 } } }
+	}
+	option = {
+		name = utm_story.100.b
+		ai_chance = { factor = 10 }
+		define_advisor = { type = philosopher skill = 3 discount = yes }
+		country_event = { id = utm_story.101 days = 3650 }
+	}
+	option = {
+		name = utm_story.100.c
+		ai_chance = { factor = 10 }
+		add_stability = 1
+		country_event = { id = utm_story.101 days = 3650 random = 3650 }
+	}
+}
+
+country_event = {
+	id = utm_story.101
+	goto = utm_story_l_hold   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_story.101.t
+	desc = utm_story.101.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+	immediate = { hidden_effect = { random_province = { limit = { has_province_flag = utm_story_l_hold } save_event_target_as = utm_story_l_hold } } }
+	option = {
+		name = utm_story.101.a
+		trigger = { event_target:utm_story_l_hold = { owned_by = ROOT } }
+		ai_chance = { factor = 10 }
+		event_target:utm_story_l_hold = { add_province_modifier = { name = utm_hermit_regret duration = -1 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_story.101.b
+		trigger = { NOT = { event_target:utm_story_l_hold = { owned_by = ROOT } } }
+		ai_chance = { factor = 10 }
+		event_target:utm_story_l_hold = { add_claim = ROOT }
+		add_prestige = 10
+	}
+}
+
+# Répartiteur annuel (lancé par l'horloge utm.8) : démarre au plus une histoire par an
+country_event = {
+	id = utm_story.0
+	title = utm_story.0.t
+	desc = utm_story.0.d
+	picture = COURT_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { ai = no has_country_flag = utm_under_mountain }
+	immediate = {
+		hidden_effect = {
+		# D : un an après la prise d'un hold aux orques ou aux gobelins
+		if = {
+			limit = { NOT = { has_country_flag = utm_story_d } any_owned_province = { OR = { province_id = 2931 province_id = 4284 province_id = 4323 province_id = 4217 province_id = 4350 province_id = 4311 province_id = 4313 } } }
+			set_country_flag = utm_story_d
+			random_owned_province = { limit = { OR = { province_id = 2931 province_id = 4284 province_id = 4323 province_id = 4217 province_id = 4350 province_id = 4311 province_id = 4313 } } set_province_flag = utm_story_d }
+			country_event = { id = utm_story.40 days = 365 }
+		}
+		# E : la station du douzième segment de la Dwarovrod
+		else_if = {
+			limit = { NOT = { has_country_flag = utm_story_e } 2934 = { owned_by = ROOT } }
+			set_country_flag = utm_story_e
+			2934 = { set_province_flag = utm_story_e }
+			country_event = { id = utm_story.50 }
+		}
+		# A : la première fois que nos holds sont délaissés
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = utm_story_a }
+				check_variable = { which = utm_holds_neglect value = 1 }
+				any_owned_province = { OR = { province_id = 4128 province_id = 4122 province_id = 2868 province_id = 4236 province_id = 4056 province_id = 4039 province_id = 4218 province_id = 4078 province_id = 4265 province_id = 4266 province_id = 2863 province_id = 2963 province_id = 4100 province_id = 2942 province_id = 4238 province_id = 4020 province_id = 4147 province_id = 4149 province_id = 4119 province_id = 2931 province_id = 4217 province_id = 4284 province_id = 4350 province_id = 4311 province_id = 4313 province_id = 4323 } any_neighbor_province = { is_city = yes NOT = { province_group = hold_province } } }
+			}
+			set_country_flag = utm_story_a
+			random_owned_province = {
+				limit = { OR = { province_id = 4128 province_id = 4122 province_id = 2868 province_id = 4236 province_id = 4056 province_id = 4039 province_id = 4218 province_id = 4078 province_id = 4265 province_id = 4266 province_id = 2863 province_id = 2963 province_id = 4100 province_id = 2942 province_id = 4238 province_id = 4020 province_id = 4147 province_id = 4149 province_id = 4119 province_id = 2931 province_id = 4217 province_id = 4284 province_id = 4350 province_id = 4311 province_id = 4313 province_id = 4323 } any_neighbor_province = { is_city = yes NOT = { province_group = hold_province } } }
+				set_province_flag = utm_story_a
+				random_neighbor_province = { limit = { is_city = yes NOT = { province_group = hold_province } } set_province_flag = utm_story_a_dest }
+			}
+			country_event = { id = utm_story.1 }
+		}
+		# B : le premier hold autorisé creusé au niveau 8
+		else_if = {
+			limit = { NOT = { has_country_flag = utm_story_b } any_owned_province = { OR = { province_id = 4128 province_id = 4122 province_id = 2868 province_id = 4236 province_id = 4056 province_id = 4039 province_id = 4218 province_id = 4078 province_id = 4265 province_id = 4266 province_id = 2863 province_id = 2963 province_id = 4100 province_id = 2942 province_id = 4238 province_id = 4020 province_id = 4147 province_id = 4149 province_id = 4119 province_id = 2931 province_id = 4217 province_id = 4284 province_id = 4350 province_id = 4311 province_id = 4313 province_id = 4323 } has_dwarven_hold_8 = yes } }
+			set_country_flag = utm_story_b
+			random_owned_province = { limit = { OR = { province_id = 4128 province_id = 4122 province_id = 2868 province_id = 4236 province_id = 4056 province_id = 4039 province_id = 4218 province_id = 4078 province_id = 4265 province_id = 4266 province_id = 2863 province_id = 2963 province_id = 4100 province_id = 2942 province_id = 4238 province_id = 4020 province_id = 4147 province_id = 4149 province_id = 4119 province_id = 2931 province_id = 4217 province_id = 4284 province_id = 4350 province_id = 4311 province_id = 4313 province_id = 4323 } has_dwarven_hold_8 = yes } set_province_flag = utm_story_b }
+			country_event = { id = utm_story.10 }
+		}
+		# C : la première fois que l'inflation atteint 5
+		else_if = {
+			limit = { NOT = { has_country_flag = utm_story_c } inflation = 5 any_owned_province = { continent = serpentspine NOT = { province_group = hold_province } } }
+			set_country_flag = utm_story_c
+			if = {
+				limit = { any_owned_province = { continent = serpentspine NOT = { province_group = hold_province } trade_goods = gold } }
+				random_owned_province = { limit = { continent = serpentspine NOT = { province_group = hold_province } trade_goods = gold } set_province_flag = utm_story_c }
+			}
+			else = { random_owned_province = { limit = { continent = serpentspine NOT = { province_group = hold_province } } set_province_flag = utm_story_c } }
+			country_event = { id = utm_story.20 }
+		}
+		# G : 20 segments de la Dwarovrod, dont plus de 5 au rail relevé
+		else_if = {
+			limit = { NOT = { has_country_flag = utm_story_g } calc_true_if = { 2864 = { owned_by = ROOT } 2935 = { owned_by = ROOT } 2865 = { owned_by = ROOT } 2866 = { owned_by = ROOT } 2867 = { owned_by = ROOT } 2871 = { owned_by = ROOT } 4043 = { owned_by = ROOT } 2872 = { owned_by = ROOT } 2933 = { owned_by = ROOT } 2873 = { owned_by = ROOT } 2874 = { owned_by = ROOT } 2934 = { owned_by = ROOT } 2875 = { owned_by = ROOT } 2932 = { owned_by = ROOT } 2877 = { owned_by = ROOT } 2937 = { owned_by = ROOT } 2878 = { owned_by = ROOT } 2879 = { owned_by = ROOT } 2880 = { owned_by = ROOT } 2881 = { owned_by = ROOT } 2882 = { owned_by = ROOT } 2883 = { owned_by = ROOT } 4029 = { owned_by = ROOT } 2884 = { owned_by = ROOT } amount = 20 } calc_true_if = { 2864 = { owned_by = ROOT has_province_modifier = restored_rail } 2935 = { owned_by = ROOT has_province_modifier = restored_rail } 2865 = { owned_by = ROOT has_province_modifier = restored_rail } 2866 = { owned_by = ROOT has_province_modifier = restored_rail } 2867 = { owned_by = ROOT has_province_modifier = restored_rail } 2871 = { owned_by = ROOT has_province_modifier = restored_rail } 4043 = { owned_by = ROOT has_province_modifier = restored_rail } 2872 = { owned_by = ROOT has_province_modifier = restored_rail } 2933 = { owned_by = ROOT has_province_modifier = restored_rail } 2873 = { owned_by = ROOT has_province_modifier = restored_rail } 2874 = { owned_by = ROOT has_province_modifier = restored_rail } 2934 = { owned_by = ROOT has_province_modifier = restored_rail } 2875 = { owned_by = ROOT has_province_modifier = restored_rail } 2932 = { owned_by = ROOT has_province_modifier = restored_rail } 2877 = { owned_by = ROOT has_province_modifier = restored_rail } 2937 = { owned_by = ROOT has_province_modifier = restored_rail } 2878 = { owned_by = ROOT has_province_modifier = restored_rail } 2879 = { owned_by = ROOT has_province_modifier = restored_rail } 2880 = { owned_by = ROOT has_province_modifier = restored_rail } 2881 = { owned_by = ROOT has_province_modifier = restored_rail } 2882 = { owned_by = ROOT has_province_modifier = restored_rail } 2883 = { owned_by = ROOT has_province_modifier = restored_rail } 4029 = { owned_by = ROOT has_province_modifier = restored_rail } 2884 = { owned_by = ROOT has_province_modifier = restored_rail } amount = 6 } }
+			set_country_flag = utm_story_g
+			random_owned_province = { limit = { OR = { province_id = 2864 province_id = 2935 province_id = 2865 province_id = 2866 province_id = 2867 province_id = 2871 province_id = 4043 province_id = 2872 province_id = 2933 province_id = 2873 province_id = 2874 province_id = 2934 province_id = 2875 province_id = 2932 province_id = 2877 province_id = 2937 province_id = 2878 province_id = 2879 province_id = 2880 province_id = 2881 province_id = 2882 province_id = 2883 province_id = 4029 province_id = 2884 } has_province_modifier = restored_rail } set_province_flag = utm_story_g }
+			country_event = { id = utm_story.70 }
+		}
+		# H : Caravan's Rest
+		else_if = {
+			limit = { NOT = { has_country_flag = utm_story_h } 2977 = { owned_by = ROOT } }
+			set_country_flag = utm_story_h
+			country_event = { id = utm_story.80 }
+		}
+		# I : Endless Chasm
+		else_if = {
+			limit = { NOT = { has_country_flag = utm_story_i } 4059 = { owned_by = ROOT } }
+			set_country_flag = utm_story_i
+			country_event = { id = utm_story.85 }
+		}
+		# J : The Flooded Pit
+		else_if = {
+			limit = { NOT = { has_country_flag = utm_story_j } 4045 = { owned_by = ROOT } }
+			set_country_flag = utm_story_j
+			country_event = { id = utm_story.90 }
+		}
+		# K : Steaming Fissure
+		else_if = {
+			limit = { NOT = { has_country_flag = utm_story_k } 4110 = { owned_by = ROOT } }
+			set_country_flag = utm_story_k
+			country_event = { id = utm_story.95 }
+		}
+		# L : Hermit's Cave
+		else_if = {
+			limit = { NOT = { has_country_flag = utm_story_l } 4188 = { owned_by = ROOT } }
+			set_country_flag = utm_story_l
+			random_province = { limit = { OR = { province_id = 4128 province_id = 4122 province_id = 2868 province_id = 4236 province_id = 4056 province_id = 4039 province_id = 4218 province_id = 4078 province_id = 4265 province_id = 4266 province_id = 2863 province_id = 2963 province_id = 4100 province_id = 2942 province_id = 4238 province_id = 4020 province_id = 4147 province_id = 4149 province_id = 4119 province_id = 2931 province_id = 4217 province_id = 4284 province_id = 4350 province_id = 4311 province_id = 4313 province_id = 4323 } } set_province_flag = utm_story_l_hold }
+			country_event = { id = utm_story.100 }
+		}
+		}
+	}
+	option = { name = utm_story.0.a }
+}

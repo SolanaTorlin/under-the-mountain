@@ -1,0 +1,10 @@
+# SORGE GP: Refresh the great project cache outside monument trigger evaluation.
+# SORGE GP: Startup initializes flags for new campaigns and loaded saves; the monthly country pulse reconciles
+# SORGE GP: scripted changes that bypass project callbacks. Such changes may have a short synchronization delay.
+# SORGE GP: Construction and owner-change hooks request a refresh of the affected province.
+# SORGE GP: Keep this file identical in all packs so their shared hooks are not duplicated.
+# Identical shared file in each monument pack; loaded once.
+on_startup = { sorge_gp_cache_sync_country = yes }
+on_monthly_pulse = { sorge_gp_cache_sync_country = yes }
+on_great_project_constructed = { sorge_gp_cache_sync_province = yes }
+on_province_owner_change = { sorge_gp_cache_sync_province = yes }

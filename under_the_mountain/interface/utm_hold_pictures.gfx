@@ -1,0 +1,291 @@
+# Fichier GENERE par docs/generer_provinceview.py : images des holds
+spriteTypes = {
+	spriteType = {	# Rubyhold
+		name = "GFX_utm_hold_pic_62"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_62.dds"
+	}
+	spriteType = {	# Ovdal Tungr
+		name = "GFX_utm_hold_pic_526"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_526.dds"
+	}
+	spriteType = {	# Silverforge
+		name = "GFX_utm_hold_pic_912"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_912.dds"
+	}
+	spriteType = {	# Khugdihr
+		name = "GFX_utm_hold_pic_2863"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_2863.dds"
+	}
+	spriteType = {	# Haraz Orldhum
+		name = "GFX_utm_hold_pic_2868"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_2868.dds"
+	}
+	spriteType = {	# Sunwells
+		name = "GFX_utm_hold_pic_2896"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_2896.dds"
+	}
+	spriteType = {	# Verkal Gulan
+		name = "GFX_utm_hold_pic_2914"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_2914.dds"
+	}
+	spriteType = {	# Er-Natvir
+		name = "GFX_utm_hold_pic_2931"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_2931.dds"
+	}
+	spriteType = {	# Shazstundihr
+		name = "GFX_utm_hold_pic_2942"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_2942.dds"
+	}
+	spriteType = {	# Hul-Jorkad
+		name = "GFX_utm_hold_pic_2963"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_2963.dds"
+	}
+	spriteType = {	# Ovdal Lodhum
+		name = "GFX_utm_hold_pic_2973"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_2973.dds"
+	}
+	spriteType = {	# Dur-Vazhatun
+		name = "GFX_utm_hold_pic_4020"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4020.dds"
+	}
+	spriteType = {	# Gor Burad
+		name = "GFX_utm_hold_pic_4039"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4039.dds"
+	}
+	spriteType = {	# Verkal Kozenad
+		name = "GFX_utm_hold_pic_4056"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4056.dds"
+	}
+	spriteType = {	# Hehodovar
+		name = "GFX_utm_hold_pic_4078"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4078.dds"
+	}
+	spriteType = {	# Arg-Ordstun
+		name = "GFX_utm_hold_pic_4093"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4093.dds"
+	}
+	spriteType = {	# Anumdihr
+		name = "GFX_utm_hold_pic_4097"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4097.dds"
+	}
+	spriteType = {	# Verkal Skomdihr
+		name = "GFX_utm_hold_pic_4100"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4100.dds"
+	}
+	spriteType = {	# Amldihr
+		name = "GFX_utm_hold_pic_4119"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4119.dds"
+	}
+	spriteType = {	# Verkal Vazkron
+		name = "GFX_utm_hold_pic_4122"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4122.dds"
+	}
+	spriteType = {	# Seghdihr
+		name = "GFX_utm_hold_pic_4124"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4124.dds"
+	}
+	spriteType = {	# Hall Of The Ancestors
+		name = "GFX_utm_hold_pic_4128"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4128.dds"
+	}
+	spriteType = {	# Ramvault
+		name = "GFX_utm_hold_pic_4130"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4130.dds"
+	}
+	spriteType = {	# Orlazam Az Dihr
+		name = "GFX_utm_hold_pic_4147"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4147.dds"
+	}
+	spriteType = {	# Amlharaz
+		name = "GFX_utm_hold_pic_4149"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4149.dds"
+	}
+	spriteType = {	# Krakdhumvror
+		name = "GFX_utm_hold_pic_4208"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4208.dds"
+	}
+	spriteType = {	# Gor Vazumbrog
+		name = "GFX_utm_hold_pic_4217"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4217.dds"
+	}
+	spriteType = {	# Gor Ozumbrog
+		name = "GFX_utm_hold_pic_4218"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4218.dds"
+	}
+	spriteType = {	# Mithradhum
+		name = "GFX_utm_hold_pic_4236"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4236.dds"
+	}
+	spriteType = {	# Orlghelovar
+		name = "GFX_utm_hold_pic_4238"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4238.dds"
+	}
+	spriteType = {	# Ovdal Kanzad
+		name = "GFX_utm_hold_pic_4247"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4247.dds"
+	}
+	spriteType = {	# Grozumdihr
+		name = "GFX_utm_hold_pic_4265"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4265.dds"
+	}
+	spriteType = {	# Hul Az Krakazol
+		name = "GFX_utm_hold_pic_4266"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4266.dds"
+	}
+	spriteType = {	# Earthseed
+		name = "GFX_utm_hold_pic_4269"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4269.dds"
+	}
+	spriteType = {	# Ovdal Az An
+		name = "GFX_utm_hold_pic_4284"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4284.dds"
+	}
+	spriteType = {	# Gronstunad
+		name = "GFX_utm_hold_pic_4311"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4311.dds"
+	}
+	spriteType = {	# Vurdriz Andriz
+		name = "GFX_utm_hold_pic_4313"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4313.dds"
+	}
+	spriteType = {	# Verkal Dromak
+		name = "GFX_utm_hold_pic_4323"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4323.dds"
+	}
+	spriteType = {	# Emerald Spire
+		name = "GFX_utm_hold_pic_4338"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4338.dds"
+	}
+	spriteType = {	# Tuwad Dhumankon
+		name = "GFX_utm_hold_pic_4350"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_4350.dds"
+	}
+	spriteType = {	# Verkal Ozovar
+		name = "GFX_utm_hold_pic_5424"
+		texturefile = "gfx/interface/utm_holds/utm_hold_pic_5424.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_glacier"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_glacier.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_farmlands"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_farmlands.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_forest"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_forest.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_bloodgroves"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_bloodgroves.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_gladeway"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_gladeway.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_fey_gladeway"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_fey_gladeway.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_ancient_forest"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_ancient_forest.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_hills"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_hills.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_woods"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_woods.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_mountain"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_mountain.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_grasslands"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_grasslands.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_jungle"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_jungle.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_marsh"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_marsh.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_desert"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_desert.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_coastal_desert"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_coastal_desert.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_coastline"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_coastline.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_drylands"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_drylands.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_highlands"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_highlands.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_savannah"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_savannah.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_steppe"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_steppe.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_dwarven_hold"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_dwarven_hold.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_dwarven_hold_surface"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_dwarven_hold_surface.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_dwarven_road"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_dwarven_road.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_cavern"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_cavern.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_mushroom_forest_terrain"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_mushroom_forest_terrain.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_city_terrain"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_city_terrain.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_shadow_swamp_terrain"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_shadow_swamp_terrain.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_titanoflora_forest_terrain"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_titanoflora_forest_terrain.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_titanoflora_jungle_terrain"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_titanoflora_jungle_terrain.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_titanoflora_wetland_terrain"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_titanoflora_wetland_terrain.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_terrain_pic_titanoflora_grassland_terrain"
+		texturefile = "gfx/interface/utm_terrains/utm_terrain_pic_titanoflora_grassland_terrain.dds"
+	}
+}

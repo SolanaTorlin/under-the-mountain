@@ -1,0 +1,31 @@
+# Nain sous la Montagne : passage en Under the Mountain (choix du joueur utm.1 ou activation d'office de l'IA utm.5)
+utm_enter_under_mountain = {
+	set_country_flag = utm_under_mountain
+	set_country_flag = utm_choice_done
+	# Plus de marins : reserve videe (maximum et recuperation a zero via le modificateur Under the Mountain)
+	add_sailors = -100000
+	# Tous les navires actuels sont detruits (au port et en mer)
+	utm_destroy_fleet = yes
+	# Pose tout de suite le modificateur au niveau de la tech diplo
+	utm_update_knowledge = yes
+	# Horloge annuelle des serments et des pieces de couronne (v0.56)
+	utm_start_clock = yes
+}
+
+# Lance l'horloge annuelle Under the Mountain (utm.8) si elle ne tourne pas deja.
+# Chaque passage de utm.8 repose le drapeau utm_clock_running : un drapeau pose il y a plus de 400 jours = horloge arretee
+# (pays disparu puis revenu) ; on la relance. Jamais deux horloges pour un meme pays.
+utm_start_clock = {
+	if = {
+		limit = {
+			has_country_flag = utm_under_mountain
+			OR = {
+				NOT = { has_country_flag = utm_clock_running }
+				had_country_flag = { flag = utm_clock_running days = 400 }
+			}
+		}
+		clr_country_flag = utm_clock_running
+		set_country_flag = utm_clock_running
+		country_event = { id = utm.8 days = 1 random = 364 }
+	}
+}

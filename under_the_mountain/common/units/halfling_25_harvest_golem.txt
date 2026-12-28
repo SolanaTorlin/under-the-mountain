@@ -1,0 +1,31 @@
+# Quad Barrelled Cannon Cave Trolls
+# This focuses on dealing morale damage and on fire defense
+
+type = artillery
+unit_type = tech_halfling
+
+maneuver = 2
+offensive_morale = 3
+defensive_morale = 3
+offensive_fire = 3
+defensive_fire = 4
+offensive_shock = 1
+defensive_shock = 2
+
+trigger = {
+	NOT = {
+	religion = infernal_court
+	}
+	NOT = {
+			tag_was = Z97
+			tag = Z97
+				}
+	NOT = {
+			tag_was = B02
+			tag = B02
+				}
+	NOT = {
+			tag_was = B58
+			tag = B58
+				}
+}

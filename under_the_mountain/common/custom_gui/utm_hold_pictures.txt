@@ -1,0 +1,369 @@
+# Fichier GENERE par docs/generer_provinceview.py : une image par hold,
+# affichee sur l'image de terrain de la fenetre de province.
+
+custom_icon = {	# Rubyhold
+	name = utm_hold_pic_62
+	potential = { province_id = 62 }
+}
+
+custom_icon = {	# Ovdal Tungr
+	name = utm_hold_pic_526
+	potential = { province_id = 526 }
+}
+
+custom_icon = {	# Silverforge
+	name = utm_hold_pic_912
+	potential = { province_id = 912 }
+}
+
+custom_icon = {	# Khugdihr
+	name = utm_hold_pic_2863
+	potential = { province_id = 2863 }
+}
+
+custom_icon = {	# Haraz Orldhum
+	name = utm_hold_pic_2868
+	potential = { province_id = 2868 }
+}
+
+custom_icon = {	# Sunwells
+	name = utm_hold_pic_2896
+	potential = { province_id = 2896 }
+}
+
+custom_icon = {	# Verkal Gulan
+	name = utm_hold_pic_2914
+	potential = { province_id = 2914 }
+}
+
+custom_icon = {	# Er-Natvir
+	name = utm_hold_pic_2931
+	potential = { province_id = 2931 }
+}
+
+custom_icon = {	# Shazstundihr
+	name = utm_hold_pic_2942
+	potential = { province_id = 2942 }
+}
+
+custom_icon = {	# Hul-Jorkad
+	name = utm_hold_pic_2963
+	potential = { province_id = 2963 }
+}
+
+custom_icon = {	# Ovdal Lodhum
+	name = utm_hold_pic_2973
+	potential = { province_id = 2973 }
+}
+
+custom_icon = {	# Dur-Vazhatun
+	name = utm_hold_pic_4020
+	potential = { province_id = 4020 }
+}
+
+custom_icon = {	# Gor Burad
+	name = utm_hold_pic_4039
+	potential = { province_id = 4039 }
+}
+
+custom_icon = {	# Verkal Kozenad
+	name = utm_hold_pic_4056
+	potential = { province_id = 4056 }
+}
+
+custom_icon = {	# Hehodovar
+	name = utm_hold_pic_4078
+	potential = { province_id = 4078 }
+}
+
+custom_icon = {	# Arg-Ordstun
+	name = utm_hold_pic_4093
+	potential = { province_id = 4093 }
+}
+
+custom_icon = {	# Anumdihr
+	name = utm_hold_pic_4097
+	potential = { province_id = 4097 }
+}
+
+custom_icon = {	# Verkal Skomdihr
+	name = utm_hold_pic_4100
+	potential = { province_id = 4100 }
+}
+
+custom_icon = {	# Amldihr
+	name = utm_hold_pic_4119
+	potential = { province_id = 4119 }
+}
+
+custom_icon = {	# Verkal Vazkron
+	name = utm_hold_pic_4122
+	potential = { province_id = 4122 }
+}
+
+custom_icon = {	# Seghdihr
+	name = utm_hold_pic_4124
+	potential = { province_id = 4124 }
+}
+
+custom_icon = {	# Hall Of The Ancestors
+	name = utm_hold_pic_4128
+	potential = { province_id = 4128 }
+}
+
+custom_icon = {	# Ramvault
+	name = utm_hold_pic_4130
+	potential = { province_id = 4130 }
+}
+
+custom_icon = {	# Orlazam Az Dihr
+	name = utm_hold_pic_4147
+	potential = { province_id = 4147 }
+}
+
+custom_icon = {	# Amlharaz
+	name = utm_hold_pic_4149
+	potential = { province_id = 4149 }
+}
+
+custom_icon = {	# Krakdhumvror
+	name = utm_hold_pic_4208
+	potential = { province_id = 4208 }
+}
+
+custom_icon = {	# Gor Vazumbrog
+	name = utm_hold_pic_4217
+	potential = { province_id = 4217 }
+}
+
+custom_icon = {	# Gor Ozumbrog
+	name = utm_hold_pic_4218
+	potential = { province_id = 4218 }
+}
+
+custom_icon = {	# Mithradhum
+	name = utm_hold_pic_4236
+	potential = { province_id = 4236 }
+}
+
+custom_icon = {	# Orlghelovar
+	name = utm_hold_pic_4238
+	potential = { province_id = 4238 }
+}
+
+custom_icon = {	# Ovdal Kanzad
+	name = utm_hold_pic_4247
+	potential = { province_id = 4247 }
+}
+
+custom_icon = {	# Grozumdihr
+	name = utm_hold_pic_4265
+	potential = { province_id = 4265 }
+}
+
+custom_icon = {	# Hul Az Krakazol
+	name = utm_hold_pic_4266
+	potential = { province_id = 4266 }
+}
+
+custom_icon = {	# Earthseed
+	name = utm_hold_pic_4269
+	potential = { province_id = 4269 }
+}
+
+custom_icon = {	# Ovdal Az An
+	name = utm_hold_pic_4284
+	potential = { province_id = 4284 }
+}
+
+custom_icon = {	# Gronstunad
+	name = utm_hold_pic_4311
+	potential = { province_id = 4311 }
+}
+
+custom_icon = {	# Vurdriz Andriz
+	name = utm_hold_pic_4313
+	potential = { province_id = 4313 }
+}
+
+custom_icon = {	# Verkal Dromak
+	name = utm_hold_pic_4323
+	potential = { province_id = 4323 }
+}
+
+custom_icon = {	# Emerald Spire
+	name = utm_hold_pic_4338
+	potential = { province_id = 4338 }
+}
+
+custom_icon = {	# Tuwad Dhumankon
+	name = utm_hold_pic_4350
+	potential = { province_id = 4350 }
+}
+
+custom_icon = {	# Verkal Ozovar
+	name = utm_hold_pic_5424
+	potential = { province_id = 5424 }
+}
+
+# terrains : image 500 x 145 par terrain (remplace l'image du jeu, trop basse)
+
+custom_icon = {
+	name = utm_terrain_pic_glacier
+	potential = { has_terrain = glacier }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_farmlands
+	potential = { has_terrain = farmlands }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_forest
+	potential = { has_terrain = forest }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_bloodgroves
+	potential = { has_terrain = bloodgroves }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_gladeway
+	potential = { has_terrain = gladeway }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_fey_gladeway
+	potential = { has_terrain = fey_gladeway }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_ancient_forest
+	potential = { has_terrain = ancient_forest }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_hills
+	potential = { has_terrain = hills }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_woods
+	potential = { has_terrain = woods }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_mountain
+	potential = { has_terrain = mountain }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_grasslands
+	potential = { has_terrain = grasslands }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_jungle
+	potential = { has_terrain = jungle }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_marsh
+	potential = { has_terrain = marsh }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_desert
+	potential = { has_terrain = desert }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_coastal_desert
+	potential = { has_terrain = coastal_desert }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_coastline
+	potential = { has_terrain = coastline }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_drylands
+	potential = { has_terrain = drylands }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_highlands
+	potential = { has_terrain = highlands }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_savannah
+	potential = { has_terrain = savannah }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_steppe
+	potential = { has_terrain = steppe }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_dwarven_hold
+	potential = { has_terrain = dwarven_hold }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_dwarven_hold_surface
+	potential = { has_terrain = dwarven_hold_surface }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_dwarven_road
+	potential = { has_terrain = dwarven_road }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_cavern
+	potential = { has_terrain = cavern }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_mushroom_forest_terrain
+	potential = { has_terrain = mushroom_forest_terrain }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_city_terrain
+	potential = { has_terrain = city_terrain }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_shadow_swamp_terrain
+	potential = { has_terrain = shadow_swamp_terrain }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_titanoflora_forest_terrain
+	potential = { has_terrain = titanoflora_forest_terrain }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_titanoflora_jungle_terrain
+	potential = { has_terrain = titanoflora_jungle_terrain }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_titanoflora_wetland_terrain
+	potential = { has_terrain = titanoflora_wetland_terrain }
+}
+
+custom_icon = {
+	name = utm_terrain_pic_titanoflora_grassland_terrain
+	potential = { has_terrain = titanoflora_grassland_terrain }
+}
+
+custom_icon = {	# cadre dore redessine par-dessus l'image
+	name = utm_hold_pic_frame
+	potential = { always = yes }
+}

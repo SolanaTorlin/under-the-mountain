@@ -1,0 +1,18 @@
+# GENERE par docs/generer_couronne.py : etapes de la fenetre du Dwarovkron
+utm_crown_all_gems = {
+	OR = {
+		has_country_modifier = dwarovkron_full
+		AND = {
+			has_country_modifier = dwarovkron_amethyst
+			has_country_modifier = dwarovkron_agate
+			has_country_modifier = dwarovkron_ruby
+			has_country_modifier = dwarovkron_diamond
+			has_country_modifier = dwarovkron_sapphire
+			has_country_modifier = dwarovkron_jade
+			has_country_modifier = dwarovkron_citrine
+		}
+	}
+}
+utm_crown_circlet = { OR = { has_country_modifier = dwarovkron_crown has_country_modifier = dwarovkron_full } }
+utm_crown_reforged = { has_country_modifier = dwarovkron_full }
+utm_crown_restored = { tag = I24 }

@@ -1,0 +1,129 @@
+# GENERE par docs/generer_doge.py : politiques de Doge dont les deux groupes existent dans notre jeu
+
+dst_policy_20 = {
+	monarch_power = ADM
+
+	potential = {
+		has_idea_group = innovativeness_ideas
+		has_idea_group = mercenary0
+	}
+	allow = {
+		full_idea_group = innovativeness_ideas
+		full_idea_group = mercenary0
+	}
+
+	# Modifier
+	global_monthly_devastation = -0.1
+	global_prosperity_growth = 0.1
+
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+dst_policy_72 = {
+	monarch_power = MIL
+
+	potential = {
+		has_idea_group = expansion_ideas
+		has_idea_group = mercenary0
+	}
+	allow = {
+		full_idea_group = expansion_ideas
+		full_idea_group = mercenary0
+	}
+
+	# Modifier
+	mercenary_manpower = 0.1
+
+
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+dst_policy_124 = {
+	monarch_power = MIL
+
+	potential = {
+		has_idea_group = humanist_ideas
+		has_idea_group = mercenary0
+	}
+	allow = {
+		full_idea_group = humanist_ideas
+		full_idea_group = mercenary0
+	}
+
+	# Modifier
+	mercenary_discipline = 0.05
+
+
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+dst_policy_417 = {
+	monarch_power = DIP
+
+	potential = {
+		has_idea_group = mercenary0
+		has_idea_group = spy_ideas
+	}
+	allow = {
+		full_idea_group = mercenary0
+		full_idea_group = spy_ideas
+	}
+
+	# Modifier
+	global_spy_defence = 0.1
+	spy_offence = 0.2
+
+
+	ai_will_do = {
+		factor = 1
+	}
+}
+
+dst_policy_418 = {
+	monarch_power = DIP
+
+	potential = {
+		has_idea_group = mercenary0
+		has_idea_group = influence_ideas
+	}
+	allow = {
+		full_idea_group = mercenary0
+		full_idea_group = influence_ideas
+	}
+
+	# Modifier
+	diplomatic_upkeep = 1
+	diplomatic_annexation_cost = -0.1
+
+
+	ai_will_do = {
+		factor = 1
+	}
+}
+
+dst_policy_420 = {
+	monarch_power = MIL
+
+	potential = {
+		has_idea_group = mercenary0
+		has_idea_group = exploration_ideas
+	}
+	allow = {
+		full_idea_group = mercenary0
+		full_idea_group = exploration_ideas
+	}
+
+	# Modifier
+	mercenary_discipline = 0.05
+
+
+	ai_will_do = {
+		factor = 0
+	}
+}

@@ -1,0 +1,16 @@
+# GENERE par docs/generer_amlharaz.py (opinions) : repris du mod Hold of Amldihr, renomme en utm_
+utm_amlharaz_subject_abandoned = {
+	opinion = -50
+	yearly_decay = 2
+	min = -50
+}
+
+utm_amlharaz_subject_broke_free = {
+	opinion = -50
+	yearly_decay = 2
+	min = -50
+}
+
+utm_is_amlharaz_subject = {
+	opinion = 15
+}

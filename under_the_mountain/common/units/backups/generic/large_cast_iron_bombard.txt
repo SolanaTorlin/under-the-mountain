@@ -1,0 +1,26 @@
+# Large Cast Iron Bombard
+
+type = artillery
+
+maneuver = 2
+offensive_morale = 2
+defensive_morale = 0
+offensive_fire = 2
+defensive_fire = 1
+offensive_shock = 0
+defensive_shock = 1
+
+trigger = { 
+	OR = {
+	unit_type = tech_celestial
+	unit_type = tech_fiend
+	unit_type = tech_shadow
+	unit_type = tech_minotaur
+	unit_type = tech_serpentdepths
+	unit_type = tech_orisha
+	unit_type = tech_silat
+	unit_type = tech_obsidian
+	unit_type = tech_noble_giantkin
+	unit_type = tech_fey
+		} 
+}

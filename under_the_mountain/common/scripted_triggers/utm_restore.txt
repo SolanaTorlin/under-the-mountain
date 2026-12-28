@@ -1,0 +1,178 @@
+# GENERE par docs/generer_restore.py : decision Restore a Hold, reprise du mod Hold of Amldihr (renommee en utm_)
+utm_hold_release_trigger = {
+	not = {exists = $tag$}
+	$province$ = {
+		NOT = { has_province_flag = utm_hold_bound }
+		NOT = { has_province_modifier = ruined_hold }
+		NOT = { has_province_modifier = infested_hold }
+		OR = {
+			owned_by = root
+			# hold d'un vassal nain qui en possède au moins 2 (jamais sa capitale)
+			AND = {
+				is_capital = no
+				owner = {
+					is_subject_of = root
+					culture_group = dwarven
+					num_of_owned_provinces_with = { value = 2 province_group = hold_province }
+				}
+			}
+		}
+		is_city = yes
+		or = {
+			culture_group = dwarven
+			and = {
+				culture_is_elven = yes
+				root = {
+					or = {
+						high_tolerance_elven_race_trigger = yes
+						has_country_modifier = racial_pop_elven_purge
+					}
+				}
+			}
+			and = {
+				culture_is_gnollish = yes
+				root = { 
+					or = {
+						high_tolerance_gnollish_race_trigger = yes 
+						has_country_modifier = racial_pop_gnollish_purge
+					}
+				}
+			}
+			and = {
+				culture_is_goblin = yes
+				root = {
+					or = {
+						high_tolerance_goblin_race_trigger = yes
+						has_country_modifier = racial_pop_goblin_purge
+					}
+				}
+			}
+			and = {
+				culture_is_half_elven = yes
+				root = {
+					or = {
+						high_tolerance_half_elven_race_trigger = yes
+						has_country_modifier = racial_pop_half_elven_purge
+					}
+				}
+			}
+			and = {
+				culture_is_half_orcish = yes
+				root = {
+					or = {
+						high_tolerance_half_orcish_race_trigger = yes
+						has_country_modifier = racial_pop_half_orcish_purge
+					}
+				}
+			}
+			and = {
+				culture_is_halfling = yes
+				root = {
+					or = {
+						high_tolerance_halfling_race_trigger = yes
+						has_country_modifier = racial_pop_halfling_purge
+					}
+				}
+			}
+			and = {
+				culture_is_harpy = yes
+				root = {
+					or = {
+						high_tolerance_harpy_race_trigger = yes
+						has_country_modifier = racial_pop_harpy_purge
+					}
+				}
+			}
+			and = {
+				culture_is_human = yes
+				root = {
+					or = {
+						high_tolerance_human_race_trigger = yes
+						has_country_modifier = racial_pop_human_purge
+					}
+				}
+			}
+			and = {
+				culture_is_kobold = yes
+				root = {
+					or = {
+						high_tolerance_kobold_race_trigger = yes
+						has_country_modifier = racial_pop_kobold_purge
+					}
+				}
+			}
+			and = {
+				culture_is_orcish = yes
+				root = {
+					or = {
+						high_tolerance_orcish_race_trigger = yes
+						has_country_modifier = racial_pop_orcish_purge
+					}
+				}
+			}
+			and = {
+				culture_is_ruinborn = yes
+				root = {
+					or = {
+						high_tolerance_ruinborn_race_trigger = yes
+						has_country_modifier = racial_pop_ruinborn_purge
+					}
+				}
+			}
+			and = {
+				culture_is_troll = yes
+				root = {
+					or = {
+						high_tolerance_troll_race_trigger = yes
+						has_country_modifier = racial_pop_troll_purge
+					}
+				}
+			}
+			and = {
+				culture_is_harimari = yes
+				root = {
+					or = {
+						high_tolerance_harimari_race_trigger = yes
+						has_country_modifier = racial_pop_harimari_purge
+					}
+				}
+			}
+			and = {
+				culture_is_hobgoblin = yes
+				root = {
+					or = {
+						high_tolerance_hobgoblin_race_trigger = yes
+						has_country_modifier = racial_pop_hobgoblin_purge
+					}
+				}
+			}
+			and = {
+				culture_is_centaur = yes
+				root = {
+					or = {
+						high_tolerance_centaur_race_trigger = yes
+						has_country_modifier = racial_pop_centaur_purge
+					}
+				}
+			}
+			and = {
+				culture_is_ogre = yes
+				root = {
+					or = {
+						high_tolerance_ogre_race_trigger = yes
+						has_country_modifier = racial_pop_ogre_purge
+					}
+				}
+			}
+			and = {
+				culture_is_lizardfolk = yes
+				root = {
+					or = {
+						high_tolerance_lizardfolk_race_trigger = yes
+						has_country_modifier = racial_pop_lizardfolk_purge
+					}
+				}
+			}
+		}
+	}
+}

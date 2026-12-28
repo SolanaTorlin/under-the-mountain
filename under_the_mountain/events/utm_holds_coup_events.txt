@@ -1,0 +1,30 @@
+# GENERE par docs/generer_coup.py : Coup of the Holds
+namespace = utm_coup
+
+# Le coup éclate
+country_event = {
+	id = utm_coup.1
+	title = utm_coup.1.t
+	desc = utm_coup.1.d
+	picture = NOBLE_ESTATE_eventPicture
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = utm_coup.1.a
+		custom_tooltip = utm_coup.1.a.tt
+		hidden_effect = { utm_holds_coup_effect = yes }
+	}
+}
+
+# Le pouvoir nous revient
+country_event = {
+	id = utm_coup.2
+	title = utm_coup.2.t
+	desc = utm_coup.2.d
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_coup.2.a
+		add_stability = 1
+	}
+}

@@ -1,0 +1,6 @@
+# GENERE par docs/generer_histoires.py : histoires uniques
+on_new_monarch = {
+	events = {
+		utm_story.60
+	}
+}

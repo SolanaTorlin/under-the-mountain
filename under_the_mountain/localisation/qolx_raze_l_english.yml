@@ -1,0 +1,7 @@
+﻿l_english:
+ qolx_raze_all_tt: "§YRaze all possible provinces§! (Alt+Shift+R)\nAsks for confirmation first. Provinces locked against razing are skipped."
+ qolx_raze_lock_tt: "§YProtect this province§! (Shift+W)\nA protected province is skipped by Raze All. Click again to remove the protection. A padlock on the icon means it is protected."
+ qolx_raze.1.t: "Raze All Provinces"
+ qolx_raze.1.d: "§Y[Root.qolx_raze_n.GetValue]§! provinces can be razed right now. Razing is permanent. Locked provinces are left untouched.\n\nDo you really want to raze them all?"
+ qolx_raze.1.a: "Raze them all"
+ qolx_raze.1.b: "Cancel"

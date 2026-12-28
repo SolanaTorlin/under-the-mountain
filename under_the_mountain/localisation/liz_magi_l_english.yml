@@ -1,0 +1,40 @@
+﻿l_english:
+
+#Battlemages
+ warmage_tooltip1: "You can now recruit §GBattle Mage§! generals without requiring the §GBattle Mage Academy§! great project."
+ warmage_tooltip2: "Recruiting a mage general is improved: bonuses are calculated as if you had §GTier 1 of the Battle Mage Academy§! magic project."
+ warmage_tooltip3: "Recruiting a mage general is improved: bonuses are calculated as if you had §GTier 2 of the Battle Mage Academy§! magic project."
+
+#Conjuration with MM
+ conjuration_1_summon_hellhounds_1_spell_effect_tt: "Gain access to the §YHellhounds§! mercenary company for §Y5§! years. They do NOT count towards your §YForce Limit§!.\nThis company has a maximum size of §Y20§! regiments, consisting entirely of §YCavalry§!.\nFrom the §YHellhounds§! traditions:\n   Discipline: §R-10.0%§!\n   Cavalry Shock: §G+1§!\n   Maximum Cavalry-to-Infantry Ratio: §G100%§!\n   Land Attrition: §G-25.0%§!.\n"
+ conjuration_1_summon_hellhounds_2_spell_effect_tt: "Gain access to an improved §YHellhounds§! mercenary company for §Y5§! years. They do NOT count towards your §YForce Limit§!.\nThis company has a maximum size of §Y40§! regiments, consisting entirely of §YCavalry§!.\nFrom the §YHellhounds§! traditions:\n   Discipline: §R-10.0%§!\n   Cavalry Shock: §G+3§!\n   Maximum Cavalry-to-Infantry Ratio: §G100%§!\n   Land Attrition: §G-25.0%§!.\n"
+
+ merc_hellhounds_1: "Hellhounds"
+ merc_hellhounds_2: "Hellhounds"
+ MM_animal_tt_3: "Empowers the §GSummon Animals§! spell, granting access to summoning §YHellhounds§! — ferocious giant hyenas imbued with hellish energy.\n§H(Gameplay: a powerful cavalry)§!"
+ MM_animal_tt_2: "Further empowers the §GSummon Hellhounds§! spell: increases unit size and improves combat characteristics."
+ conjuration_1_summon_hellhounds_mod_1: "Summon Hellhounds"
+ conjuration_1_summon_hellhounds_mod_2: "Summon Hellhounds"
+
+#Zirbit
+ zirbit_2_tt: "The §GPlant Growth§! spell now applies to all §Ysteppe§! provinces, regardless of their trade good"
+ zirbit_3_tt: "The §GPlant Growth§! spell now applies to all §Ysteppe§! and §Ydesert§! provinces, regardless of their trade good"
+
+#Хуйня кое какая 
+ abjuration_discount: "Abjuration Spell Discount"
+ conjuration_discount: "Conjuration Spell Discount"
+ divination_discount: "Divination Spell Discount"
+ enchantment_discount: "Enchantment Spell Discount"
+ evocation_discount: "Evocation Spell Discount"
+ illusion_discount: "Illusion Spell Discount"
+ necromancy_discount: "Necromancy Spell Discount"
+ transmutation_discount: "Transmutation Spell Discount"
+#Голкора
+ Golcora_gold_mines_effect_tier_2: "Empowers §GTransmute to Gold§!:\nIf monthly income exceeds §Y500§!: gain §Y7500§! ducats.\nOtherwise: gain §Y1.5§! years of income."
+ Golcora_gold_mines_effect_tier_3: "Further empowers §GTransmute to Gold§!:\nIf monthly income exceeds §Y1000§!: gain §Y10000§! ducats.\nOtherwise: gain §Y2§! years of income."
+
+ gnoll_gold_mines_effect_tier_3: "Empowers §GDeposit Divination§! for §Ygold§! provinces:\nAll §Ygold§! provinces receive an additional modifier on top of the standard spell effect:\n   Trade Goods Size: §G+2.5§!\n   Local Unrest: §R+5§!"
+ gnoll_gold_mines_deposit_div_tt: "The mines' depths are fully revealed by divination magic.\nAll §Ygold§! provinces receive an additional modifier:\n   Trade Goods Size: §G+2.5§!\n   Local Unrest: §R+5§!"
+
+ gnoll_gold_mines_deposit_div_mod_name: "Gnoll Slave Mines"
+ gnoll_gold_mines_deposit_div_mod_desc: "Divination-mapped shafts drive slave labour into newly revealed veins."

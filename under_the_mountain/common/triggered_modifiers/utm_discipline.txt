@@ -1,0 +1,37 @@
+# GENERE par docs/generer_idees.py : compensations des idees navales (Quality, Espionage, Expansion)
+
+utm_discipline_quality_education = {
+	potential = { has_country_flag = utm_under_mountain }
+	trigger = { has_idea = quality_education }
+	army_tradition = 0.25
+}
+
+utm_discipline_escort_ships = {
+	potential = { has_country_flag = utm_under_mountain }
+	trigger = { has_idea = escort_ships }
+	recover_army_morale_speed = 0.05
+}
+
+utm_discipline_naval_drill = {
+	potential = { has_country_flag = utm_under_mountain }
+	trigger = { has_idea = naval_drill }
+	land_morale = 0.05
+}
+
+utm_discipline_copper_bottoms = {
+	potential = { has_country_flag = utm_under_mountain }
+	trigger = { has_idea = copper_bottoms }
+	land_attrition = -0.1
+}
+
+utm_discipline_privateers = {
+	potential = { has_country_flag = utm_under_mountain }
+	trigger = { has_idea = privateers }
+	spy_offence = 0.1
+}
+
+utm_discipline_vice_roys = {
+	potential = { has_country_flag = utm_under_mountain }
+	trigger = { has_idea = vice_roys }
+	global_tax_modifier = 0.05
+}

@@ -1,0 +1,25 @@
+# GENERE par docs/generer_amlharaz.py (casus belli Expand Amlharaz) : repris du mod Hold of Amldihr, renomme en utm_
+utm_cb_expand_amlharaz = {
+	valid_for_subject = no
+	prerequisites = {
+		has_country_flag = utm_amlharaz_leader
+		has_global_flag = utm_amlharaz_expand_amlharaz
+		or = {
+			is_neighbor_of = FROM
+			any_subject_country = {is_neighbor_of = FROM }
+		}
+		FROM = {
+			NOT = { is_subject_of = ROOT }
+			or = {
+				and = {
+					culture_group = dwarven
+				}
+				tag = B36
+			}
+			any_owned_province = {
+				province_group = hold_province
+			}
+		}
+	}
+	war_goal = utm_take_capital_expand_amlharaz
+}

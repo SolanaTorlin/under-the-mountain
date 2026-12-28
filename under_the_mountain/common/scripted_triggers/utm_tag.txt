@@ -1,0 +1,220 @@
+# GENERE par docs/generer_tag.py : conditions pour devenir le hold imperial d'une zone
+utm_can_become_i01 = {
+	NOT = { tag = I01 }
+	NOT = { exists = I01 }
+	owns = 4119
+	2863 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	2868 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	2931 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	2963 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4020 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4056 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4122 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4128 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4147 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4149 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4208 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4236 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+}
+
+utm_can_become_h76 = {
+	NOT = { tag = H76 }
+	NOT = { exists = H76 }
+	owns = 4093
+	2942 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	2973 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4039 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4100 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4238 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+}
+
+utm_can_become_h78 = {
+	NOT = { tag = H78 }
+	NOT = { exists = H78 }
+	owns = 4124
+	2914 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4078 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4217 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4218 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+}
+
+utm_can_become_i22 = {
+	NOT = { tag = I22 }
+	NOT = { exists = I22 }
+	owns = 4311
+	4247 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4265 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4266 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4284 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4313 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4323 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+	4350 = {
+		OR = {
+			owned_by = ROOT
+			has_province_modifier = ruined_hold
+			has_province_modifier = infested_hold
+		}
+	}
+}

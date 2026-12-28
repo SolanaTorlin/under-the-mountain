@@ -1,0 +1,7 @@
+# Ancien modificateur (versions < 0.8) : garde pour que utm_clear_knowledge puisse le retirer des anciennes sauvegardes.
+# Le blocage des marins est maintenant dans chaque niveau de utm_under_mountain_N (utm_knowledge.txt).
+utm_sous_la_montagne = {
+	global_sailors_modifier = -1
+	sailors_recovery_speed = -1
+	naval_forcelimit_modifier = -1
+}

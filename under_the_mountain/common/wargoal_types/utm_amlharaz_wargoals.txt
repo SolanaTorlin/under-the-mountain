@@ -1,0 +1,21 @@
+# GENERE par docs/generer_amlharaz.py (but de guerre) : repris du mod Hold of Amldihr, renomme en utm_
+utm_take_capital_expand_amlharaz = {
+	type = take_capital
+	attacker = {
+		badboy_factor = 1
+		prestige_factor = 1
+		peace_cost_factor = 1
+		peace_options = {
+			utm_po_expand_amlharaz
+		}
+	}
+	defender = {
+		badboy_factor = 1
+		prestige_factor = 1
+		peace_cost_factor = 1
+		peace_options = {
+			utm_po_expand_amlharaz
+		}
+	}
+	war_name = EXPAND_AMLHARAZ_NAME
+}

@@ -1,0 +1,9 @@
+# GENERE par docs/generer_idees.py
+
+# Voice in the Amlharaz : +0.1 d'autorite du High King par mois (Amlharaz importee d'Amldihr : docs/generer_amlharaz.py)
+utm_update_amlharaz = {
+	if = {
+		limit = { has_idea = utm_voice_in_the_amlharaz has_country_flag = utm_amlharaz_leader }
+		utm_change_high_king_auhority_effect = { number = 0.1 }
+	}
+}

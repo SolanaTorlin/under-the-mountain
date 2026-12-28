@@ -1,0 +1,5 @@
+# GENERE par docs/generer_saga_harbour.py : saga The Copper Harbour (Ovdal Tungr devient notre Fleet Harbour)
+# Chaque mois : la saga regarde si Ovdal Tungr peut devenir notre Fleet Harbour (utm_harbour.0, joueur seulement)
+on_monthly_pulse = {
+	events = { utm_harbour.0 }
+}

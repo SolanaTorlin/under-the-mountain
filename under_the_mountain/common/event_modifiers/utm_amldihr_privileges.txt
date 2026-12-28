@@ -1,0 +1,5 @@
+# GENERE par docs/generer_lot4.py : CB et privileges repris du mod Hold of Amldihr (renommes en utm_)
+
+utm_estate_adventurer_cavern_exploration_mod = {
+	local_development_cost = -0.4
+}

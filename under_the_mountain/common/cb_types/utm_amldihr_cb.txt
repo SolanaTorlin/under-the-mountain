@@ -1,0 +1,62 @@
+# GENERE par docs/generer_lot4.py : CB et privileges repris du mod Hold of Amldihr (renommes en utm_)
+
+utm_cb_jade_war = {
+	valid_for_subject = no
+	prerequisites = {
+		has_country_flag = utm_under_mountain
+		or = {
+			is_neighbor_of = FROM
+			any_subject_country = {
+				is_neighbor_of = FROM 
+			}
+		}
+		FROM = {
+			NOT = { is_subject_of = ROOT }
+			NOT = { culture_group = dwarven }
+			any_owned_province = { region = jade_mines_region }
+		}
+	}
+	war_goal = utm_superiority_jade_war
+}
+
+utm_cb_special = {
+	valid_for_subject = no
+	prerequisites = {
+		has_country_flag = utm_under_mountain
+		or = {
+			is_neighbor_of = FROM
+			any_subject_country = {is_neighbor_of = FROM }
+		}
+		FROM = {
+			NOT = { is_subject_of = ROOT }
+			or = {
+				and = {
+					capital_scope = { province_group = hold_province }
+					culture_group = dwarven
+				}
+				tag = B36
+			}
+			not = {total_development = 150}
+		}
+	}
+	war_goal = take_capital_vassalize
+}
+
+utm_cb_war_against_heresy = {
+	valid_for_subject = no
+	prerequisites = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_amlharaz_leader
+		OR = {
+			is_neighbor_of = FROM
+			any_subject_country = { is_neighbor_of = FROM }
+		}
+		FROM = {
+			NOT = { is_subject_of = ROOT }
+			NOT = { religion = root }
+			religion_group = ROOT
+			culture_group = dwarven
+		}
+	}
+	war_goal = superiority_heretic
+}

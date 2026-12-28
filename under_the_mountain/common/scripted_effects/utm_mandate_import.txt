@@ -1,0 +1,275 @@
+# GENERE par docs/generer_mandats.py : mandats et actions sur les vassaux holds, repris du mod Hold of Amldihr (renomme en utm_)
+utm_dwarven_hold_restoration = {
+	change_tag = $tag$ 
+	set_capital = $capital$ 
+	if = { 
+		limit = { 
+			or = {
+				and = {
+					culture_is_elven = yes 
+					overlord = { has_country_modifier = racial_pop_elven_purge }
+				}
+				and = {
+					culture_is_gnollish = yes
+					overlord = { has_country_modifier = racial_pop_gnollish_purge }
+				}
+				and = {
+					culture_is_goblin = yes
+					overlord = { has_country_modifier = racial_pop_goblin_purge }
+				}
+				and = {
+					culture_is_half_elven = yes
+					overlord = { has_country_modifier = racial_pop_half_elven_purge }
+				}
+				and = {
+					culture_is_half_orcish = yes
+					overlord = { has_country_modifier = racial_pop_half_orcish_purge }
+				}
+				and = {
+					culture_is_halfling = yes
+					overlord = { has_country_modifier = racial_pop_halfling_purge }
+				}
+				and = {
+					culture_is_harpy = yes
+					overlord = { has_country_modifier = racial_pop_harpy_purge }
+				}
+				and = {
+					culture_is_human = yes
+					overlord = { has_country_modifier = racial_pop_human_purge }
+				}
+				and = {
+					culture_is_kobold = yes
+					overlord = { has_country_modifier = racial_pop_kobold_purge }
+				}
+				and = {
+					culture_is_orcish = yes
+					overlord = { has_country_modifier = racial_pop_orcish_purge }
+				}
+				and = {
+					culture_is_ruinborn = yes
+					overlord = { has_country_modifier = racial_pop_ruinborn_purge }
+				}
+				and = {
+					culture_is_troll = yes
+					overlord = { has_country_modifier = racial_pop_troll_purge }
+				}
+				and = {
+					culture_is_harimari = yes
+					overlord = { has_country_modifier = racial_pop_harimari_purge }
+				}
+				and = {
+					culture_is_hobgoblin = yes
+					overlord = { has_country_modifier = racial_pop_hobgoblin_purge }
+				}
+				and = {
+					culture_is_centaur = yes
+					overlord = { has_country_modifier = racial_pop_centaur_purge }
+				}
+				and = {
+					culture_is_ogre = yes
+					overlord = { has_country_modifier = racial_pop_ogre_purge }
+				}
+				and = {
+					culture_is_lizardfolk = yes
+					overlord = { has_country_modifier = racial_pop_lizardfolk_purge }
+				}
+			}
+		}
+		change_primary_culture = $culture$
+		change_religion = overlord
+		remove_heir = { allow_new_heir = no } 
+		remove_consort = yes
+		clear_racial_administration = yes
+		clear_racial_military = yes
+		add_country_modifier = { name = dwarven_administration duration = -1 hidden = yes }
+		reset_racial_military_via_administration = yes
+		change_technology_group = tech_west_dwarven
+		change_graphical_culture = westerngfx
+		apply_sprite_pack = group_dwarves_sprite_pack
+		define_ruler = { culture = $culture$ }
+		update_ruler_racial_flag = yes
+		update_heir_racial_flag = yes
+		update_consort_racial_flag = yes
+	} 
+	else = { 
+		limit = { 
+			culture_group = dwarven
+		} 
+		change_primary_culture = $culture$
+	}
+}
+
+utm_form_hold_effect = {
+	custom_tooltip = utm_forms_a_hold_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				not = {
+					government = monarchy
+					government = republic
+				}
+			}
+			if = {
+				limit = {overlord = {government = republic}}
+				change_government = republic
+			}
+			else = {
+				change_government = monarchy
+			}
+			country_event = { id = estate_organization.1 days = 2 } #mages
+			country_event = { id = estate_organization.4 days = 2 } #adventurers
+			clr_country_flag = utm_gov_change
+		}
+		if = { limit = { owns = 4119 } utm_dwarven_hold_restoration = { tag = I01 culture = kronium_dwarf capital = 4119 } }
+		else_if = { limit = { owns = 4208 } utm_dwarven_hold_restoration = { tag = I02 culture = quartz_dwarf capital = 4208 } }
+		else_if = { limit = { owns = 4020 } utm_dwarven_hold_restoration = { tag = I03 culture = sapphire_dwarf capital = 4020 } }
+		else_if = { limit = { owns = 4147 } utm_dwarven_hold_restoration = { tag = I04 culture = ramsteel_dwarf capital = 4147 } }
+		else_if = { limit = { owns = 4236 } utm_dwarven_hold_restoration = { tag = I05 culture = mithril_dwarf capital = 4236 } }
+		else_if = { limit = { owns = 2931 } utm_dwarven_hold_restoration = { tag = I06 culture = dagrite_dwarf capital = 2931 } }
+		else_if = { limit = { owns = 2863 } utm_dwarven_hold_restoration = { tag = I07 culture = agate_dwarf capital = 2863 } }
+		else_if = { limit = { owns = 2868 } utm_dwarven_hold_restoration = { tag = I08 culture = platinum_dwarf capital = 2868 } }
+		else_if = { limit = { owns = 4056 } utm_dwarven_hold_restoration = { tag = I09 culture = opal_dwarf capital = 4056 } }
+		else_if = { limit = { owns = 2963 } utm_dwarven_hold_restoration = { tag = I10 culture = lead_dwarf capital = 2963 } }
+		else_if = { limit = { owns = 2942 } utm_dwarven_hold_restoration = { tag = I11 culture = marble_dwarf capital = 2942 } }
+		else_if = { limit = { owns = 4238 } utm_dwarven_hold_restoration = { tag = I12 culture = cobalt_dwarf capital = 4238 } }
+		else_if = { limit = { owns = 4100 } utm_dwarven_hold_restoration = { tag = I13 culture = flint_dwarf capital = 4100 } }
+		else_if = { limit = { owns = 4217 } utm_dwarven_hold_restoration = { tag = I14 culture = titanium_dwarf capital = 4217 } }
+		else_if = { limit = { owns = 4078 } utm_dwarven_hold_restoration = { tag = I15 culture = pyrite_dwarf capital = 4078 } }
+		else_if = { limit = { owns = 4039 } utm_dwarven_hold_restoration = { tag = I16 culture = basalt_dwarf capital = 4039 } }
+		else_if = { limit = { owns = 4218 } utm_dwarven_hold_restoration = { tag = I17 culture = topaz_dwarf capital = 4218 } }
+		else_if = { limit = { owns = 4265 } utm_dwarven_hold_restoration = { tag = I18 culture = peridot_dwarf capital = 4265 } }
+		else_if = { limit = { owns = 4284 } utm_dwarven_hold_restoration = { tag = I19 culture = granite_dwarf capital = 4284 } }
+		else_if = { limit = { owns = 4266 } utm_dwarven_hold_restoration = { tag = I20 culture = amethyst_dwarf capital = 4266 } }
+		else_if = { limit = { owns = 4350 } utm_dwarven_hold_restoration = { tag = I21 culture = emerald_dwarf capital = 4350 } }
+		else_if = { limit = { owns = 4311 } utm_dwarven_hold_restoration = { tag = I22 culture = jade_dwarf capital = 4311 } }
+		else_if = { limit = { owns = 4323 } utm_dwarven_hold_restoration = { tag = I25 culture = malachite_dwarf capital = 4323 } }
+		else_if = { limit = { owns = 4093 } utm_dwarven_hold_restoration = { tag = H76 culture = diamond_dwarf capital = 4093 } }
+		else_if = { limit = { owns = 2973 } utm_dwarven_hold_restoration = { tag = H77 culture = garnet_dwarf capital = 2973 } }
+		else_if = { limit = { owns = 4124 } utm_dwarven_hold_restoration = { tag = H78 culture = citrine_dwarf capital = 4124 } }
+		else_if = { limit = { owns = 2914 } utm_dwarven_hold_restoration = { tag = F47 culture = gold_dwarf capital = 2914 } }
+		else_if = { limit = { owns = 4247 } utm_dwarven_hold_restoration = { tag = H79 culture = amber_dwarf capital = 4247 } }
+		else_if = { limit = { owns = 4097 } utm_dwarven_hold_restoration = { tag = B36 culture = ruby_dwarf capital = 4097 } }
+		else_if = { limit = { owns = 526 } utm_dwarven_hold_restoration = { tag = F23 culture = copper_dwarf capital = 526 } }
+		else_if = { limit = { owns = 52 } utm_dwarven_hold_restoration = { tag = A20 culture = ruby_dwarf capital = 52 } }
+		else_if = { limit = { owns = 912 } utm_dwarven_hold_restoration = { tag = A73 culture = silver_dwarf capital = 912 } }
+		else_if = { limit = { owns = 5424 } utm_dwarven_hold_restoration = { tag = Y63 culture = nephrite_dwarf capital = 5424 } }
+		country_event = { id = ideagroups.1 } #Swap Ideas
+		if = {
+			limit = {culture_group = dwarven}
+			every_owned_province = {
+				limit = { culture_group = dwarven NOT = { culture = PREV } }
+				change_culture = PREV
+			}
+			set_ruler_culture = THIS
+			set_heir_culture = THIS
+			set_consort_culture = THIS
+		}
+		capital_scope = {change_culture = prev change_religion = prev}
+		swap_non_generic_missions = yes
+		restore_country_name = yes
+		if = {limit = {tag = B36 } override_country_name = anumdihr 4097 = { change_province_name = "Anumdihr"} }
+		set_country_flag = formed_diggy_formable
+		if = {
+			limit = {
+				or = {
+					has_country_modifier = monstrous_nation
+					has_country_flag = semi_monstrous
+				}
+			}
+			set_country_flag = no_longer_monstrous
+			clr_country_flag = removing_monstrous
+			clr_country_flag = semi_monstrous
+			remove_country_modifier = monstrous_nation
+			every_country = {
+				limit = { has_opinion_modifier = { who = prev modifier = root_monstrous } }
+				remove_opinion = { who = prev modifier = root_monstrous }
+				reverse_remove_opinion = { who = prev modifier = root_monstrous }
+			}
+			every_country = {
+				limit = { has_opinion_modifier = { who = prev modifier = semi_monstrous } }
+				remove_opinion = { who = prev modifier = semi_monstrous }
+				reverse_remove_opinion = { who = prev modifier = semi_monstrous }
+			}
+			every_country = {
+				limit = { has_opinion_modifier = { who = prev modifier = both_monstrous } }
+				remove_opinion = { who = prev modifier = both_monstrous }
+				reverse_remove_opinion = { who = prev modifier = both_monstrous }
+			}
+		}
+		largest_increase_of_dwarven_tolerance_effect = yes
+		largest_increase_of_dwarven_tolerance_effect = yes
+		largest_increase_of_dwarven_tolerance_effect = yes
+		largest_increase_of_dwarven_tolerance_effect = yes
+		largest_increase_of_dwarven_tolerance_effect = yes
+		capital_scope = {
+			limit = {province_group = hold_province}
+			remove_province_modifier = blorc_hold_malus
+		}
+	}
+}
+
+utm_get_mandate = {
+	$region$ = {
+		limit = {
+			NOT = { is_core = root }
+			NOT = { is_permanent_claim = root }
+		}
+		add_permanent_claim = root
+	}
+	set_country_flag = $region$_mandate_owns
+	clr_country_flag = $region$_mandate_possible 
+}
+
+utm_give_up_mandate = {
+	$region$ = {
+		limit = {is_permanent_claim = PREV}
+		remove_claim = PREV
+	}
+	clr_country_flag = $region$_mandate_owns 
+	set_country_flag = $region$_mandate_possible
+}
+
+utm_grant_mandate = {
+	if = {
+		limit = { not = { has_country_modifier = utm_has_a_mandate }}
+		add_country_modifier = {
+			name = utm_has_a_mandate
+			duration = -1
+		}
+	}
+	$region$ = {
+		limit = {
+			NOT = { is_core = PREV }
+			NOT = { is_permanent_claim = PREV }
+		}
+		remove_claim = ROOT
+		ROOT = { clr_country_flag = $region$_mandate_possible }
+		ROOT = { 
+			if = {
+				limit = {has_country_flag = $region$_mandate_owns}
+				clr_country_flag = $region$_mandate_owns
+				subtract_variable = {
+					which = AmldActiveMandates
+					value = 1
+				}
+			} 
+		}
+		PREV = { set_country_flag = $region$_mandate_owns }
+		add_permanent_claim = PREV
+		if = {limit = {is_core = ROOT} add_core = PREV cede_province = PREV remove_core = ROOT }
+		if = {limit = {owned_by = ROOT} cede_province = PREV}
+	}
+}
+
+utm_retract_mandate = {
+	$region$ = {
+		limit = {is_permanent_claim = PREV}
+		remove_claim = PREV
+	}
+	clr_country_flag = $region$_mandate_owns
+	if = {
+		limit = { utm_owns_a_mandate = no}
+		remove_country_modifier = utm_has_a_mandate
+	}
+	ROOT = { set_country_flag = $region$_mandate_possible }
+}

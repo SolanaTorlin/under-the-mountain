@@ -1,0 +1,33 @@
+# GENERE par docs/generer_gemmes.py : pieces du Dwarovkron
+country_decisions = {
+	utm_visit_the_keepers = {
+		major = yes
+		potential = {
+			has_country_flag = utm_under_mountain
+			any_subject_country = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes }
+		}
+		allow = {
+			is_at_war = no
+			custom_trigger_tooltip = {
+				tooltip = utm_keepers_cooldown_tt
+				OR = {
+					NOT = { has_country_flag = utm_keepers_visited }
+					had_country_flag = { flag = utm_keepers_visited days = 3650 }
+				}
+			}
+		}
+		effect = {
+			set_variable = { which = utm_keepers_count value = 0 }
+			every_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes } PREV = { change_variable = { which = utm_keepers_count value = 1 } } }
+			if = {
+				limit = { check_variable = { which = utm_keepers_count value = 2 } }
+				country_event = { id = utm_gem.13 }
+			}
+			else = {
+				random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes } save_event_target_as = utm_gem_keeper }
+				country_event = { id = utm_gem.1 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

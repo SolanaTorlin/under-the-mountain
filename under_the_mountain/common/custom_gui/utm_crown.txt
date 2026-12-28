@@ -1,0 +1,1227 @@
+# GENERE par docs/generer_couronne.py : fenetre du Dwarovkron (v0.62)
+# Medaillon : visible sous la Montagne, ouvre et ferme la fenetre (drapeau utm_crown_open)
+custom_button = {
+	name = utm_crown_button
+	potential = { has_country_flag = utm_under_mountain }
+	tooltip = utm_crown_button_tt
+	effect = {
+		hidden_effect = {
+			if = { limit = { has_country_flag = utm_crown_open } clr_country_flag = utm_crown_open }
+			else = { utm_crown_refresh = yes set_country_flag = utm_crown_open }
+		}
+	}
+}
+custom_icon = { name = utm_crown_button_bg potential = { has_country_flag = utm_under_mountain } }
+custom_window = { name = utm_crown_window potential = { has_country_flag = utm_crown_open } }
+# v1.00 : onglets (drapeaux utm_crown_tab_anc à gauche, utm_crown_tab_mis à droite)
+custom_window = { name = utm_tab_aml potential = { NOT = { has_country_flag = utm_crown_tab_anc } } }
+custom_window = { name = utm_tab_anc potential = { has_country_flag = utm_crown_tab_anc } }
+custom_window = { name = utm_tab_holds potential = { NOT = { has_country_flag = utm_crown_tab_mis } } }
+custom_window = { name = utm_tab_mis potential = { has_country_flag = utm_crown_tab_mis } }
+custom_button = { name = utm_tab_btn_aml potential = { always = yes } effect = { hidden_effect = { clr_country_flag = utm_crown_tab_anc } } }
+custom_button = { name = utm_tab_btn_anc potential = { always = yes } effect = { hidden_effect = { set_country_flag = utm_crown_tab_anc } } }
+custom_button = { name = utm_tab_btn_holds potential = { always = yes } effect = { hidden_effect = { clr_country_flag = utm_crown_tab_mis } } }
+custom_button = { name = utm_tab_btn_mis potential = { always = yes } effect = { hidden_effect = { set_country_flag = utm_crown_tab_mis } } }
+custom_text_box = { name = utm_tab_aml_on potential = { NOT = { has_country_flag = utm_crown_tab_anc } } }
+custom_text_box = { name = utm_tab_aml_off potential = { has_country_flag = utm_crown_tab_anc } }
+custom_text_box = { name = utm_tab_anc_on potential = { has_country_flag = utm_crown_tab_anc } }
+custom_text_box = { name = utm_tab_anc_off potential = { NOT = { has_country_flag = utm_crown_tab_anc } } }
+custom_text_box = { name = utm_tab_holds_on potential = { NOT = { has_country_flag = utm_crown_tab_mis } } }
+custom_text_box = { name = utm_tab_holds_off potential = { has_country_flag = utm_crown_tab_mis } }
+custom_text_box = { name = utm_tab_mis_on potential = { has_country_flag = utm_crown_tab_mis } }
+custom_text_box = { name = utm_tab_mis_off potential = { NOT = { has_country_flag = utm_crown_tab_mis } } }
+custom_icon = { name = utm_crown_bg potential = { always = yes } }
+custom_text_box = { name = utm_crown_title potential = { always = yes } }
+custom_text_box = { name = utm_crown_count potential = { always = yes } }
+custom_button = {
+	name = utm_crown_close
+	potential = { always = yes }
+	tooltip = utm_crown_close_tt
+	effect = { hidden_effect = { clr_country_flag = utm_crown_open } }
+}
+# Cercle de kronium : aura bleue s'il est detenu, doree une fois la couronne reforgee
+custom_icon = {
+	name = utm_crown_circlet
+	potential = { utm_crown_circlet = yes }
+	tooltip = utm_crown_aura_tt
+}
+custom_icon = {
+	name = utm_crown_runes
+	potential = { always = yes }
+	tooltip = utm_crown_runes_tt
+}
+custom_icon = { name = utm_crown_engraving potential = { utm_crown_reforged = yes } }
+custom_icon = {
+	name = utm_crown_aura
+	potential = { utm_crown_circlet = yes }
+	frame = { number = 3 trigger = { utm_crown_reforged = yes } }
+	frame = { number = 2 trigger = { has_country_modifier = dwarovkron_crown } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_amethyst
+	potential = { utm_crown_circlet = yes }
+	tooltip = utm_gem_amethyst_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_amethyst has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_amethyst } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_amethyst_halo
+	potential = { utm_crown_circlet = yes }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_amethyst has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_amethyst_socle
+	potential = { NOT = { utm_crown_circlet = yes } }
+	tooltip = utm_gem_amethyst_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_amethyst has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_amethyst } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_amethyst_socle_halo
+	potential = { NOT = { utm_crown_circlet = yes } }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_amethyst has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_agate
+	potential = { utm_crown_circlet = yes }
+	tooltip = utm_gem_agate_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_agate has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_agate } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_agate_halo
+	potential = { utm_crown_circlet = yes }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_agate has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_agate_socle
+	potential = { NOT = { utm_crown_circlet = yes } }
+	tooltip = utm_gem_agate_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_agate has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_agate } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_agate_socle_halo
+	potential = { NOT = { utm_crown_circlet = yes } }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_agate has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_ruby
+	potential = { utm_crown_circlet = yes }
+	tooltip = utm_gem_ruby_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_ruby has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_ruby } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_ruby_halo
+	potential = { utm_crown_circlet = yes }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_ruby has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_ruby_socle
+	potential = { NOT = { utm_crown_circlet = yes } }
+	tooltip = utm_gem_ruby_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_ruby has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_ruby } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_ruby_socle_halo
+	potential = { NOT = { utm_crown_circlet = yes } }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_ruby has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_diamond
+	potential = { utm_crown_circlet = yes }
+	tooltip = utm_gem_diamond_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_diamond has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_diamond } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_diamond_halo
+	potential = { utm_crown_circlet = yes }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_diamond has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_diamond_socle
+	potential = { NOT = { utm_crown_circlet = yes } }
+	tooltip = utm_gem_diamond_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_diamond has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_diamond } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_diamond_socle_halo
+	potential = { NOT = { utm_crown_circlet = yes } }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_diamond has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_sapphire
+	potential = { utm_crown_circlet = yes }
+	tooltip = utm_gem_sapphire_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_sapphire has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_sapphire } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_sapphire_halo
+	potential = { utm_crown_circlet = yes }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_sapphire has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_sapphire_socle
+	potential = { NOT = { utm_crown_circlet = yes } }
+	tooltip = utm_gem_sapphire_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_sapphire has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_sapphire } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_sapphire_socle_halo
+	potential = { NOT = { utm_crown_circlet = yes } }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_sapphire has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_jade
+	potential = { utm_crown_circlet = yes }
+	tooltip = utm_gem_jade_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_jade has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_jade } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_jade_halo
+	potential = { utm_crown_circlet = yes }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_jade has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_jade_socle
+	potential = { NOT = { utm_crown_circlet = yes } }
+	tooltip = utm_gem_jade_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_jade has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_jade } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_jade_socle_halo
+	potential = { NOT = { utm_crown_circlet = yes } }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_jade has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_citrine
+	potential = { utm_crown_circlet = yes }
+	tooltip = utm_gem_citrine_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_citrine has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_citrine } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_citrine_halo
+	potential = { utm_crown_circlet = yes }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_citrine has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_citrine_socle
+	potential = { NOT = { utm_crown_circlet = yes } }
+	tooltip = utm_gem_citrine_tt
+	frame = { number = 3 trigger = { OR = { has_country_modifier = dwarovkron_citrine has_country_modifier = dwarovkron_full } } }
+	frame = { number = 2 trigger = { any_subject_country = { has_country_modifier = dwarovkron_citrine } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_gem_citrine_socle_halo
+	potential = { NOT = { utm_crown_circlet = yes } }
+	frame = { number = 2 trigger = { OR = { has_country_modifier = dwarovkron_citrine has_country_modifier = dwarovkron_full } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_stage_1
+	potential = { always = yes }
+	tooltip = utm_stage_1_tt
+	frame = { number = 3 trigger = { utm_crown_all_gems = yes } }
+	frame = { number = 2 trigger = { always = yes } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_stage_1_name potential = { always = yes } tooltip = utm_stage_1_tt }
+custom_icon = {
+	name = utm_stage_2
+	potential = { always = yes }
+	tooltip = utm_stage_2_tt
+	frame = { number = 3 trigger = { utm_crown_circlet = yes } }
+	frame = { number = 2 trigger = { always = yes } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_stage_2_name potential = { always = yes } tooltip = utm_stage_2_tt }
+custom_icon = {
+	name = utm_stage_3
+	potential = { always = yes }
+	tooltip = utm_stage_3_tt
+	frame = { number = 3 trigger = { utm_crown_reforged = yes } }
+	frame = { number = 2 trigger = { utm_crown_all_gems = yes utm_crown_circlet = yes } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_stage_3_name potential = { always = yes } tooltip = utm_stage_3_tt }
+custom_icon = {
+	name = utm_stage_4
+	potential = { always = yes }
+	tooltip = utm_stage_4_tt
+	frame = { number = 3 trigger = { utm_crown_restored = yes } }
+	frame = { number = 2 trigger = { utm_crown_reforged = yes } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_stage_4_name potential = { always = yes } tooltip = utm_stage_4_tt }
+custom_button = {
+	name = utm_btn_underhill
+	potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_underhill_opened } }
+	trigger = {
+		utm_underhill_ready = yes
+	}
+	tooltip = utm_btn_underhill_tt
+	effect = {
+		clr_country_flag = utm_crown_open
+		country_event = { id = utm_underhill.1 }
+	}
+}
+custom_text_box = { name = utm_anc_virtues_title potential = { always = yes } }
+custom_text_box = { name = utm_mis_oath_name potential = { always = yes } }
+custom_text_box = { name = utm_mis_more potential = { always = yes } }
+custom_text_box = { name = utm_mis_underhill_name potential = { always = yes } }
+custom_text_box = { name = utm_mis_underhill_goal potential = { always = yes } }
+custom_text_box = { name = utm_mis_saga_name potential = { always = yes } }
+custom_text_box = { name = utm_anc_record_name potential = { always = yes } }
+custom_text_box = { name = utm_anc_blessing_name potential = { always = yes } }
+custom_text_box = { name = utm_anc_emulate_name potential = { always = yes } }
+custom_icon = { name = utm_tab_aml_bg potential = { always = yes } }
+custom_icon = { name = utm_tab_anc_bg potential = { always = yes } }
+custom_icon = { name = utm_tab_holds_bg potential = { always = yes } }
+custom_icon = { name = utm_tab_mis_bg potential = { always = yes } }
+custom_text_box = { name = utm_crown_status_1 potential = { NOT = { has_global_flag = reforged_dwarovkron } NOT = { AND = { utm_crown_all_gems = yes utm_crown_circlet = yes } } } }
+custom_text_box = { name = utm_crown_status_2 potential = { NOT = { has_global_flag = reforged_dwarovkron } utm_crown_all_gems = yes utm_crown_circlet = yes } }
+custom_text_box = { name = utm_crown_status_3 potential = { utm_crown_reforged = yes NOT = { utm_crown_restored = yes } } }
+custom_text_box = { name = utm_crown_status_4 potential = { utm_crown_restored = yes } }
+custom_text_box = { name = utm_crown_status_5 potential = { has_global_flag = reforged_dwarovkron NOT = { utm_crown_reforged = yes } NOT = { utm_crown_restored = yes } } }
+custom_text_box = { name = utm_pan_election potential = { has_country_flag = utm_crown_election_known NOT = { has_country_flag = utm_crown_voting } check_variable = { which = utm_crown_election value = 2 } } }
+custom_text_box = { name = utm_pan_election_soon potential = { has_country_flag = utm_crown_election_known NOT = { has_country_flag = utm_crown_voting } NOT = { check_variable = { which = utm_crown_election value = 2 } } } }
+custom_text_box = { name = utm_pan_election_voting potential = { has_country_flag = utm_crown_voting } }
+custom_text_box = { name = utm_pan_election_unknown potential = { has_country_flag = utm_crown_has_leader NOT = { has_country_flag = utm_crown_election_known } } }
+custom_text_box = { name = utm_pan_agenda_economic_1 potential = { has_country_modifier = utm_amlharaz_economic_1 } }
+custom_text_box = { name = utm_pan_agenda_economic_2 potential = { has_country_modifier = utm_amlharaz_economic_2 } }
+custom_text_box = { name = utm_pan_agenda_economic_3 potential = { has_country_modifier = utm_amlharaz_economic_3 } }
+custom_text_box = { name = utm_pan_agenda_economic_4 potential = { has_country_modifier = utm_amlharaz_economic_4 } }
+custom_text_box = { name = utm_pan_agenda_economic potential = { has_global_flag = utm_amlharaz_economic_agenda NOT = { OR = { has_country_modifier = utm_amlharaz_economic_1 has_country_modifier = utm_amlharaz_economic_2 has_country_modifier = utm_amlharaz_economic_3 has_country_modifier = utm_amlharaz_economic_4 has_country_modifier = utm_amlharaz_military_1 has_country_modifier = utm_amlharaz_military_2 has_country_modifier = utm_amlharaz_military_3 has_country_modifier = utm_amlharaz_military_4 has_country_modifier = utm_amlharaz_political_1 has_country_modifier = utm_amlharaz_political_2 has_country_modifier = utm_amlharaz_political_3 has_country_modifier = utm_amlharaz_political_4 } } } }
+custom_text_box = { name = utm_pan_agenda_military_1 potential = { has_country_modifier = utm_amlharaz_military_1 } }
+custom_text_box = { name = utm_pan_agenda_military_2 potential = { has_country_modifier = utm_amlharaz_military_2 } }
+custom_text_box = { name = utm_pan_agenda_military_3 potential = { has_country_modifier = utm_amlharaz_military_3 } }
+custom_text_box = { name = utm_pan_agenda_military_4 potential = { has_country_modifier = utm_amlharaz_military_4 } }
+custom_text_box = { name = utm_pan_agenda_military potential = { has_global_flag = utm_amlharaz_military_agenda NOT = { OR = { has_country_modifier = utm_amlharaz_economic_1 has_country_modifier = utm_amlharaz_economic_2 has_country_modifier = utm_amlharaz_economic_3 has_country_modifier = utm_amlharaz_economic_4 has_country_modifier = utm_amlharaz_military_1 has_country_modifier = utm_amlharaz_military_2 has_country_modifier = utm_amlharaz_military_3 has_country_modifier = utm_amlharaz_military_4 has_country_modifier = utm_amlharaz_political_1 has_country_modifier = utm_amlharaz_political_2 has_country_modifier = utm_amlharaz_political_3 has_country_modifier = utm_amlharaz_political_4 } } } }
+custom_text_box = { name = utm_pan_agenda_political_1 potential = { has_country_modifier = utm_amlharaz_political_1 } }
+custom_text_box = { name = utm_pan_agenda_political_2 potential = { has_country_modifier = utm_amlharaz_political_2 } }
+custom_text_box = { name = utm_pan_agenda_political_3 potential = { has_country_modifier = utm_amlharaz_political_3 } }
+custom_text_box = { name = utm_pan_agenda_political_4 potential = { has_country_modifier = utm_amlharaz_political_4 } }
+custom_text_box = { name = utm_pan_agenda_political potential = { has_global_flag = utm_amlharaz_political_agenda NOT = { OR = { has_country_modifier = utm_amlharaz_economic_1 has_country_modifier = utm_amlharaz_economic_2 has_country_modifier = utm_amlharaz_economic_3 has_country_modifier = utm_amlharaz_economic_4 has_country_modifier = utm_amlharaz_military_1 has_country_modifier = utm_amlharaz_military_2 has_country_modifier = utm_amlharaz_military_3 has_country_modifier = utm_amlharaz_military_4 has_country_modifier = utm_amlharaz_political_1 has_country_modifier = utm_amlharaz_political_2 has_country_modifier = utm_amlharaz_political_3 has_country_modifier = utm_amlharaz_political_4 } } } }
+custom_text_box = { name = utm_anc_ready potential = { NOT = { check_variable = { which = utm_crown_anc_wait value = 1 } } } }
+custom_text_box = { name = utm_anc_wait potential = { check_variable = { which = utm_crown_anc_wait value = 1 } } }
+custom_text_box = { name = utm_anc_virtues potential = { OR = { has_country_flag = utm_recorded_architectural_visionary has_country_flag = utm_recorded_benevolent has_country_flag = utm_recorded_bold_fighter has_country_flag = utm_recorded_calm has_country_flag = utm_recorded_careful has_country_flag = utm_recorded_charismatic_negotiator has_country_flag = utm_recorded_conqueror has_country_flag = utm_recorded_entrepreneur has_country_flag = utm_recorded_expansionist has_country_flag = utm_recorded_fierce_negotiator has_country_flag = utm_recorded_free_thinker has_country_flag = utm_recorded_humane has_country_flag = utm_recorded_incorruptible has_country_flag = utm_recorded_industrious has_country_flag = utm_recorded_inspiring_leader has_country_flag = utm_recorded_intricate_web_weaver has_country_flag = utm_recorded_just has_country_flag = utm_recorded_kind_hearted has_country_flag = utm_recorded_lawgiver has_country_flag = utm_recorded_martial_educator has_country_flag = utm_recorded_midas_touched has_country_flag = utm_recorded_navigator has_country_flag = utm_recorded_patron_of_arts has_country_flag = utm_recorded_pious has_country_flag = utm_recorded_reformist has_country_flag = utm_recorded_renowned_adventurer has_country_flag = utm_recorded_righteous has_country_flag = utm_recorded_scholar has_country_flag = utm_recorded_secretive has_country_flag = utm_recorded_silver_tongue has_country_flag = utm_recorded_strict has_country_flag = utm_recorded_tactical_genius has_country_flag = utm_recorded_well_advised has_country_flag = utm_recorded_well_connected has_country_flag = utm_recorded_zealot } } }
+custom_text_box = { name = utm_anc_virtues_none potential = { NOT = { OR = { has_country_flag = utm_recorded_architectural_visionary has_country_flag = utm_recorded_benevolent has_country_flag = utm_recorded_bold_fighter has_country_flag = utm_recorded_calm has_country_flag = utm_recorded_careful has_country_flag = utm_recorded_charismatic_negotiator has_country_flag = utm_recorded_conqueror has_country_flag = utm_recorded_entrepreneur has_country_flag = utm_recorded_expansionist has_country_flag = utm_recorded_fierce_negotiator has_country_flag = utm_recorded_free_thinker has_country_flag = utm_recorded_humane has_country_flag = utm_recorded_incorruptible has_country_flag = utm_recorded_industrious has_country_flag = utm_recorded_inspiring_leader has_country_flag = utm_recorded_intricate_web_weaver has_country_flag = utm_recorded_just has_country_flag = utm_recorded_kind_hearted has_country_flag = utm_recorded_lawgiver has_country_flag = utm_recorded_martial_educator has_country_flag = utm_recorded_midas_touched has_country_flag = utm_recorded_navigator has_country_flag = utm_recorded_patron_of_arts has_country_flag = utm_recorded_pious has_country_flag = utm_recorded_reformist has_country_flag = utm_recorded_renowned_adventurer has_country_flag = utm_recorded_righteous has_country_flag = utm_recorded_scholar has_country_flag = utm_recorded_secretive has_country_flag = utm_recorded_silver_tongue has_country_flag = utm_recorded_strict has_country_flag = utm_recorded_tactical_genius has_country_flag = utm_recorded_well_advised has_country_flag = utm_recorded_well_connected has_country_flag = utm_recorded_zealot } } } }
+custom_text_box = { name = utm_mis_oath_done potential = { OR = { has_country_flag = utm_oath_anvil has_country_flag = utm_oath_throne } } }
+custom_text_box = { name = utm_mis_oath_pending potential = { NOT = { has_country_flag = utm_oath_anvil } NOT = { has_country_flag = utm_oath_throne } has_country_flag = utm_oath_pending } }
+custom_text_box = { name = utm_mis_oath_todo potential = { NOT = { has_country_flag = utm_oath_anvil } NOT = { has_country_flag = utm_oath_throne } NOT = { has_country_flag = utm_oath_pending } } }
+custom_text_box = { name = utm_mis_oath_t6_anvil potential = { has_country_flag = utm_oath_anvil } }
+custom_text_box = { name = utm_mis_oath_t6_throne potential = { has_country_flag = utm_oath_throne } }
+custom_text_box = { name = utm_mis_saga_none potential = { NOT = { has_country_flag = utm_saga_epilogue } NOT = { has_country_flag = utm_saga_started } } }
+custom_text_box = { name = utm_mis_saga_found potential = { NOT = { has_country_flag = utm_saga_epilogue } has_country_flag = utm_saga_started NOT = { has_country_flag = utm_griffon_march } NOT = { has_country_flag = utm_saga_anumdihr } NOT = { B36 = { exists = yes is_subject_of = ROOT } } } }
+custom_text_box = { name = utm_mis_saga_subject potential = { NOT = { has_country_flag = utm_saga_epilogue } has_country_flag = utm_saga_started NOT = { has_country_flag = utm_griffon_march } NOT = { has_country_flag = utm_saga_anumdihr } B36 = { exists = yes is_subject_of = ROOT } } }
+custom_text_box = { name = utm_mis_saga_march potential = { NOT = { has_country_flag = utm_saga_epilogue } has_country_flag = utm_griffon_march } }
+custom_text_box = { name = utm_mis_saga_anumdihr potential = { NOT = { has_country_flag = utm_saga_epilogue } has_country_flag = utm_saga_anumdihr NOT = { has_country_flag = utm_griffon_march } } }
+custom_text_box = { name = utm_mis_saga_done potential = { has_country_flag = utm_saga_epilogue } }
+custom_text_box = { name = utm_mis_saga_none_d potential = { NOT = { has_country_flag = utm_saga_epilogue } NOT = { has_country_flag = utm_saga_started } } }
+custom_text_box = { name = utm_mis_saga_found_d potential = { NOT = { has_country_flag = utm_saga_epilogue } has_country_flag = utm_saga_started NOT = { has_country_flag = utm_griffon_march } NOT = { has_country_flag = utm_saga_anumdihr } NOT = { B36 = { exists = yes is_subject_of = ROOT } } } }
+custom_text_box = { name = utm_mis_saga_subject_d potential = { NOT = { has_country_flag = utm_saga_epilogue } has_country_flag = utm_saga_started NOT = { has_country_flag = utm_griffon_march } NOT = { has_country_flag = utm_saga_anumdihr } B36 = { exists = yes is_subject_of = ROOT } } }
+custom_text_box = { name = utm_mis_saga_march_d potential = { NOT = { has_country_flag = utm_saga_epilogue } has_country_flag = utm_griffon_march } }
+custom_text_box = { name = utm_mis_saga_anumdihr_d potential = { NOT = { has_country_flag = utm_saga_epilogue } has_country_flag = utm_saga_anumdihr NOT = { has_country_flag = utm_griffon_march } } }
+custom_text_box = { name = utm_mis_saga_done_d potential = { has_country_flag = utm_saga_epilogue } }
+custom_text_box = { name = utm_mis_underhill_done potential = { has_country_flag = utm_underhill_opened } }
+custom_text_box = { name = utm_mis_underhill_ready potential = { NOT = { has_country_flag = utm_underhill_opened } utm_underhill_ready = yes } }
+custom_text_box = { name = utm_mis_underhill_todo potential = { NOT = { has_country_flag = utm_underhill_opened } NOT = { AND = { utm_underhill_ready = yes } } } }
+custom_text_box = { name = utm_pan_authority potential = { always = yes } }
+custom_text_box = { name = utm_pan_authority_val potential = { always = yes } }
+custom_text_box = { name = utm_pan_members_num potential = { always = yes } }
+custom_text_box = { name = utm_pan_members_lbl potential = { always = yes } }
+custom_text_box = { name = utm_sec_reforms potential = { always = yes } }
+custom_text_box = { name = utm_sec_actions potential = { always = yes } }
+custom_text_box = { name = utm_pan_mood potential = { always = yes } }
+custom_text_box = { name = utm_pan_griefs potential = { always = yes } }
+custom_icon = {
+	name = utm_pan_authority_bar
+	potential = { always = yes }
+	tooltip = utm_pan_authority_tt
+	frame = { number = 21 trigger = { check_variable = { which = utm_crown_authority value = 100 } } }
+	frame = { number = 20 trigger = { check_variable = { which = utm_crown_authority value = 95 } } }
+	frame = { number = 19 trigger = { check_variable = { which = utm_crown_authority value = 90 } } }
+	frame = { number = 18 trigger = { check_variable = { which = utm_crown_authority value = 85 } } }
+	frame = { number = 17 trigger = { check_variable = { which = utm_crown_authority value = 80 } } }
+	frame = { number = 16 trigger = { check_variable = { which = utm_crown_authority value = 75 } } }
+	frame = { number = 15 trigger = { check_variable = { which = utm_crown_authority value = 70 } } }
+	frame = { number = 14 trigger = { check_variable = { which = utm_crown_authority value = 65 } } }
+	frame = { number = 13 trigger = { check_variable = { which = utm_crown_authority value = 60 } } }
+	frame = { number = 12 trigger = { check_variable = { which = utm_crown_authority value = 55 } } }
+	frame = { number = 11 trigger = { check_variable = { which = utm_crown_authority value = 50 } } }
+	frame = { number = 10 trigger = { check_variable = { which = utm_crown_authority value = 45 } } }
+	frame = { number = 9 trigger = { check_variable = { which = utm_crown_authority value = 40 } } }
+	frame = { number = 8 trigger = { check_variable = { which = utm_crown_authority value = 35 } } }
+	frame = { number = 7 trigger = { check_variable = { which = utm_crown_authority value = 30 } } }
+	frame = { number = 6 trigger = { check_variable = { which = utm_crown_authority value = 25 } } }
+	frame = { number = 5 trigger = { check_variable = { which = utm_crown_authority value = 20 } } }
+	frame = { number = 4 trigger = { check_variable = { which = utm_crown_authority value = 15 } } }
+	frame = { number = 3 trigger = { check_variable = { which = utm_crown_authority value = 10 } } }
+	frame = { number = 2 trigger = { check_variable = { which = utm_crown_authority value = 5 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_pan_leader potential = { has_country_flag = utm_crown_has_leader } }
+custom_text_box = { name = utm_pan_leader_none potential = { NOT = { has_country_flag = utm_crown_has_leader } } }
+custom_icon = {
+	name = utm_seal_mediation
+	potential = { always = yes }
+	tooltip = utm_seal_mediation_tt
+	frame = { number = 2 trigger = { has_global_flag = utm_amlharaz_enforce_peace } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_seal_mediation_name potential = { always = yes } tooltip = utm_seal_mediation_tt }
+custom_text_box = { name = utm_seal_mediation_on potential = { has_global_flag = utm_amlharaz_enforce_peace } }
+custom_icon = {
+	name = utm_seal_union
+	potential = { always = yes }
+	tooltip = utm_seal_union_tt
+	frame = { number = 2 trigger = { has_global_flag = utm_amlharaz_permanent_union } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_seal_union_name potential = { always = yes } tooltip = utm_seal_union_tt }
+custom_text_box = { name = utm_seal_union_on potential = { has_global_flag = utm_amlharaz_permanent_union } }
+custom_icon = {
+	name = utm_seal_prerogative
+	potential = { always = yes }
+	tooltip = utm_seal_prerogative_tt
+	frame = { number = 2 trigger = { has_global_flag = utm_amlharaz_high_king_priviledges } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_seal_prerogative_name potential = { always = yes } tooltip = utm_seal_prerogative_tt }
+custom_text_box = { name = utm_seal_prerogative_on potential = { has_global_flag = utm_amlharaz_high_king_priviledges } }
+custom_icon = {
+	name = utm_seal_expansion
+	potential = { always = yes }
+	tooltip = utm_seal_expansion_tt
+	frame = { number = 2 trigger = { has_global_flag = utm_amlharaz_expand_amlharaz } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_seal_expansion_name potential = { always = yes } tooltip = utm_seal_expansion_tt }
+custom_text_box = { name = utm_seal_expansion_on potential = { has_global_flag = utm_amlharaz_expand_amlharaz } }
+custom_icon = {
+	name = utm_seal_host
+	potential = { always = yes }
+	tooltip = utm_seal_host_tt
+	frame = { number = 2 trigger = { has_global_flag = utm_amlharaz_defence_contribution } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_seal_host_name potential = { always = yes } tooltip = utm_seal_host_tt }
+custom_text_box = { name = utm_seal_host_on potential = { has_global_flag = utm_amlharaz_defence_contribution } }
+custom_icon = {
+	name = utm_seal_tribute
+	potential = { always = yes }
+	tooltip = utm_seal_tribute_tt
+	frame = { number = 2 trigger = { has_global_flag = utm_amlharaz_funding_contribution } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_seal_tribute_name potential = { always = yes } tooltip = utm_seal_tribute_tt }
+custom_text_box = { name = utm_seal_tribute_on potential = { has_global_flag = utm_amlharaz_funding_contribution } }
+custom_icon = {
+	name = utm_seal_absolute
+	potential = { always = yes }
+	tooltip = utm_seal_absolute_tt
+	frame = { number = 2 trigger = { has_global_flag = utm_amlharaz_absolute_authority } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_pan_absolute_on potential = { has_global_flag = utm_amlharaz_absolute_authority } }
+custom_text_box = { name = utm_pan_absolute_off potential = { NOT = { has_global_flag = utm_amlharaz_absolute_authority } } }
+custom_icon = {
+	name = utm_pan_oath
+	potential = { always = yes }
+	tooltip = utm_pan_oath_tt
+	frame = { number = 4 trigger = { has_disaster = utm_broken_oaths } }
+	frame = { number = 2 trigger = { has_country_flag = utm_oath_anvil } }
+	frame = { number = 3 trigger = { has_country_flag = utm_oath_throne } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_pan_oath_broken potential = { has_disaster = utm_broken_oaths } }
+custom_text_box = { name = utm_pan_oath_anvil potential = { NOT = { has_disaster = utm_broken_oaths } has_country_flag = utm_oath_anvil } }
+custom_text_box = { name = utm_pan_oath_throne potential = { NOT = { has_disaster = utm_broken_oaths } has_country_flag = utm_oath_throne } }
+custom_text_box = { name = utm_pan_oath_none potential = { NOT = { has_disaster = utm_broken_oaths } NOT = { has_country_flag = utm_oath_anvil } NOT = { has_country_flag = utm_oath_throne } } }
+custom_icon = {
+	name = utm_pan_mood_track
+	potential = { always = yes }
+	tooltip = utm_pan_mood_tt
+	frame = { number = 4 trigger = { check_variable = { which = utm_holds_neglect value = 3 } } }
+	frame = { number = 3 trigger = { check_variable = { which = utm_holds_neglect value = 2 } } }
+	frame = { number = 2 trigger = { check_variable = { which = utm_holds_neglect value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = {
+	name = utm_pan_griefs_track
+	potential = { always = yes }
+	tooltip = utm_pan_griefs_tt
+	frame = { number = 7 trigger = { check_variable = { which = utm_holds_griefs value = 6 } } }
+	frame = { number = 6 trigger = { check_variable = { which = utm_holds_griefs value = 5 } } }
+	frame = { number = 5 trigger = { check_variable = { which = utm_holds_griefs value = 4 } } }
+	frame = { number = 4 trigger = { check_variable = { which = utm_holds_griefs value = 3 } } }
+	frame = { number = 3 trigger = { check_variable = { which = utm_holds_griefs value = 2 } } }
+	frame = { number = 2 trigger = { check_variable = { which = utm_holds_griefs value = 1 } } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_pan_loyalty potential = { has_estate = utm_estate_holds } }
+custom_text_box = { name = utm_pan_loyalty_val potential = { has_estate = utm_estate_holds } }
+custom_text_box = { name = utm_pan_influence potential = { has_estate = utm_estate_holds } }
+custom_text_box = { name = utm_pan_influence_val potential = { has_estate = utm_estate_holds } }
+custom_text_box = { name = utm_pan_no_estate potential = { NOT = { has_estate = utm_estate_holds } } }
+custom_text_box = { name = utm_pan_crisis potential = { has_disaster = utm_broken_oaths } }
+custom_button = {
+	name = utm_btn_renew
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_disaster = utm_broken_oaths NOT = { has_country_flag = utm_oaths_settled } NOT = { has_country_flag = utm_war_on_holds }
+	}
+	trigger = {
+		stability = 0
+		adm_power = 100
+		if = { limit = { has_country_flag = utm_oath_anvil } years_of_income = 1.0 }
+		else = { years_of_income = 0.5 }
+		if = { limit = { has_country_flag = utm_oath_anvil } custom_trigger_tooltip = { tooltip = utm_time_heals_tt had_country_flag = { flag = utm_crisis_began days = 1825 } } }
+		else = { custom_trigger_tooltip = { tooltip = utm_time_heals_tt had_country_flag = { flag = utm_crisis_began days = 730 } } }
+	}
+	tooltip = utm_renew_the_oaths_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		add_adm_power = -100
+		if = { limit = { has_country_flag = utm_oath_anvil } add_years_of_income = -1.0 }
+		else = { add_years_of_income = -0.5 }
+		set_country_flag = utm_oaths_settled
+		set_country_flag = utm_oaths_renewed
+		custom_tooltip = utm_renew_tt
+	}
+}
+custom_button = {
+	name = utm_btn_bind
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_amlharaz_leader # v0.82 : réservé au High King (avant : idée The Hold Mandate)
+		NOT = { AND = {
+			has_disaster = utm_broken_oaths NOT = { has_country_flag = utm_oaths_settled } NOT = { has_country_flag = utm_war_on_holds }
+		} }
+	}
+	trigger = {
+		hidden_trigger = { NOT = { has_country_flag = utm_bind_menu } }
+		custom_trigger_tooltip = {
+		tooltip = utm_bind_hold_ready_tt
+		OR = {
+		AND = { 2868 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_haraz_orldhum_bound } }
+		AND = { 2863 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_khugdihr_bound } }
+		AND = { 4236 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_mithradhum_bound } }
+		AND = { 4097 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_anumdihr_bound } }
+		AND = { 2973 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovlad_lodhum_bound } }
+		AND = { 4100 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_skomdihr_bound } }
+		AND = { 4093 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_arg_ordstun_bound } }
+		AND = { 4238 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_orlghelovar_bound } }
+		AND = { 4039 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gor_burad_bound } }
+		AND = { 2942 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_shazstundihr_bound } }
+		AND = { 526 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovdal_tungr_bound } }
+		AND = { 4147 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_orlazam_az_dihr_bound } }
+		AND = { 2931 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_er_natvir_bound } }
+		AND = { 4056 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_kozenad_bound } }
+		AND = { 2963 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_hul_jorkad_bound } }
+		AND = { 2914 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_gulan_bound } }
+		AND = { 4218 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gor_ozumbrog_bound } }
+		AND = { 4247 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovlad_kanzad_bound } }
+		AND = { 4265 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_grozumdihr_bound } }
+		AND = { 4284 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_ovlad_az_an_bound } }
+		AND = { 4020 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_dur_vazhatun_bound } }
+		AND = { 4208 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_krakdhumvror_bound } }
+		AND = { 4217 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gor_vazumbrog_bound } }
+		AND = { 4078 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_hehodovar_bound } }
+		AND = { 4124 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_seghdihr_bound } }
+		AND = { 4266 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_hul_az_krakazol_bound } }
+		AND = { 4350 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_tuwad_dhumankon_bound } }
+		AND = { 4311 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_gronstunad_bound } }
+		AND = { 4323 = { country_or_subject_holds = ROOT NOT = { has_province_modifier = ruined_hold } NOT = { has_province_modifier = infested_hold } } NOT = { has_country_flag = utm_verkal_dromak_bound } }
+		}
+		}
+	}
+	tooltip = utm_bind_hold_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		country_event = { id = utm.20 }
+	}
+}
+custom_button = {
+	name = utm_btn_gates
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_disaster = utm_broken_oaths NOT = { has_country_flag = utm_oaths_settled } NOT = { has_country_flag = utm_war_on_holds }
+	}
+	trigger = {
+		is_at_war = no
+	}
+	tooltip = utm_break_the_gates_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		set_country_flag = utm_war_on_holds
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -30 }
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = 15 } }
+		custom_tooltip = utm_break_tt
+		hidden_effect = {
+		every_owned_province = {
+		limit = { has_province_modifier = utm_closed_gates }
+		if = {
+		limit = { owner = { has_country_flag = utm_oath_anvil } }
+		spawn_rebels = { type = utm_holds_rebels size = 2 }
+		}
+		else = { spawn_rebels = { type = utm_holds_rebels size = 1 } }
+		}
+		}
+	}
+}
+custom_button = {
+	name = utm_btn_keepers
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_under_mountain
+		any_subject_country = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes }
+		NOT = { AND = {
+			has_disaster = utm_broken_oaths NOT = { has_country_flag = utm_oaths_settled } NOT = { has_country_flag = utm_war_on_holds }
+		} }
+	}
+	trigger = {
+		is_at_war = no
+		custom_trigger_tooltip = {
+		tooltip = utm_keepers_cooldown_tt
+		OR = {
+		NOT = { has_country_flag = utm_keepers_visited }
+		had_country_flag = { flag = utm_keepers_visited days = 3650 }
+		}
+		}
+	}
+	tooltip = utm_visit_the_keepers_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		set_variable = { which = utm_keepers_count value = 0 }
+		every_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes } PREV = { change_variable = { which = utm_keepers_count value = 1 } } }
+		if = {
+		limit = { check_variable = { which = utm_keepers_count value = 2 } }
+		country_event = { id = utm_gem.13 }
+		}
+		else = {
+		random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes } save_event_target_as = utm_gem_keeper }
+		country_event = { id = utm_gem.1 }
+		}
+	}
+}
+custom_button = {
+	name = utm_btn_judgement
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_disaster = utm_broken_oaths NOT = { has_country_flag = utm_oaths_settled } NOT = { has_country_flag = utm_war_on_holds } has_country_flag = utm_amlharaz_leader
+	}
+	trigger = {
+		dip_power = 50
+		if = { limit = { has_country_flag = utm_oath_anvil } custom_trigger_tooltip = { tooltip = utm_judge_75_tt check_variable = { which = utm_high_king_authority value = 75 } } }
+		else = { custom_trigger_tooltip = { tooltip = utm_judge_50_tt check_variable = { which = utm_high_king_authority value = 50 } } }
+	}
+	tooltip = utm_judgement_of_the_amlharaz_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		add_dip_power = -50
+		hidden_effect = {
+		if = { limit = { has_country_flag = utm_oath_anvil } change_variable = { which = utm_high_king_authority value = -75 } }
+		else = { change_variable = { which = utm_high_king_authority value = -50 } }
+		}
+		set_country_flag = utm_oaths_settled
+		set_country_flag = utm_oaths_judged
+		custom_tooltip = utm_judge_effect_tt
+	}
+}
+custom_button = {
+	name = utm_btn_reforge
+	potential = {
+		has_country_flag = utm_under_mountain
+		capital_scope = { continent = serpentspine }
+		NOT = { has_global_flag = reforged_dwarovkron }
+		NOT = { has_country_flag = no_more_dwarovkron }
+		NOT = { AND = {
+			has_disaster = utm_broken_oaths NOT = { has_country_flag = utm_oaths_settled } NOT = { has_country_flag = utm_war_on_holds } has_country_flag = utm_amlharaz_leader
+		} }
+	}
+	trigger = {
+		if = {
+		limit = { ai = yes }
+		has_country_modifier = dwarovkron_crown
+		has_country_modifier = dwarovkron_amethyst
+		has_country_modifier = dwarovkron_diamond
+		has_country_modifier = dwarovkron_citrine
+		has_country_modifier = dwarovkron_ruby
+		has_country_modifier = dwarovkron_jade
+		has_country_modifier = dwarovkron_sapphire
+		has_country_modifier = dwarovkron_agate
+		}
+		else = {
+		OR = {
+		AND = {
+		custom_trigger_tooltip = {
+		tooltip = has_dwarovkron_tooltip
+		has_country_modifier = dwarovkron_crown
+		}
+		custom_trigger_tooltip = {
+		tooltip = has_dwarovkron_amethyst_tooltip
+		has_country_modifier = dwarovkron_amethyst
+		}
+		custom_trigger_tooltip = {
+		tooltip = has_dwarovkron_diamond_tooltip
+		has_country_modifier = dwarovkron_diamond
+		}
+		custom_trigger_tooltip = {
+		tooltip = has_dwarovkron_citrine_tooltip
+		has_country_modifier = dwarovkron_citrine
+		}
+		custom_trigger_tooltip = {
+		tooltip = has_dwarovkron_ruby_tooltip
+		has_country_modifier = dwarovkron_ruby
+		}
+		custom_trigger_tooltip = {
+		tooltip = has_dwarovkron_jade_tooltip
+		has_country_modifier = dwarovkron_jade
+		}
+		custom_trigger_tooltip = {
+		tooltip = has_dwarovkron_sapphire_tooltip
+		has_country_modifier = dwarovkron_sapphire
+		}
+		custom_trigger_tooltip = {
+		tooltip = has_dwarovkron_agate_tooltip
+		has_country_modifier = dwarovkron_agate
+		}
+		}
+		hidden_trigger = { always = yes }
+		}
+		}
+	}
+	tooltip = reforge_dwarovkron_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		if = {
+		limit = { ai = yes }
+		country_event = { id = diggy.200 }
+		}
+		else = {
+		if = {
+		limit = {
+		tag = I22
+		}
+		custom_tooltip = gronstunad_reforge_dwarovkron_tt
+		}
+		if = {
+		limit = {
+		has_country_modifier = dwarovkron_crown
+		has_country_modifier = dwarovkron_amethyst
+		has_country_modifier = dwarovkron_diamond
+		has_country_modifier = dwarovkron_citrine
+		has_country_modifier = dwarovkron_jade
+		has_country_modifier = dwarovkron_sapphire
+		has_country_modifier = dwarovkron_agate
+		OR = {
+		has_global_flag = dwarovkron_ruby_destroyed
+		has_country_modifier = dwarovkron_ruby
+		}
+		}
+		country_event = { id = diggy.200 }
+		}
+		else = {
+		custom_tooltip = reforge_dwarovkron_tooltip
+		hidden_effect = {
+		random_known_country = {
+		limit = { has_country_modifier = dwarovkron_crown }
+		save_global_event_target_as = global_kron_crown
+		}
+		random_known_country = {
+		limit = { has_country_modifier = dwarovkron_amethyst }
+		save_global_event_target_as = global_kron_amethyst
+		}
+		random_known_country = {
+		limit = { has_country_modifier = dwarovkron_diamond }
+		save_global_event_target_as = global_kron_diamond
+		}
+		random_known_country = {
+		limit = { has_country_modifier = dwarovkron_citrine }
+		save_global_event_target_as = global_kron_citrine
+		}
+		random_known_country = {
+		limit = { has_country_modifier = dwarovkron_ruby }
+		save_global_event_target_as = global_kron_ruby
+		}
+		random_known_country = {
+		limit = { has_country_modifier = dwarovkron_jade }
+		save_global_event_target_as = global_kron_jade
+		}
+		random_known_country = {
+		limit = { has_country_modifier = dwarovkron_sapphire }
+		save_global_event_target_as = global_kron_sapphire
+		}
+		random_known_country = {
+		limit = { has_country_modifier = dwarovkron_agate }
+		save_global_event_target_as = global_kron_agate
+		}
+		}
+		}
+		}
+	}
+}
+custom_button = {
+	name = utm_btn_empire
+	potential = {
+		has_country_flag = utm_under_mountain
+		culture_group = dwarven
+		capital_scope = { continent = serpentspine }
+		NOT = {
+		exists = I24
+		tag = I23
+		tag = H94
+		}
+		NOT = { has_reform = dwarovar_adventurer_reform }
+		if = {
+		limit = { ai = yes }
+		is_year = 1600
+		}
+		NOT = { has_country_flag = H76_skip_aul_dwarov }
+		NOT = { AND = {
+			has_disaster = utm_broken_oaths NOT = { has_country_flag = utm_oaths_settled } NOT = { has_country_flag = utm_war_on_holds } has_country_flag = utm_amlharaz_leader
+		} }
+		NOT = { AND = {
+			capital_scope = { continent = serpentspine }
+			NOT = { has_global_flag = reforged_dwarovkron }
+			NOT = { has_country_flag = no_more_dwarovkron }
+		} }
+	}
+	trigger = {
+		hidden_trigger = {
+		culture_group = dwarven
+		}
+		if = {
+		limit = { ai = yes }
+		is_year = 1600
+		}
+		is_free_or_tributary_trigger = yes
+		is_at_war = no
+		has_country_modifier = dwarovkron_full
+		num_of_owned_provinces_with = {
+		value = 25
+		is_core = ROOT
+		is_city = yes
+		province_group = hold_province
+		}
+		is_state_core = 4119
+		dwarovar_special_formation_trigger = yes
+	}
+	tooltip = I24_nation_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		if = { #tell players they will lose ice-smiths
+		limit = { tag = I02 }
+		custom_tooltip = I24_nation_krak_tooltip
+		}
+
+		if = { #astronomy disabled
+		limit = { tag = I03 }
+		custom_tooltip = vazhatun_disable_astronomy_completely_tt
+		hidden_effect = {
+		remove_country_modifier = vazhatun_astronomy_enabled
+		remove_country_modifier = vazhatun_terror_1
+		remove_country_modifier = vazhatun_terror_2
+		remove_country_modifier = vazhatun_terror_3
+		}
+		}
+
+		change_tag = I24
+		hidden_effect = { restore_country_name = yes }
+		remove_non_electors_emperors_from_empire_effect = yes
+
+		add_prestige = 25
+		if = {
+		limit = { has_custom_ideas = no }
+		country_event = { id = ideagroups.1 } #Swap Ideas
+		}
+
+		custom_tooltip = dwarov_claim_tt
+		hidden_effect = {
+		serpentspine = {
+		limit = { is_wasteland = no }
+		add_permanent_claim = ROOT
+		}
+		hold_province = { add_permanent_claim = ROOT }
+		}
+		lock_racial_admin = yes
+	}
+}
+custom_button = {
+	name = utm_btn_release
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_amlharaz_leader
+	}
+	trigger = {
+		is_at_war = no
+		not = {num_of_rebel_armies = 1}
+		not = {num_of_rebel_controlled_provinces = 1}
+		custom_trigger_tooltip = {
+		tooltip = utm_one_of_our_holds_can_be_released_tt
+		or = {
+		utm_hold_release_trigger = {tag = I02 province = 4208}
+		utm_hold_release_trigger = {tag = I03 province = 4020}
+		utm_hold_release_trigger = {tag = I04 province = 4147}
+		utm_hold_release_trigger = {tag = I05 province = 4236}
+		utm_hold_release_trigger = {tag = I06 province = 2931}
+		utm_hold_release_trigger = {tag = I07 province = 2863}
+		utm_hold_release_trigger = {tag = I08 province = 2868}
+		utm_hold_release_trigger = {tag = I09 province = 4056}
+		utm_hold_release_trigger = {tag = I10 province = 2963}
+		utm_hold_release_trigger = {tag = I11 province = 2942}
+		utm_hold_release_trigger = {tag = I12 province = 4238}
+		utm_hold_release_trigger = {tag = I13 province = 4100}
+		utm_hold_release_trigger = {tag = I14 province = 4217}
+		utm_hold_release_trigger = {tag = I15 province = 4078}
+		utm_hold_release_trigger = {tag = I16 province = 4039}
+		utm_hold_release_trigger = {tag = I17 province = 4218}
+		utm_hold_release_trigger = {tag = I18 province = 4265}
+		utm_hold_release_trigger = {tag = I19 province = 4284}
+		utm_hold_release_trigger = {tag = I20 province = 4266}
+		utm_hold_release_trigger = {tag = I21 province = 4350}
+		utm_hold_release_trigger = {tag = I22 province = 4311}
+		utm_hold_release_trigger = {tag = I25 province = 4323}
+		utm_hold_release_trigger = {tag = H76 province = 4093}
+		utm_hold_release_trigger = {tag = H77 province = 2973}
+		utm_hold_release_trigger = {tag = H78 province = 4124}
+		utm_hold_release_trigger = {tag = F47 province = 2914}
+		utm_hold_release_trigger = {tag = H79 province = 4247}
+		utm_hold_release_trigger = {tag = B36 province = 4097}
+		utm_hold_release_trigger = {tag = F23 province = 526}
+		utm_hold_release_trigger = {tag = A20 province = 62}
+		utm_hold_release_trigger = {tag = A73 province = 912}
+		utm_hold_release_trigger = {tag = Y63 province = 5424}
+		}
+		}
+	}
+	tooltip = utm_all_holds_release_decision_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		country_event = { id = utm.141}
+	}
+}
+custom_button = {
+	name = utm_btn_claim
+	potential = {
+		has_country_flag = utm_under_mountain
+		ai = no
+		not = {has_country_flag = utm_amlharaz_leader}
+		culture_group = dwarven
+		capital_scope = { continent = serpentspine }
+		capital_scope = { province_group = hold_province }
+	}
+	trigger = {
+		custom_trigger_tooltip = {
+		tooltip = utm_180_days_leader
+		not = {
+		any_country = {
+		had_country_flag = {
+		flag = utm_amlharaz_leader
+		days = 180
+		}
+		calc_true_if = {
+		amount = 1
+		all_subject_country = { is_subject_of_type = utm_amlharaz_independent_hold }
+		}
+		}
+		}
+		}
+		or = {
+		calc_true_if = {
+		amount = 2
+		all_ally = { capital_scope = { province_group = hold_province } }
+		}
+		calc_true_if = {
+		amount = 2
+		all_subject_country = { capital_scope = { province_group = hold_province } }
+		}
+		}
+	}
+	tooltip = utm_claim_amlharaz_leadership_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		hidden_effect = {
+		every_country = {
+		clr_country_flag = utm_amlharaz_leader
+		}
+		set_country_flag = utm_amlharaz_leader
+		set_country_flag = utm_not_yes_formed_amlharaz
+		}
+		custom_tooltip = utm_enable_diplomatic_amlharaz_tt
+	}
+}
+custom_button = {
+	name = utm_btn_reform
+	potential = {
+		has_country_flag = utm_under_mountain
+		not = { has_global_flag = utm_amlharaz_absolute_authority }
+		has_country_flag = utm_amlharaz_leader
+		NOT = { AND = {
+			ai = no
+			not = {has_country_flag = utm_amlharaz_leader}
+			culture_group = dwarven
+			capital_scope = { continent = serpentspine }
+			capital_scope = { province_group = hold_province }
+		} }
+	}
+	trigger = {
+		custom_trigger_tooltip = {
+		tooltip = utm_has_100_HKA_tt
+		is_variable_equal = {
+		which = utm_high_king_authority
+		value = 100
+		}
+		}
+	}
+	tooltip = utm_high_king_pass_reform_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		country_event = { id = utm.133 }
+		change_variable = {
+		which = utm_high_king_authority
+		value = -50
+		}
+		custom_tooltip = utm_high_king_authority_tt
+		custom_tooltip = utm_all_reforms_tt
+	}
+}
+custom_button = {
+	name = utm_btn_diet
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_enabled_estate_action = {
+		estate_action = CALL_DIET_HOLDS
+		}
+		has_estate = utm_estate_holds
+	}
+	trigger = {
+		has_not_any_estate_disaster_active = yes
+		estate_action_off_cooldown = {
+		estate_action = CALL_DIET_HOLDS
+		days = 7300
+		}
+	}
+	tooltip = utm_estate_holds_call_diet_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		set_estate_action_cooldown = {
+		estate_action = CALL_DIET_HOLDS
+		}
+		estate_action = {
+		estate_action = CALL_DIET_HOLDS
+		}
+		increase_estate_action_counter = {
+		estate = utm_estate_holds
+		}
+	}
+}
+custom_button = {
+	name = utm_btn_minister
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_enabled_estate_action = {
+		estate_action = RECRUIT_MINISTER_HOLDS
+		}
+		has_estate = utm_estate_holds
+	}
+	trigger = {
+		has_not_any_estate_disaster_active = yes
+		estate_influence = {
+		estate = utm_estate_holds
+		influence = 40
+		}
+		estate_action_off_cooldown = {
+		estate_action = RECRUIT_MINISTER_HOLDS
+		days = 10950
+		}
+	}
+	tooltip = utm_estate_holds_recruit_minister_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		set_estate_action_cooldown = {
+		estate_action = RECRUIT_MINISTER_HOLDS
+		}
+		estate_action = {
+		estate_action = RECRUIT_MINISTER_HOLDS
+		}
+		increase_estate_action_counter = {
+		estate = utm_estate_holds
+		}
+	}
+}
+custom_button = {
+	name = utm_btn_flipmil
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_amlharaz_leader
+		has_global_flag = utm_amlharaz_defence_contribution
+	}
+	trigger = {
+
+	}
+	tooltip = utm_high_king_flip_mil_obligations_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		if = {limit = {not = { has_global_flag = utm_amlharaz_mil_flipped }}
+		set_global_flag = utm_amlharaz_mil_flipped }
+		else = {clr_global_flag = utm_amlharaz_mil_flipped}
+	}
+}
+custom_button = {
+	name = utm_btn_flipec
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_country_flag = utm_amlharaz_leader
+		has_global_flag = utm_amlharaz_funding_contribution
+	}
+	trigger = {
+
+	}
+	tooltip = utm_high_king_flip_ec_obligations_desc
+	effect = {
+		clr_country_flag = utm_crown_open
+		if = {limit = {not = { has_global_flag = utm_amlharaz_ec_flipped }}
+		set_global_flag = utm_amlharaz_ec_flipped }
+		else = {clr_global_flag = utm_amlharaz_ec_flipped}
+	}
+}
+custom_button = {
+	name = utm_anc_record
+	potential = { has_country_flag = utm_under_mountain }
+	trigger = {
+		custom_trigger_tooltip = {
+		tooltip = utm_has_recordable_trait
+		or = {
+		and = { ruler_has_personality = just_personality not = { has_country_flag = utm_recorded_just }}
+		and = { ruler_has_personality = righteous_personality not = { has_country_flag = utm_recorded_righteous }}
+		and = { ruler_has_personality = kind_hearted_personality not = { has_country_flag = utm_recorded_kind_hearted }}
+		and = { ruler_has_personality = free_thinker_personality not = { has_country_flag = utm_recorded_free_thinker }}
+		and = { ruler_has_personality = well_connected_personality not = { has_country_flag = utm_recorded_well_connected }}
+		and = { ruler_has_personality = calm_personality not = { has_country_flag = utm_recorded_calm }}
+		and = { ruler_has_personality = careful_personality not = { has_country_flag = utm_recorded_careful }}
+		and = { ruler_has_personality = secretive_personality not = { has_country_flag = utm_recorded_secretive }}
+		and = { ruler_has_personality = intricate_web_weaver_personality not = { has_country_flag = utm_recorded_intricate_web_weaver }}
+		and = { ruler_has_personality = well_advised_personality not = { has_country_flag = utm_recorded_well_advised }}
+		and = { ruler_has_personality = benevolent_personality not = { has_country_flag = utm_recorded_benevolent }}
+		and = { ruler_has_personality = zealot_personality not = { has_country_flag = utm_recorded_zealot }}
+		and = { ruler_has_personality = pious_personality not = { has_country_flag = utm_recorded_pious }}
+		and = { ruler_has_personality = lawgiver_personality not = { has_country_flag = utm_recorded_lawgiver }}
+		and = { ruler_has_personality = midas_touched_personality not = { has_country_flag = utm_recorded_midas_touched }}
+		and = { ruler_has_personality = incorruptible_personality not = { has_country_flag = utm_recorded_incorruptible }}
+		and = { ruler_has_personality = architectural_visionary_personality not = { has_country_flag = utm_recorded_architectural_visionary }}
+		and = { ruler_has_personality = scholar_personality not = { has_country_flag = utm_recorded_scholar }}
+		and = { ruler_has_personality = entrepreneur_personality not = { has_country_flag = utm_recorded_entrepreneur }}
+		and = { ruler_has_personality = industrious_personality not = { has_country_flag = utm_recorded_industrious }}
+		and = { ruler_has_personality = expansionist_personality not = { has_country_flag = utm_recorded_expansionist }}
+		and = { ruler_has_personality = charismatic_negotiator_personality not = { has_country_flag = utm_recorded_charismatic_negotiator }}
+		and = { ruler_has_personality = silver_tongue_personality not = { has_country_flag = utm_recorded_silver_tongue }}
+		and = { ruler_has_personality = conqueror_personality not = { has_country_flag = utm_recorded_conqueror }}
+		and = { ruler_has_personality = tactical_genius_personality not = { has_country_flag = utm_recorded_tactical_genius }}
+		and = { ruler_has_personality = bold_fighter_personality not = { has_country_flag = utm_recorded_bold_fighter }}
+		and = { ruler_has_personality = strict_personality not = { has_country_flag = utm_recorded_strict }}
+		and = { ruler_has_personality = inspiring_leader_personality not = { has_country_flag = utm_recorded_inspiring_leader }}
+		and = { ruler_has_personality = martial_educator_personality not = { has_country_flag = utm_recorded_martial_educator }}
+		and = { ruler_has_personality = navigator_personality not = { has_country_flag = utm_recorded_navigator }}
+		and = { ruler_has_personality = fierce_negotiator_personality not = { has_country_flag = utm_recorded_fierce_negotiator }}
+		and = { ruler_has_personality = reformist_personality not = { has_country_flag = utm_recorded_reformist }}
+		and = { ruler_has_personality = patron_of_arts_personality not = { has_country_flag = utm_recorded_patron_of_arts }}
+		and = { ruler_has_personality = humane_personality not = { has_country_flag = utm_recorded_humane }}
+		and = { ruler_has_personality = renowned_adventurer_personality not = { has_country_flag = utm_recorded_renowned_adventurer }}
+		}
+		}
+		custom_trigger_tooltip = {
+		tooltip = utm_anc_cooldown_tt
+		OR = {
+		NOT = { has_country_flag = utm_ancestor_gove_mech }
+		had_country_flag = { flag = utm_ancestor_gove_mech days = 7300 }
+		}
+		}
+	}
+	tooltip = utm_anc_record_tt
+	effect = {
+		clr_country_flag = utm_crown_open
+		clr_country_flag = utm_ancestor_gove_mech
+		set_country_flag = utm_ancestor_gove_mech
+		country_event = { id = utm.102 }
+	}
+}
+custom_button = {
+	name = utm_anc_blessing
+	potential = { has_country_flag = utm_under_mountain }
+	trigger = {
+		custom_trigger_tooltip = {
+		tooltip = utm_anc_cooldown_tt
+		OR = {
+		NOT = { has_country_flag = utm_ancestor_gove_mech }
+		had_country_flag = { flag = utm_ancestor_gove_mech days = 7300 }
+		}
+		}
+	}
+	tooltip = utm_anc_blessing_tt
+	effect = {
+		clr_country_flag = utm_crown_open
+		clr_country_flag = utm_ancestor_gove_mech
+		set_country_flag = utm_ancestor_gove_mech
+		country_event = { id = utm.103 }
+	}
+}
+custom_button = {
+	name = utm_anc_emulate
+	potential = { has_country_flag = utm_under_mountain }
+	trigger = {
+		custom_trigger_tooltip = {
+		tooltip = utm_anc_cooldown_tt
+		OR = {
+		NOT = { has_country_flag = utm_ancestor_gove_mech }
+		had_country_flag = { flag = utm_ancestor_gove_mech days = 7300 }
+		}
+		}
+	}
+	tooltip = utm_anc_emulate_tt
+	effect = {
+		clr_country_flag = utm_crown_open
+		clr_country_flag = utm_ancestor_gove_mech
+		set_country_flag = utm_ancestor_gove_mech
+		country_event = { id = utm.106 }
+	}
+}

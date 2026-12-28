@@ -1,0 +1,11 @@
+# GENERE par docs/generer_ages.py : images des objectifs d'age des holds
+spriteTypes = {
+	spriteType = {
+		name = "GFX_utm_obj_great_hold"
+		texturefile = "gfx/interface/ages/utm_obj_great_hold.dds"
+	}
+	spriteType = {
+		name = "GFX_utm_obj_awakening"
+		texturefile = "gfx/interface/ages/utm_obj_awakening.dds"
+	}
+}

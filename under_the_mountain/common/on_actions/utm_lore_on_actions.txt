@@ -1,0 +1,4 @@
+# GENERE par docs/generer_sagas_lore.py : sagas du lore nain
+on_monthly_pulse = {
+	events = { utm_lore.0 }
+}

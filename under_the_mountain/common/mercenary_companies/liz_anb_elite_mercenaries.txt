@@ -1,0 +1,40 @@
+#warlock
+merc_hellhounds_1 = {
+	mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_AND_FORCELIMIT_COST
+	regiments_per_development = 0.1
+	cost_modifier = 0.01
+	cavalry_weight = 1
+	artillery_weight = 0
+	max_size = 20
+
+	trigger = {	has_country_modifier = conjuration_1_summon_hellhounds_mod_1 }
+
+	modifier = {
+		discipline = -0.1
+		cavalry_shock = 1
+		cav_to_inf_ratio = 1
+		land_attrition = -0.25
+	}
+
+	counts_towards_force_limit = no
+}
+
+merc_hellhounds_2 = {
+	mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_AND_FORCELIMIT_COST
+	regiments_per_development = 0.1
+	cost_modifier = 0.01
+	cavalry_weight = 1
+	artillery_weight = 0
+	max_size = 40
+
+	trigger = {	has_country_modifier = conjuration_1_summon_hellhounds_mod_2 }
+
+	modifier = {
+		discipline = -0.1
+		cavalry_shock = 3
+		cav_to_inf_ratio = 1
+		land_attrition = -0.25
+	}
+
+	counts_towards_force_limit = no
+}

@@ -1,0 +1,6 @@
+# GENERE par docs/generer_saga_griffon.py : saga The Griffon and the Hammer
+defined_text = {	# titre de utm_saga.51
+	name = GetUtmCt_utm_saga_51
+	text = { localisation_key = utm_saga.51.t_griffon trigger = { has_country_flag = utm_saga_b2_griffon } }
+	text = { localisation_key = utm_saga.51.t_hammer trigger = { has_country_flag = utm_saga_b2_hammer } }
+}

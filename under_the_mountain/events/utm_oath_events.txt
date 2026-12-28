@@ -1,0 +1,464 @@
+# GENERE par docs/generer_serments.py : serments des Holds
+namespace = utm_oath
+
+# The First Oath : a l'apparition du domaine
+country_event = {
+	id = utm_oath.1
+	title = utm_oath.1.t
+	desc = { trigger = { has_saved_event_target = utm_oath_hall } desc = utm_oath.1.d.hall }
+	desc = { trigger = { NOT = { has_saved_event_target = utm_oath_hall } } desc = utm_oath.1.d }
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_estate = utm_estate_holds
+		NOT = { has_country_flag = utm_oath_sworn }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = utm_oath_sworn
+			set_variable = { which = utm_holds_griefs value = 0 }
+			# v0.70 : le seul autre hold, dont le nom change a chaque partie
+			random_owned_province = { limit = { utm_is_clan_hall = yes is_capital = no } save_event_target_as = utm_oath_hall }
+			if = {
+				limit = { NOT = { has_saved_event_target = utm_oath_hall } }
+				random_subject_country = {
+					limit = { culture_group = dwarven capital_scope = { utm_is_clan_hall = yes } }
+					capital_scope = { save_event_target_as = utm_oath_hall }
+				}
+			}
+		}
+	}
+	option = {
+		name = utm_oath.1.a
+		ai_chance = { factor = 50 }
+		custom_tooltip = utm_oath.1.a.tt
+		# relance a la console : on retire l'autre serment (sinon les deux s'affichent)
+		clr_country_flag = utm_oath_throne
+		remove_country_modifier = utm_oath_throne_mod
+		set_country_flag = utm_oath_anvil
+		add_country_modifier = { name = utm_oath_anvil_mod duration = -1 }
+		custom_tooltip = utm_oath.1.a.tt2
+		hidden_effect = { utm_oath_hold_control = yes }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 15 }
+	}
+	option = {
+		name = utm_oath.1.b
+		trigger = { NOT = { utm_diet_bound = yes } }
+		ai_chance = { factor = 50 }
+		custom_tooltip = utm_oath.1.b.tt
+		# relance a la console : on retire l'autre serment (sinon les deux s'affichent)
+		clr_country_flag = utm_oath_anvil
+		remove_country_modifier = utm_oath_anvil_mod
+		set_country_flag = utm_oath_throne
+		add_country_modifier = { name = utm_oath_throne_mod duration = -1 }
+		custom_tooltip = utm_oath.1.b.tt2
+		hidden_effect = { utm_oath_hold_control = yes }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+		add_prestige = 10
+	}
+	option = {
+		name = utm_oath.1.c
+		trigger = { utm_diet_bound = yes NOT = { utm_diet_seghdihr = yes } }
+		ai_chance = { factor = 100 }
+		custom_tooltip = utm_oath.1.diet_tt
+		clr_country_flag = utm_oath_throne
+		remove_country_modifier = utm_oath_throne_mod
+		set_country_flag = utm_oath_anvil
+		add_country_modifier = { name = utm_oath_anvil_mod duration = -1 }
+		add_country_modifier = { name = utm_diet_before_crown duration = -1 }
+		custom_tooltip = utm_oath.1.a.tt2
+		hidden_effect = { utm_oath_hold_control = yes }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 25 }
+	}
+	option = {
+		name = utm_oath.1.d
+		trigger = { utm_diet_seghdihr = yes }
+		ai_chance = { factor = 100 }
+		custom_tooltip = utm_oath.1.diet_tt
+		clr_country_flag = utm_oath_throne
+		remove_country_modifier = utm_oath_throne_mod
+		set_country_flag = utm_oath_anvil
+		add_country_modifier = { name = utm_oath_anvil_mod duration = -1 }
+		add_country_modifier = { name = utm_diet_before_crown duration = -1 }
+		custom_tooltip = utm_oath.1.a.tt2
+		hidden_effect = { utm_oath_hold_control = yes }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 25 }
+	}
+}
+
+# Cache, chaque annee : mesure du delaissement
+country_event = {
+	id = utm_oath.2
+	title = utm_oath.2.t
+	desc = utm_oath.2.d
+	picture = NOBLE_ESTATE_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_country_flag = utm_under_mountain has_estate = utm_estate_holds }
+	immediate = { hidden_effect = { utm_oath_hold_control = yes utm_measure_neglect = yes } }
+	option = { name = utm_oath.2.a }
+}
+
+# Cache : un hold change de proprietaire, son attente repart de zero
+province_event = {
+	id = utm_oath.3
+	title = utm_oath.2.t
+	desc = utm_oath.2.d
+	picture = NOBLE_ESTATE_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_province_flag = utm_hall_kept }
+	immediate = { hidden_effect = { clr_province_flag = utm_hall_kept } }
+	option = { name = utm_oath.2.a }
+}
+
+# Cache (v0.60) : une province change de proprietaire, relais vers le pays qui la prend (The First Oath)
+province_event = {
+	id = utm_oath.6
+	title = utm_oath.2.t
+	desc = utm_oath.2.d
+	picture = NOBLE_ESTATE_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { owner = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_oath_sworn } } }
+	immediate = { hidden_effect = { owner = { country_event = { id = utm_oath.7 } } } }
+	option = { name = utm_oath.2.a }
+}
+
+# Cache (v0.60) : un hold ou un sujet nain de plus. Le moteur ajoute le domaine a sa prochaine evaluation :
+# The First Oath part un mois plus tard, s'il y a bien un domaine (conditions de utm_oath.1). Un seul envoi en attente a la fois.
+country_event = {
+	id = utm_oath.7
+	title = utm_oath.2.t
+	desc = utm_oath.2.d
+	picture = NOBLE_ESTATE_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_under_mountain
+		NOT = { has_country_flag = utm_oath_sworn }
+		OR = {
+			NOT = { has_country_flag = utm_oath_pending }
+			had_country_flag = { flag = utm_oath_pending days = 40 }
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = utm_oath_pending
+			set_country_flag = utm_oath_pending
+			country_event = { id = utm_oath.1 days = 31 }
+		}
+	}
+	option = { name = utm_oath.2.a }
+}
+
+# Masons on Loan
+country_event = {
+	id = utm_oath.10
+	title = utm_oath.10.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.10.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.10.d.throne }
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_oath_sworn
+		has_estate = utm_estate_holds
+		num_of_owned_provinces_with = { value = 2 utm_is_living_hall = yes }
+		capital_scope = { province_group = hold_province }
+		NOT = { check_variable = { which = utm_holds_neglect value = 1 } }
+	}
+	immediate = { hidden_effect = { utm_pick_halls = yes } }
+	option = {
+		name = utm_oath.10.a.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 60 }
+		event_target:utm_poorest_hall = { add_base_production = 1 add_base_tax = 1 }
+		event_target:utm_richest_hall = { add_province_modifier = { name = utm_masons_away duration = 1825 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_oath.10.b.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 40 }
+		capital_scope = { add_base_production = 1 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+	}
+	option = {
+		name = utm_oath.10.a.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 60 }
+		event_target:utm_poorest_hall = { add_base_production = 1 }
+		event_target:utm_richest_hall = { add_province_modifier = { name = utm_masons_away duration = 1825 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_oath.10.b.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 40 }
+		capital_scope = { add_base_production = 1 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+	}
+}
+
+# A Vein Between Two Halls
+country_event = {
+	id = utm_oath.11
+	title = utm_oath.11.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.11.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.11.d.throne }
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_oath_sworn
+		has_estate = utm_estate_holds
+		num_of_owned_provinces_with = { value = 2 utm_is_living_hall = yes }
+	}
+	immediate = { hidden_effect = { utm_pick_halls = yes } }
+	option = {
+		name = utm_oath.11.a.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 45 }
+		event_target:utm_poorest_hall = { add_base_production = 1 }
+		event_target:utm_richest_hall = { add_province_modifier = { name = utm_lost_vein duration = 3650 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_oath.11.b.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 35 }
+		event_target:utm_richest_hall = { add_base_production = 2 }
+		event_target:utm_poorest_hall = { add_province_modifier = { name = utm_lost_vein duration = 3650 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+	}
+	option = {
+		name = utm_oath.11.c.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 20 }
+		add_years_of_income = 0.5
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 }
+		utm_holds_add_grief = yes
+	}
+	option = {
+		name = utm_oath.11.a.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 40 }
+		event_target:utm_poorest_hall = { add_base_production = 1 }
+		event_target:utm_richest_hall = { add_province_modifier = { name = utm_lost_vein duration = 1825 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_oath.11.b.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 35 }
+		event_target:utm_richest_hall = { add_base_production = 2 }
+		event_target:utm_poorest_hall = { add_province_modifier = { name = utm_lost_vein duration = 1825 } }
+	}
+	option = {
+		name = utm_oath.11.c.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 25 }
+		add_years_of_income = 0.5
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+	}
+}
+
+# The Clans of the Capital
+country_event = {
+	id = utm_oath.12
+	title = utm_oath.12.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.12.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.12.d.throne }
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_oath_sworn
+		has_estate = utm_estate_holds
+		num_of_owned_provinces_with = { value = 1 utm_is_living_hall = yes }
+		capital_scope = { province_group = hold_province }
+	}
+	immediate = { hidden_effect = { utm_pick_halls = yes } }
+	option = {
+		name = utm_oath.12.a.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 35 }
+		capital_scope = { add_base_tax = 1 add_base_production = 1 }
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = 10 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 }
+		utm_holds_add_grief = yes
+	}
+	option = {
+		name = utm_oath.12.b.anvil
+		trigger = { has_country_flag = utm_oath_anvil years_of_income = 0.25 }
+		ai_chance = { factor = 40 }
+		add_years_of_income = -0.25
+		capital_scope = { add_base_tax = 1 }
+		event_target:utm_poorest_hall = { add_base_production = 1 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_oath.12.c.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 25 }
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = -10 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+	option = {
+		name = utm_oath.12.a.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 40 }
+		capital_scope = { add_base_tax = 1 add_base_production = 1 }
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = 10 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+	}
+	option = {
+		name = utm_oath.12.b.throne
+		trigger = { has_country_flag = utm_oath_throne years_of_income = 0.25 }
+		ai_chance = { factor = 40 }
+		add_years_of_income = -0.25
+		capital_scope = { add_base_tax = 1 }
+		event_target:utm_poorest_hall = { add_base_production = 1 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+	option = {
+		name = utm_oath.12.c.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 20 }
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = -10 } }
+		add_prestige = 5
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+}
+
+# An Envoy of the Amlharaz
+country_event = {
+	id = utm_oath.13
+	title = utm_oath.13.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.13.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.13.d.throne }
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_oath_sworn
+		has_estate = utm_estate_holds
+		any_subject_country = { OR = { is_subject_of_type = utm_amlharaz_independent_hold is_subject_of_type = utm_amlharaz_loyal_hold is_subject_of_type = utm_dwarven_vassal } }
+	}
+	immediate = { hidden_effect = { random_subject_country = { limit = { OR = { is_subject_of_type = utm_amlharaz_independent_hold is_subject_of_type = utm_amlharaz_loyal_hold is_subject_of_type = utm_dwarven_vassal } } save_event_target_as = utm_member } } }
+	option = {
+		name = utm_oath.13.a.anvil
+		trigger = { has_country_flag = utm_oath_anvil years_of_income = 0.25 }
+		ai_chance = { factor = 45 }
+		add_years_of_income = -0.25
+		event_target:utm_member = { add_liberty_desire = -15 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_oath.13.b.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 35 }
+		add_yearly_manpower = -0.5
+		event_target:utm_member = { add_liberty_desire = -10 }
+	}
+	option = {
+		name = utm_oath.13.c.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 20 }
+		event_target:utm_member = { add_liberty_desire = 15 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+		utm_holds_add_grief = yes
+	}
+	option = {
+		name = utm_oath.13.a.throne
+		trigger = { has_country_flag = utm_oath_throne years_of_income = 0.25 }
+		ai_chance = { factor = 45 }
+		add_years_of_income = -0.25
+		event_target:utm_member = { add_liberty_desire = -10 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_oath.13.b.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 35 }
+		add_yearly_manpower = -0.5
+		event_target:utm_member = { add_liberty_desire = -5 }
+	}
+	option = {
+		name = utm_oath.13.c.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 20 }
+		event_target:utm_member = { add_liberty_desire = 10 }
+		add_prestige = 5
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+	}
+	option = { # variante par race (docs/variantes_races.py)
+		name = utm_var.envoy_citrine
+		trigger = { OR = { culture = citrine_dwarf  } dip_power = 50 }
+		ai_chance = { factor = 0 }
+		add_dip_power = -50
+		event_target:utm_member = { add_liberty_desire = -20 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 } }
+	}
+}
+
+# The Poorest Hall
+country_event = {
+	id = utm_oath.14
+	title = utm_oath.14.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.14.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.14.d.throne }
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_oath_sworn
+		has_estate = utm_estate_holds
+		num_of_owned_provinces_with = { value = 1 utm_is_living_hall = yes }
+		check_variable = { which = utm_holds_neglect value = 1 }
+	}
+	immediate = { hidden_effect = { utm_pick_halls = yes } }
+	option = {
+		name = utm_oath.14.a.anvil
+		trigger = { has_country_flag = utm_oath_anvil years_of_income = 0.5 }
+		ai_chance = { factor = 50 }
+		add_years_of_income = -0.5
+		event_target:utm_poorest_hall = { add_base_tax = 1 add_base_production = 1 add_base_manpower = 1 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 15 }
+	}
+	option = {
+		name = utm_oath.14.b.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 30 }
+		add_adm_power = -50
+		event_target:utm_poorest_hall = { add_province_modifier = { name = utm_royal_steward duration = 3650 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+	}
+	option = {
+		name = utm_oath.14.c.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 20 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 }
+		utm_holds_add_grief = yes
+	}
+	option = {
+		name = utm_oath.14.a.throne
+		trigger = { has_country_flag = utm_oath_throne years_of_income = 0.5 }
+		ai_chance = { factor = 50 }
+		add_years_of_income = -0.5
+		event_target:utm_poorest_hall = { add_base_tax = 1 add_base_production = 1 add_base_manpower = 1 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+	option = {
+		name = utm_oath.14.b.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 35 }
+		add_adm_power = -50
+		event_target:utm_poorest_hall = { add_province_modifier = { name = utm_royal_steward duration = 3650 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_oath.14.c.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 15 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+		utm_holds_add_grief = yes
+	}
+}

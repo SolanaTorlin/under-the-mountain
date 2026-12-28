@@ -1,0 +1,176 @@
+# GENERE par docs/generer_restore.py : decision Restore a Hold, reprise du mod Hold of Amldihr (renommee en utm_)
+utm_release_hold_effect = {
+	hidden_effect = {
+		$province$ = {
+			change_religion = root
+			if = {
+				limit = {
+					target_culture_is_purged_trigger = yes
+				}
+				change_culture = $culture$
+			}
+			# l'ancien propriétaire (nous ou le vassal amputé) perd son core ; un vassal amputé nous en veut
+			owner = {
+				save_event_target_as = utm_release_old_owner
+				if = { limit = { NOT = { tag = ROOT } } add_opinion = { who = ROOT modifier = utm_hold_taken_from_us } }
+			}
+			cede_province = $tag$
+			remove_core = event_target:utm_release_old_owner
+			add_core = $tag$
+		}
+		$tag$ = {
+			save_global_event_target_as = utm_released_hold
+			change_religion = ROOT
+			if = {
+				limit = {
+					culture_group = dwarven
+				}
+				change_primary_culture = $culture$
+				$province$ = {change_culture = $culture$}
+			}
+			remove_idea_group = aristocracy_ideas
+			remove_idea_group = plutocracy_ideas
+			remove_idea_group = horde_gov_ideas
+			remove_idea_group = theocracy_gov_ideas
+			remove_idea_group = indigenous_ideas
+			remove_idea_group = innovativeness_ideas
+			remove_idea_group = religious_ideas
+			remove_idea_group = spy_ideas
+			remove_idea_group = diplomatic_ideas
+			remove_idea_group = offensive_ideas
+			remove_idea_group = defensive_ideas
+			remove_idea_group = trade_ideas
+			remove_idea_group = economic_ideas
+			remove_idea_group = exploration_ideas
+			remove_idea_group = maritime_ideas
+			remove_idea_group = quality_ideas
+			remove_idea_group = quantity_ideas
+			remove_idea_group = expansion_ideas
+			remove_idea_group = administrative_ideas
+			remove_idea_group = humanist_ideas
+			remove_idea_group = influence_ideas
+			remove_idea_group = naval_ideas
+			remove_idea_group = court_ideas
+			remove_idea_group = mercenary_ideas
+			remove_idea_group = infrastructure_ideas
+			root = {
+				create_subject = {
+					subject_type = vassal
+					subject = prev
+				}
+			}
+		}
+		$tag$ = {
+			hidden_effect = {
+				every_province = {
+					limit = {has_discovered = ROOT}
+					discover_country = prev
+				}
+				add_devotion = 50
+				add_republican_tradition = 50
+				add_legitimacy = 50
+				add_country_modifier = { name = reclaiming_dwarovar duration = -1 }
+				update_ruler_racial_flag = yes
+				update_heir_racial_flag = yes
+				update_consort_racial_flag = yes
+				$province$ = {
+					add_core = PREV
+					add_institution_embracement = {
+						which = feudalism
+						value = 100
+					}
+					if = {
+						limit = {
+							is_institution_enabled = renaissance
+							any_province = {
+								renaissance = 90 
+								culture_group = ROOT
+							}
+						}
+						add_institution_embracement = {
+							which = renaissance
+							value = 100
+						}
+					}
+					if = {
+						limit = {
+							is_institution_enabled = new_world_i
+							any_province = {
+									new_world_i = 90 
+									culture_group = ROOT
+							}
+						}
+						add_institution_embracement = {
+							which = new_world_i
+							value = 100
+						}
+					}
+					if = {
+						limit = {
+							is_institution_enabled = printing_press
+							any_province = {
+									printing_press = 90 
+									culture_group = ROOT
+							}
+						}
+						add_institution_embracement = {
+							which = printing_press
+							value = 100
+						}
+					}
+					if = {
+						limit = {
+							is_institution_enabled = global_trade
+							any_province = {
+									global_trade = 90 
+									culture_group = ROOT
+							}
+						}
+						add_institution_embracement = {
+							which = global_trade
+							value = 100
+						}
+					}
+					if = {
+						limit = {
+							is_institution_enabled = manufactories
+							any_province = {
+									manufactories = 90 
+									culture_group = ROOT
+							}
+						}
+						add_institution_embracement = {
+							which = manufactories
+							value = 100
+						}
+					}
+					if = {
+						limit = {
+							is_institution_enabled = enlightenment
+							any_province = {
+									enlightenment = 90 
+									culture_group = ROOT
+							}
+						}
+						add_institution_embracement = {
+							which = enlightenment
+							value = 100
+						}
+					}
+				}
+				set_country_flag = dwarven_pantheon_rediscovery_completed
+				set_country_flag = dwarven_pantheon_rediscovery_disaster_done
+				set_country_flag = dwarven_pantheon_knows_dagrin
+				set_country_flag = dwarven_pantheon_knows_anvelind
+				set_country_flag = dwarven_pantheon_knows_margurz
+				set_country_flag = dwarven_pantheon_knows_azmirethazin
+
+				set_country_flag = dwarven_pantheon_knows_derzobrazan
+				set_country_flag = dwarven_pantheon_knows_karazlov
+				set_country_flag = dwarven_pantheon_knows_verdrik
+				set_country_flag = dwarven_pantheon_knows_werdun
+				add_church_power = 50
+			}
+		}
+	}
+}

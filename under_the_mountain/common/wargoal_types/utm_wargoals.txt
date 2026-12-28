@@ -1,0 +1,47 @@
+# GENERE par docs/generer_cb.py : but de guerre de Shield of the Kin (calque sur war_goal_reclaim_hold d'Anbennar)
+utm_war_goal_liberate_kin_hold = {
+	type = take_province
+
+	attacker = {
+		badboy_factor = 0.5
+		prestige_factor = 2
+		peace_cost_factor = 1
+
+		allowed_provinces = {
+			OR = { province_id = 2863 province_id = 4247 province_id = 4266 province_id = 4039 province_id = 4124 province_id = 4238 province_id = 2931 province_id = 4093 province_id = 4350 province_id = 4100 province_id = 2973 province_id = 2914 province_id = 4284 province_id = 4311 province_id = 4119 province_id = 2963 province_id = 4323 province_id = 2942 province_id = 4236 province_id = 4056 province_id = 4265 province_id = 2868 province_id = 4078 province_id = 4208 province_id = 4147 province_id = 4020 province_id = 4217 province_id = 4218 province_id = 4097 }
+		}
+
+		peace_options = {
+			po_release_vassals
+			po_release_annexed
+			po_return_cores
+			po_demand_provinces
+			po_revoke_cores
+			po_gold
+			po_utm_liberate_kin_hold
+		}
+
+		prov_desc = ALL_HOLDS
+	}
+
+	defender = {
+		badboy_factor = 0.5
+		prestige_factor = 2
+		peace_cost_factor = 1
+
+		allowed_provinces = {
+			always = yes
+		}
+
+		peace_options = {
+			po_release_vassals
+			po_release_annexed
+			po_return_cores
+			po_demand_provinces
+			po_revoke_cores
+			po_gold
+		}
+	}
+
+	war_name = UTM_LIBERATE_KIN_HOLD_WAR_NAME
+}

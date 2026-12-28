@@ -1,0 +1,21 @@
+# GENERE par docs/generer_savoirs.py : ne pas modifier a la main.
+spriteTypes = {
+	# Fond du panneau compact : fond AKT (lu dans AKT) etire a 206x118, coins intacts (uniquement sur un bouton)
+	corneredTileSpriteType = { name = "GFX_utm_side_bg_akt" size = { x = 206 y = 118 } texturefile = "gfx/interface/DA_province_panels/DA_panel_bg_medicine.dds" borderSize = { x = 14 y = 14 } }
+	# Banniere du titre (AKT) et cadre dore des portraits (AKT)
+	spriteType = { name = "GFX_utm_banner" texturefile = "gfx/interface/DA_Hold_Exploration/DA_HX_banner.dds" }
+	# Gros bouton rouge de fermeture (texture du jeu de base, menu de démarrage) : sprite déclaré ici pour être chargé en partie
+	spriteType = { name = "GFX_utm_close_big" texturefile = "gfx/interface/sub/startup/closebutton_big.dds" }
+	spriteType = { name = "GFX_utm_icon_frame" texturefile = "gfx/interface/DA_Schools/DA_SCH_frame_tier38.dds" }
+	# Images generees par docs/generer_savoirs.py
+	spriteType = { name = "GFX_utm_tech_icons" texturefile = "gfx/interface/utm/utm_tech_icons.dds" noOfFrames = 33 }
+	spriteType = { name = "GFX_utm_bonus_icons" texturefile = "gfx/interface/utm/utm_bonus_icons.dds" noOfFrames = 36 }
+	spriteType = { name = "GFX_utm_detail_bg" texturefile = "gfx/interface/utm/utm_detail_bg.dds" }
+	# Cadres folio des events (procede AKT : icone de texte geante dans le titre) et images des events
+	spriteType = { name = "GFX_utm_folio_choice" texturefile = "gfx/interface/utm/utm_folio_choice.dds" loadType = "INGAME" }
+	spriteType = { name = "GFX_utm_folio_knowledge" texturefile = "gfx/interface/utm/utm_folio_knowledge.dds" loadType = "INGAME" }
+	spriteType = { name = "utm_choice_eventPicture" texturefile = "gfx/interface/utm/utm_choice_pic.dds" loadType = "INGAME" }
+	spriteType = { name = "utm_knowledge_eventPicture" texturefile = "gfx/interface/utm/utm_knowledge_pic.dds" loadType = "INGAME" }
+	spriteType = { name = "GFX_utm_folio_ovdal" texturefile = "gfx/interface/utm/utm_folio_ovdal.dds" loadType = "INGAME" }
+	spriteType = { name = "utm_ovdal_eventPicture" texturefile = "gfx/interface/utm/utm_ovdal_pic.dds" loadType = "INGAME" }
+}

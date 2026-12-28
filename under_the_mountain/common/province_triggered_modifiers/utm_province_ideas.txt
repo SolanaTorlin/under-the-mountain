@@ -1,0 +1,33 @@
+# GENERE par docs/generer_idees.py : bonus d'idees appliques par province
+
+utm_rail_engineers_province = { # Rail Engineers
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_province_modifier = restored_rail has_province_modifier = advanced_rail has_province_modifier = rocket_rail } }
+	trigger = { owner = { has_idea = utm_rail_engineers } }
+	local_friendly_movement_speed = 0.1
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_great_halls_province = { # Great Halls
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = { owner = { has_idea = utm_great_halls } }
+	local_development_cost = -0.15
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_deep_delvers_province = { # Deep Delvers
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = { owner = { has_idea = utm_deep_delvers } }
+	local_build_time = -0.15
+	on_activation = { }
+	on_deactivation = { }
+}
+
+utm_deep_forges_province = { # Deep Forges
+	potential = { owner = { has_country_flag = utm_under_mountain } OR = { has_terrain = dwarven_hold has_terrain = dwarven_hold_surface } }
+	trigger = { owner = { has_idea = utm_deep_forges } }
+	local_production_efficiency = 0.15
+	on_activation = { }
+	on_deactivation = { }
+}

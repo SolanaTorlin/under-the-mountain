@@ -1,0 +1,244 @@
+# GENERE par docs/generer_restore.py : decision Restore a Hold, reprise du mod Hold of Amldihr (renommee en utm_)
+namespace = utm
+
+country_event = {
+	id = utm.141
+	title = "utm.141.tl"
+	desc = "utm.141.ds"
+	picture = DIPLOMAT_INTERROGATION_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm.141.a
+	}
+option = {
+		name = utm.141.b
+		goto = 4119
+		trigger = { utm_hold_release_trigger = {tag = I01 province = 4119}}
+		utm_release_hold_effect = {culture = kronium_dwarf tag = I01 province = 4119}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.c
+		goto = 4208
+		trigger = { utm_hold_release_trigger = {tag = I02 province = 4208}}
+		utm_release_hold_effect = {culture = quartz_dwarf tag = I02 province = 4208}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.d
+		goto = 4020
+		trigger = { utm_hold_release_trigger = {tag = I03 province = 4020}}
+		utm_release_hold_effect = {culture = sapphire_dwarf tag = I03 province = 4020}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.e
+		goto = 4147
+		trigger = { utm_hold_release_trigger = {tag = I04 province = 4147}}
+		utm_release_hold_effect = {culture = ramsteel_dwarf tag = I04 province = 4147}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.f
+		goto = 4236
+		trigger = { utm_hold_release_trigger = {tag = I05 province = 4236}}
+		utm_release_hold_effect = {culture = mithril_dwarf tag = I05 province = 4236}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.g
+		goto = 2931
+		trigger = { utm_hold_release_trigger = {tag = I06 province = 2931}}
+		utm_release_hold_effect = {culture = dagrite_dwarf tag = I06 province = 2931}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.h
+		goto = 2863
+		trigger = { utm_hold_release_trigger = {tag = I07 province = 2863}}
+		utm_release_hold_effect = {culture = agate_dwarf tag = I07 province = 2863}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.i
+		goto = 2868
+		trigger = { utm_hold_release_trigger = {tag = I08 province = 2868}}
+		utm_release_hold_effect = {culture = platinum_dwarf tag = I08 province = 2868}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.j
+		goto = 4056
+		trigger = { utm_hold_release_trigger = {tag = I09 province = 4056}}
+		utm_release_hold_effect = {culture = opal_dwarf tag = I09 province = 4056}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.k
+		goto = 2963
+		trigger = { utm_hold_release_trigger = {tag = I10 province = 2963}}
+		utm_release_hold_effect = {culture = lead_dwarf tag = I10 province = 2963}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.l
+		goto = 2942
+		trigger = { utm_hold_release_trigger = {tag = I11 province = 2942}}
+		utm_release_hold_effect = {culture = marble_dwarf tag = I11 province = 2942}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.m
+		goto = 4238
+		trigger = { utm_hold_release_trigger = {tag = I12 province = 4238}}
+		utm_release_hold_effect = {culture = cobalt_dwarf tag = I12 province = 4238}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.n
+		goto = 4100
+		trigger = { utm_hold_release_trigger = {tag = I13 province = 4100}}
+		utm_release_hold_effect = {culture = flint_dwarf tag = I13 province = 4100}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.o
+		goto = 4217
+		trigger = { utm_hold_release_trigger = {tag = I14 province = 4217}}
+		utm_release_hold_effect = {culture = titanium_dwarf tag = I14 province = 4217}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.p
+		goto = 4078
+		trigger = { utm_hold_release_trigger = {tag = I15 province = 4078}}
+		utm_release_hold_effect = {culture = pyrite_dwarf tag = I15 province = 4078}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.q
+		goto = 4039
+		trigger = { utm_hold_release_trigger = {tag = I16 province = 4039}}
+		utm_release_hold_effect = {culture = basalt_dwarf tag = I16 province = 4039}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.r
+		goto = 4218
+		trigger = { utm_hold_release_trigger = {tag = I17 province = 4218}}
+		utm_release_hold_effect = {culture = topaz_dwarf tag = I17 province = 4218}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.s
+		goto = 4265
+		trigger = { utm_hold_release_trigger = {tag = I18 province = 4265}}
+		utm_release_hold_effect = {culture = peridot_dwarf tag = I18 province = 4265}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.t
+		goto = 4284
+		trigger = { utm_hold_release_trigger = {tag = I19 province = 4284}}
+		utm_release_hold_effect = {culture = granite_dwarf tag = I19 province = 4284}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.u
+		goto = 4266
+		trigger = { utm_hold_release_trigger = {tag = I20 province = 4266}}
+		utm_release_hold_effect = {culture = amethyst_dwarf tag = I20 province = 4266}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.v
+		goto = 4350
+		trigger = { utm_hold_release_trigger = {tag = I21 province = 4350}}
+		utm_release_hold_effect = {culture = emerald_dwarf tag = I21 province = 4350}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.w
+		goto = 4311
+		trigger = { utm_hold_release_trigger = {tag = I22 province = 4311}}
+		utm_release_hold_effect = {culture = jade_dwarf tag = I22 province = 4311}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.x
+		goto = 4323
+		trigger = { utm_hold_release_trigger = {tag = I25 province = 4323}}
+		utm_release_hold_effect = {culture = malachite_dwarf tag = I25 province = 4323}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.y
+		goto = 4093
+		trigger = { utm_hold_release_trigger = {tag = H76 province = 4093}}
+		utm_release_hold_effect = {culture = diamond_dwarf tag = H76 province = 4093}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.z
+		goto = 2973
+		trigger = { utm_hold_release_trigger = {tag = H77 province = 2973}}
+		utm_release_hold_effect = {culture = garnet_dwarf tag = H77 province = 2973}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.aa
+		goto = 4124
+		trigger = { utm_hold_release_trigger = {tag = H78 province = 4124}}
+		utm_release_hold_effect = {culture = citrine_dwarf tag = H78 province = 4124}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.ab
+		goto = 2914
+		trigger = { utm_hold_release_trigger = {tag = F47 province = 2914}}
+		utm_release_hold_effect = {culture = gold_dwarf tag = F47 province = 2914}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.ac
+		goto = 4247
+		trigger = { utm_hold_release_trigger = {tag = H79 province = 4247}}
+		utm_release_hold_effect = {culture = amber_dwarf tag = H79 province = 4247}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.ad
+		goto = 4097
+		trigger = { utm_hold_release_trigger = {tag = B36 province = 4097}}
+		utm_release_hold_effect = {culture = ruby_dwarf tag = B36 province = 4097}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.ae
+		goto = 526
+		trigger = { utm_hold_release_trigger = {tag = F23 province = 526}}
+		utm_release_hold_effect = {culture = copper_dwarf tag = F23 province = 526}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.af
+		goto = 52
+		trigger = { utm_hold_release_trigger = {tag = A20 province = 52}}
+		utm_release_hold_effect = {culture = ruby_dwarf tag = A20 province = 52}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.ag
+		goto = 912
+		trigger = { utm_hold_release_trigger = {tag = A73 province = 912}}
+		utm_release_hold_effect = {culture = silver_dwarf tag = A73 province = 912}
+		utm_restore_align_released = yes
+	}
+	option = {
+		name = utm.141.ah
+		goto = 5424
+		trigger = { utm_hold_release_trigger = {tag = Y63 province = 5424}}
+		utm_release_hold_effect = {culture = nephrite_dwarf tag = Y63 province = 5424}
+		utm_restore_align_released = yes
+	}
+}

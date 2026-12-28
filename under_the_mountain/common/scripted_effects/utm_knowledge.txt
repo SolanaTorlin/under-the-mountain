@@ -1,0 +1,252 @@
+# GENERE par docs/generer_savoirs.py : ne pas modifier a la main.
+
+# Retire tous les niveaux (et l'ancien modificateur des versions < 0.8)
+utm_clear_knowledge = {
+	remove_country_modifier = utm_sous_la_montagne
+	remove_country_modifier = utm_under_mountain_0
+	remove_country_modifier = utm_under_mountain_1
+	remove_country_modifier = utm_under_mountain_2
+	remove_country_modifier = utm_under_mountain_3
+	remove_country_modifier = utm_under_mountain_4
+	remove_country_modifier = utm_under_mountain_5
+	remove_country_modifier = utm_under_mountain_6
+	remove_country_modifier = utm_under_mountain_7
+	remove_country_modifier = utm_under_mountain_8
+	remove_country_modifier = utm_under_mountain_9
+	remove_country_modifier = utm_under_mountain_10
+	remove_country_modifier = utm_under_mountain_11
+	remove_country_modifier = utm_under_mountain_12
+	remove_country_modifier = utm_under_mountain_13
+	remove_country_modifier = utm_under_mountain_14
+	remove_country_modifier = utm_under_mountain_15
+	remove_country_modifier = utm_under_mountain_16
+	remove_country_modifier = utm_under_mountain_17
+	remove_country_modifier = utm_under_mountain_18
+	remove_country_modifier = utm_under_mountain_19
+	remove_country_modifier = utm_under_mountain_20
+	remove_country_modifier = utm_under_mountain_21
+	remove_country_modifier = utm_under_mountain_22
+	remove_country_modifier = utm_under_mountain_23
+	remove_country_modifier = utm_under_mountain_24
+	remove_country_modifier = utm_under_mountain_25
+	remove_country_modifier = utm_under_mountain_26
+	remove_country_modifier = utm_under_mountain_27
+	remove_country_modifier = utm_under_mountain_28
+	remove_country_modifier = utm_under_mountain_29
+	remove_country_modifier = utm_under_mountain_30
+	remove_country_modifier = utm_under_mountain_31
+	remove_country_modifier = utm_under_mountain_32
+}
+
+# Détruit tous les navires du pays, au port comme en mer (choix Under the Mountain)
+utm_destroy_fleet = {
+	every_province = {
+		limit = { units_in_province = ROOT }
+		kill_units = { who = ROOT type = heavy_ship amount = 1000 }
+		kill_units = { who = ROOT type = light_ship amount = 1000 }
+		kill_units = { who = ROOT type = galley amount = 1000 }
+		kill_units = { who = ROOT type = transport amount = 1000 }
+	}
+}
+
+# Met le modificateur au niveau de la tech diplo ; si le niveau change, affiche l'event du nouveau savoir (utm.3)
+utm_update_knowledge = {
+	if = {
+		limit = { dip_tech = 32 NOT = { has_country_modifier = utm_under_mountain_32 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_32 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 31 NOT = { dip_tech = 32 } NOT = { has_country_modifier = utm_under_mountain_31 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_31 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 30 NOT = { dip_tech = 31 } NOT = { has_country_modifier = utm_under_mountain_30 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_30 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 29 NOT = { dip_tech = 30 } NOT = { has_country_modifier = utm_under_mountain_29 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_29 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 28 NOT = { dip_tech = 29 } NOT = { has_country_modifier = utm_under_mountain_28 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_28 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 27 NOT = { dip_tech = 28 } NOT = { has_country_modifier = utm_under_mountain_27 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_27 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 26 NOT = { dip_tech = 27 } NOT = { has_country_modifier = utm_under_mountain_26 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_26 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 25 NOT = { dip_tech = 26 } NOT = { has_country_modifier = utm_under_mountain_25 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_25 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 24 NOT = { dip_tech = 25 } NOT = { has_country_modifier = utm_under_mountain_24 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_24 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 23 NOT = { dip_tech = 24 } NOT = { has_country_modifier = utm_under_mountain_23 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_23 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 22 NOT = { dip_tech = 23 } NOT = { has_country_modifier = utm_under_mountain_22 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_22 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 21 NOT = { dip_tech = 22 } NOT = { has_country_modifier = utm_under_mountain_21 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_21 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 20 NOT = { dip_tech = 21 } NOT = { has_country_modifier = utm_under_mountain_20 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_20 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 19 NOT = { dip_tech = 20 } NOT = { has_country_modifier = utm_under_mountain_19 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_19 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 18 NOT = { dip_tech = 19 } NOT = { has_country_modifier = utm_under_mountain_18 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_18 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 17 NOT = { dip_tech = 18 } NOT = { has_country_modifier = utm_under_mountain_17 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_17 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 16 NOT = { dip_tech = 17 } NOT = { has_country_modifier = utm_under_mountain_16 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_16 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 15 NOT = { dip_tech = 16 } NOT = { has_country_modifier = utm_under_mountain_15 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_15 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 14 NOT = { dip_tech = 15 } NOT = { has_country_modifier = utm_under_mountain_14 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_14 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 13 NOT = { dip_tech = 14 } NOT = { has_country_modifier = utm_under_mountain_13 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_13 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 12 NOT = { dip_tech = 13 } NOT = { has_country_modifier = utm_under_mountain_12 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_12 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 11 NOT = { dip_tech = 12 } NOT = { has_country_modifier = utm_under_mountain_11 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_11 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 10 NOT = { dip_tech = 11 } NOT = { has_country_modifier = utm_under_mountain_10 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_10 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 9 NOT = { dip_tech = 10 } NOT = { has_country_modifier = utm_under_mountain_9 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_9 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 8 NOT = { dip_tech = 9 } NOT = { has_country_modifier = utm_under_mountain_8 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_8 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 7 NOT = { dip_tech = 8 } NOT = { has_country_modifier = utm_under_mountain_7 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_7 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 6 NOT = { dip_tech = 7 } NOT = { has_country_modifier = utm_under_mountain_6 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_6 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 5 NOT = { dip_tech = 6 } NOT = { has_country_modifier = utm_under_mountain_5 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_5 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 4 NOT = { dip_tech = 5 } NOT = { has_country_modifier = utm_under_mountain_4 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_4 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 3 NOT = { dip_tech = 4 } NOT = { has_country_modifier = utm_under_mountain_3 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_3 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 2 NOT = { dip_tech = 3 } NOT = { has_country_modifier = utm_under_mountain_2 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_2 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 1 NOT = { dip_tech = 2 } NOT = { has_country_modifier = utm_under_mountain_1 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_1 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+	else_if = {
+		limit = { dip_tech = 0 NOT = { dip_tech = 1 } NOT = { has_country_modifier = utm_under_mountain_0 } }
+		utm_clear_knowledge = yes
+		add_country_modifier = { name = utm_under_mountain_0 duration = -1 }
+		country_event = { id = utm.3 }
+	}
+}

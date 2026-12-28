@@ -1,0 +1,58 @@
+# GENERE par docs/generer_tag.py : choix du hold imperial (Heirs of Aul-Dwarov)
+namespace = utm
+
+country_event = {
+	id = utm.170
+	title = utm.170.t
+	desc = utm.170.d
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm.170.o1
+		trigger = { utm_can_become_i01 = yes }
+		change_tag = I01
+		swap_non_generic_missions = yes
+		hidden_effect = { restore_country_name = yes }
+		set_capital = 4119
+		add_prestige = 25
+		set_country_flag = utm_tag_switched
+		custom_tooltip = utm_heirs_once_tt
+	}
+	option = {
+		name = utm.170.o2
+		trigger = { utm_can_become_h76 = yes }
+		change_tag = H76
+		swap_non_generic_missions = yes
+		hidden_effect = { restore_country_name = yes }
+		set_capital = 4093
+		add_prestige = 25
+		set_country_flag = utm_tag_switched
+		custom_tooltip = utm_heirs_once_tt
+	}
+	option = {
+		name = utm.170.o3
+		trigger = { utm_can_become_h78 = yes }
+		change_tag = H78
+		swap_non_generic_missions = yes
+		hidden_effect = { restore_country_name = yes }
+		set_capital = 4124
+		add_prestige = 25
+		set_country_flag = utm_tag_switched
+		custom_tooltip = utm_heirs_once_tt
+	}
+	option = {
+		name = utm.170.o4
+		trigger = { utm_can_become_i22 = yes }
+		change_tag = I22
+		swap_non_generic_missions = yes
+		hidden_effect = { restore_country_name = yes }
+		set_capital = 4311
+		add_prestige = 25
+		set_country_flag = utm_tag_switched
+		custom_tooltip = utm_heirs_once_tt
+	}
+	option = {
+		name = utm.170.wait
+	}
+}

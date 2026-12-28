@@ -1,0 +1,1169 @@
+# GENERE par docs/generer_evenements_idees.py : evenements des groupes d'idees nains (Under the Mountain)
+namespace = utm_idea_events
+
+
+# Reclaimer Rush
+country_event = {
+	id = utm_idea_events.1
+	title = utm_idea_events.1.t
+	desc = utm_idea_events.1.d
+	picture = COLONIZATION_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_delving_ideas
+		num_of_colonies = 1 NOT = { has_country_modifier = utm_reclaiming_fervour }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.1.a
+		add_country_modifier = { name = utm_reclaiming_fervour duration = 3650 }
+	}
+
+	option = {
+		name = utm_idea_events.1.b
+		random_owned_province = { limit = { is_colony = yes } add_colonysize = 150 }
+	}
+}
+
+# Flight to the Deep Halls
+country_event = {
+	id = utm_idea_events.2
+	goto = utm_colony   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_idea_events.2.t
+	desc = utm_idea_events.2.d
+	picture = COLONIZATION_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_delving_ideas
+		is_at_war = yes num_of_colonies = 1
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { is_colony = yes } save_event_target_as = utm_colony }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.2.a
+		event_target:utm_colony = { add_colonysize = 300 } add_dip_power = -25
+	}
+
+	option = {
+		name = utm_idea_events.2.b
+		add_prestige = 5
+	}
+}
+
+# Delving Company Bankrupt
+country_event = {
+	id = utm_idea_events.3
+	goto = utm_colony   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_idea_events.3.t
+	desc = utm_idea_events.3.d
+	picture = BANKRUPTCY_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_delving_ideas
+		num_of_colonies = 1
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { is_colony = yes } save_event_target_as = utm_colony }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.3.a
+		event_target:utm_colony = { add_colonysize = -100 }
+	}
+
+	option = {
+		name = utm_idea_events.3.b
+		add_treasury = -50 event_target:utm_colony = { add_colonysize = 100 }
+	}
+}
+
+# Collapsed Gallery
+country_event = {
+	id = utm_idea_events.4
+	goto = utm_colony   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_idea_events.4.t
+	desc = utm_idea_events.4.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_delving_ideas
+		any_owned_province = { is_colony = yes has_colonist = no }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { is_colony = yes has_colonist = no } save_event_target_as = utm_colony }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.4.a
+		add_dip_power = -50
+	}
+
+	option = {
+		name = utm_idea_events.4.b
+		event_target:utm_colony = { add_colonysize = -150 }
+	}
+}
+
+# Blight in the Fungus Farms
+country_event = {
+	id = utm_idea_events.5
+	goto = utm_colony   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_idea_events.5.t
+	desc = utm_idea_events.5.d
+	picture = FAMINE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_delving_ideas
+		any_owned_province = { is_colony = yes has_colonist = no }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { is_colony = yes has_colonist = no } save_event_target_as = utm_colony }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.5.a
+		add_dip_power = -40
+	}
+
+	option = {
+		name = utm_idea_events.5.b
+		event_target:utm_colony = { add_colonysize = -100 } add_prestige = -2
+	}
+}
+
+# Clans Follow the Reclaimers
+country_event = {
+	id = utm_idea_events.6
+	goto = utm_colony   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_idea_events.6.t
+	desc = utm_idea_events.6.d
+	picture = COLONIZATION_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_delving_ideas
+		any_owned_province = { is_colony = yes colonysize = 200 has_colonist = yes }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { is_colony = yes colonysize = 200 has_colonist = yes } save_event_target_as = utm_colony }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.6.a
+		event_target:utm_colony = { add_colonysize = 200 }
+	}
+
+	option = {
+		name = utm_idea_events.6.b
+		add_adm_power = 25
+	}
+}
+
+# Forgotten Hall Discovered
+country_event = {
+	id = utm_idea_events.7
+	goto = utm_place   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_idea_events.7.t
+	desc = utm_idea_events.7.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_delving_ideas
+		any_owned_province = { continent = serpentspine can_spawn_expedition = yes }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { continent = serpentspine can_spawn_expedition = yes } save_event_target_as = utm_place }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.7.a
+		event_target:utm_place = { spawn_expedition = yes generate_expedition = { base_floor = 1 base_danger = 1 } }
+	}
+
+	option = {
+		name = utm_idea_events.7.b
+		add_prestige = 10
+	}
+}
+
+# Ancestor Carvings
+country_event = {
+	id = utm_idea_events.8
+	goto = utm_place   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_idea_events.8.t
+	desc = utm_idea_events.8.d
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_delving_ideas
+		any_owned_province = { province_group = hold_province is_city = yes }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { province_group = hold_province is_city = yes } save_event_target_as = utm_place }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.8.a
+		event_target:utm_place = { add_province_modifier = { name = utm_ancestral_halls duration = 7300 } }
+	}
+
+	option = {
+		name = utm_idea_events.8.b
+		add_prestige = 15
+	}
+}
+
+# Deep Vein Struck
+country_event = {
+	id = utm_idea_events.9
+	goto = utm_place   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_idea_events.9.t
+	desc = utm_idea_events.9.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_delving_ideas
+		any_owned_province = { continent = serpentspine is_city = yes }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { continent = serpentspine is_city = yes } save_event_target_as = utm_place }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.9.a
+		event_target:utm_place = { add_base_production = 1 }
+	}
+
+	option = {
+		name = utm_idea_events.9.b
+		add_treasury = 75
+	}
+}
+
+# Lost Delvers Return
+country_event = {
+	id = utm_idea_events.10
+	title = utm_idea_events.10.t
+	desc = utm_idea_events.10.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_delving_ideas
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.10.a
+		add_army_tradition = 5
+	}
+
+	option = {
+		name = utm_idea_events.10.b
+		if = { limit = { has_estate = estate_adventurers } add_estate_loyalty = { estate = estate_adventurers loyalty = 10 } } else = { add_prestige = 5 }
+	}
+}
+
+# Cave-in on the Deep Road
+country_event = {
+	id = utm_idea_events.11
+	title = utm_idea_events.11.t
+	desc = utm_idea_events.11.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_deep_road_ideas
+		NOT = { has_country_modifier = utm_blocked_road }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.11.a
+		add_treasury = -50
+	}
+
+	option = {
+		name = utm_idea_events.11.b
+		add_country_modifier = { name = utm_blocked_road duration = 1825 }
+	}
+}
+
+# Rail Engineers' Petition
+country_event = {
+	id = utm_idea_events.12
+	title = utm_idea_events.12.t
+	desc = utm_idea_events.12.d
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_deep_road_ideas
+		NOT = { has_country_modifier = utm_engineers_grant }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.12.a
+		add_treasury = -75 add_country_modifier = { name = utm_engineers_grant duration = 3650 }
+	}
+
+	option = {
+		name = utm_idea_events.12.b
+	}
+}
+
+# Ambush in the Tunnels
+country_event = {
+	id = utm_idea_events.13
+	title = utm_idea_events.13.t
+	desc = utm_idea_events.13.d
+	picture = BATTLE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_deep_road_ideas
+		NOT = { has_country_modifier = utm_sealed_gates }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.13.a
+		add_army_tradition = 5 add_manpower = -1
+	}
+
+	option = {
+		name = utm_idea_events.13.b
+		add_country_modifier = { name = utm_sealed_gates duration = 3650 }
+	}
+}
+
+# Supply Cache Raided
+country_event = {
+	id = utm_idea_events.14
+	title = utm_idea_events.14.t
+	desc = utm_idea_events.14.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_deep_road_ideas
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.14.a
+		add_prestige = 5 add_mil_power = -25
+	}
+
+	option = {
+		name = utm_idea_events.14.b
+		add_treasury = -40
+	}
+}
+
+# Veteran of the Deep Roads
+country_event = {
+	id = utm_idea_events.15
+	title = utm_idea_events.15.t
+	desc = utm_idea_events.15.d
+	picture = MILITARY_CAMP_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_deep_road_ideas
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.15.a
+		create_general = { tradition = 40 }
+	}
+
+	option = {
+		name = utm_idea_events.15.b
+		define_advisor = { type = army_reformer skill = 2 cost_multiplier = 0.5 }
+	}
+}
+
+# Flooded Shaft
+country_event = {
+	id = utm_idea_events.16
+	title = utm_idea_events.16.t
+	desc = utm_idea_events.16.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_deep_road_ideas
+		NOT = { has_country_modifier = utm_flooded_shafts }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.16.a
+		add_treasury = -50
+	}
+
+	option = {
+		name = utm_idea_events.16.b
+		add_country_modifier = { name = utm_flooded_shafts duration = 1825 }
+	}
+}
+
+# Siege from Below
+country_event = {
+	id = utm_idea_events.17
+	title = utm_idea_events.17.t
+	desc = utm_idea_events.17.d
+	picture = SIEGE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_deep_road_ideas
+		NOT = { has_country_modifier = utm_sapper_methods }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.17.a
+		add_mil_power = -25 add_country_modifier = { name = utm_sapper_methods duration = 3650 }
+	}
+
+	option = {
+		name = utm_idea_events.17.b
+	}
+}
+
+# Wardens of the Gates
+country_event = {
+	id = utm_idea_events.18
+	title = utm_idea_events.18.t
+	desc = utm_idea_events.18.d
+	picture = MILITARY_CAMP_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_deep_road_ideas
+		NOT = { has_country_modifier = utm_paid_wardens } NOT = { has_country_modifier = utm_unpaid_wardens }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.18.a
+		add_treasury = -50 add_country_modifier = { name = utm_paid_wardens duration = 3650 }
+	}
+
+	option = {
+		name = utm_idea_events.18.b
+		add_country_modifier = { name = utm_unpaid_wardens duration = 1825 }
+	}
+}
+
+# Monster in the Galleries
+country_event = {
+	id = utm_idea_events.19
+	title = utm_idea_events.19.t
+	desc = utm_idea_events.19.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_deep_road_ideas
+		NOT = { has_country_modifier = utm_detour }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.19.a
+		add_prestige = 10 add_manpower = -1
+	}
+
+	option = {
+		name = utm_idea_events.19.b
+		add_country_modifier = { name = utm_detour duration = 1825 }
+	}
+}
+
+# Song of the Deep March
+country_event = {
+	id = utm_idea_events.20
+	title = utm_idea_events.20.t
+	desc = utm_idea_events.20.d
+	picture = LAND_MILITARY_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_deep_road_ideas
+		NOT = { has_country_modifier = utm_marching_song }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.20.a
+		add_country_modifier = { name = utm_marching_song duration = 3650 }
+	}
+
+	option = {
+		name = utm_idea_events.20.b
+		add_army_tradition = 10
+	}
+}
+
+# Grudge Between Clans
+country_event = {
+	id = utm_idea_events.21
+	title = utm_idea_events.21.t
+	desc = utm_idea_events.21.d
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_kinship_ideas
+		any_subject_country = { culture_group = dwarven }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_subject_country = { limit = { culture_group = dwarven } save_event_target_as = utm_kin }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.21.a
+		add_dip_power = -25 event_target:utm_kin = { add_opinion = { who = ROOT modifier = utm_kin_honoured } }
+	}
+
+	option = {
+		name = utm_idea_events.21.b
+		event_target:utm_kin = { add_liberty_desire = 10 }
+	}
+}
+
+# Oath Renewed
+country_event = {
+	id = utm_idea_events.22
+	title = utm_idea_events.22.t
+	desc = utm_idea_events.22.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_kinship_ideas
+		any_subject_country = { culture_group = dwarven }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_subject_country = { limit = { culture_group = dwarven } save_event_target_as = utm_kin }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.22.a
+		add_treasury = -50 event_target:utm_kin = { add_opinion = { who = ROOT modifier = utm_kin_honoured } add_liberty_desire = -10 }
+	}
+
+	option = {
+		name = utm_idea_events.22.b
+		add_prestige = 5
+	}
+}
+
+# Envoy Lost in the Deep
+country_event = {
+	id = utm_idea_events.23
+	title = utm_idea_events.23.t
+	desc = utm_idea_events.23.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_kinship_ideas
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.23.a
+		add_dip_power = -25 add_prestige = 5
+	}
+
+	option = {
+		name = utm_idea_events.23.b
+		add_treasury = -25
+	}
+}
+
+# Kin Seeks Protection
+country_event = {
+	id = utm_idea_events.24
+	title = utm_idea_events.24.t
+	desc = utm_idea_events.24.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_kinship_ideas
+		any_neighbor_country = { culture_group = dwarven is_subject = no NOT = { war_with = ROOT } }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_neighbor_country = { limit = { culture_group = dwarven is_subject = no NOT = { war_with = ROOT } } save_event_target_as = utm_kin }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.24.a
+		event_target:utm_kin = { add_opinion = { who = ROOT modifier = utm_kin_honoured } } add_prestige = 5 add_dip_power = -10
+	}
+
+	option = {
+		name = utm_idea_events.24.b
+		add_prestige = -5
+	}
+}
+
+# Marriage of the Clans
+country_event = {
+	id = utm_idea_events.25
+	title = utm_idea_events.25.t
+	desc = utm_idea_events.25.d
+	picture = ROYAL_COUPLE_FUTURE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_kinship_ideas
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.25.a
+		add_prestige = 10
+	}
+
+	option = {
+		name = utm_idea_events.25.b
+		add_adm_power = 15
+	}
+}
+
+# Tribute in Mithril
+country_event = {
+	id = utm_idea_events.26
+	title = utm_idea_events.26.t
+	desc = utm_idea_events.26.d
+	picture = MERCHANTS_TALKING_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_kinship_ideas
+		any_subject_country = { culture_group = dwarven }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_subject_country = { limit = { culture_group = dwarven } save_event_target_as = utm_kin }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.26.a
+		add_treasury = 75 event_target:utm_kin = { add_liberty_desire = 5 }
+	}
+
+	option = {
+		name = utm_idea_events.26.b
+		event_target:utm_kin = { add_liberty_desire = -15 add_opinion = { who = ROOT modifier = utm_kin_honoured } }
+	}
+}
+
+# Old Debt Remembered
+country_event = {
+	id = utm_idea_events.27
+	title = utm_idea_events.27.t
+	desc = utm_idea_events.27.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_kinship_ideas
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.27.a
+		add_treasury = -50 add_prestige = 10
+	}
+
+	option = {
+		name = utm_idea_events.27.b
+		add_prestige = -10
+	}
+}
+
+# Moot of the Amlharaz
+country_event = {
+	id = utm_idea_events.28
+	title = utm_idea_events.28.t
+	desc = utm_idea_events.28.d
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_kinship_ideas
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.28.a
+		add_dip_power = -15 if = { limit = { has_country_flag = utm_amlharaz_leader } add_prestige = 20 } else = { add_prestige = 10 }
+	}
+
+	option = {
+		name = utm_idea_events.28.b
+	}
+}
+
+# Kinslayer Accused
+country_event = {
+	id = utm_idea_events.29
+	title = utm_idea_events.29.t
+	desc = utm_idea_events.29.d
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_kinship_ideas
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.29.a
+		add_stability = 1 if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = -10 } } else = { add_prestige = -5 }
+	}
+
+	option = {
+		name = utm_idea_events.29.b
+		add_prestige = -5 if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = 10 } } else = { add_prestige = 0 }
+	}
+}
+
+# Tablets of Kinship
+country_event = {
+	id = utm_idea_events.30
+	title = utm_idea_events.30.t
+	desc = utm_idea_events.30.d
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_kinship_ideas
+		NOT = { has_country_modifier = utm_kinship_tablets }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.30.a
+		add_country_modifier = { name = utm_kinship_tablets duration = 3650 }
+	}
+
+	option = {
+		name = utm_idea_events.30.b
+		add_adm_power = 25
+	}
+}
+
+# Great Hall Restored
+country_event = {
+	id = utm_idea_events.31
+	title = utm_idea_events.31.t
+	desc = utm_idea_events.31.d
+	picture = FEAST_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_hold_ideas
+		any_owned_province = { province_group = hold_province is_city = yes }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { province_group = hold_province is_city = yes } save_event_target_as = utm_place }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.31.a
+		add_treasury = -30 add_prestige = 10
+	}
+
+	option = {
+		name = utm_idea_events.31.b
+		add_treasury = 60
+	}
+}
+
+# Steward's Embezzlement
+country_event = {
+	id = utm_idea_events.32
+	title = utm_idea_events.32.t
+	desc = utm_idea_events.32.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_hold_ideas
+		NOT = { corruption = 5 }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.32.a
+		add_adm_power = 20 if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = -10 } } else = { add_prestige = -2 }
+	}
+
+	option = {
+		name = utm_idea_events.32.b
+		add_corruption = 1
+	}
+}
+
+# Forge Accident
+country_event = {
+	id = utm_idea_events.33
+	goto = utm_place   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_idea_events.33.t
+	desc = utm_idea_events.33.d
+	picture = FORGE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_hold_ideas
+		any_owned_province = { province_group = hold_province is_city = yes }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { province_group = hold_province is_city = yes } save_event_target_as = utm_place }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.33.a
+		add_treasury = -50
+	}
+
+	option = {
+		name = utm_idea_events.33.b
+		event_target:utm_place = { add_province_modifier = { name = utm_ruined_forge duration = 1825 } }
+	}
+}
+
+# Fungus Glut
+country_event = {
+	id = utm_idea_events.34
+	title = utm_idea_events.34.t
+	desc = utm_idea_events.34.d
+	picture = FEAST_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_hold_ideas
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.34.a
+		add_manpower = 1
+	}
+
+	option = {
+		name = utm_idea_events.34.b
+		add_treasury = 50
+	}
+}
+
+# Census of the Clans
+country_event = {
+	id = utm_idea_events.35
+	title = utm_idea_events.35.t
+	desc = utm_idea_events.35.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_hold_ideas
+		NOT = { has_country_modifier = utm_hold_census }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.35.a
+		add_country_modifier = { name = utm_hold_census duration = 3650 }
+	}
+
+	option = {
+		name = utm_idea_events.35.b
+		add_adm_power = 25
+	}
+}
+
+# Runes Fading
+country_event = {
+	id = utm_idea_events.36
+	title = utm_idea_events.36.t
+	desc = utm_idea_events.36.d
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_hold_ideas
+		NOT = { has_country_modifier = utm_renewed_runes }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.36.a
+		add_treasury = -50 add_country_modifier = { name = utm_renewed_runes duration = 3650 }
+	}
+
+	option = {
+		name = utm_idea_events.36.b
+	}
+}
+
+# Brawl in the Alehall
+country_event = {
+	id = utm_idea_events.37
+	title = utm_idea_events.37.t
+	desc = utm_idea_events.37.d
+	picture = ANGRY_MOB_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_hold_ideas
+		NOT = { has_country_modifier = utm_iron_order } NOT = { has_country_modifier = utm_alehall_feud }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.37.a
+		add_prestige = -5 add_country_modifier = { name = utm_iron_order duration = 1825 }
+	}
+
+	option = {
+		name = utm_idea_events.37.b
+		add_country_modifier = { name = utm_alehall_feud duration = 1825 }
+	}
+}
+
+# Ancient Ledger Found
+country_event = {
+	id = utm_idea_events.38
+	title = utm_idea_events.38.t
+	desc = utm_idea_events.38.d
+	picture = ADVISOR_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_hold_ideas
+		NOT = { has_country_modifier = utm_ancestral_ledger }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.38.a
+		add_country_modifier = { name = utm_ancestral_ledger duration = 3650 }
+	}
+
+	option = {
+		name = utm_idea_events.38.b
+		if = { limit = { has_estate = estate_church } add_estate_loyalty = { estate = estate_church loyalty = 10 } } else = { add_prestige = 5 }
+	}
+}
+
+# Ventilation Failure
+country_event = {
+	id = utm_idea_events.39
+	goto = utm_place   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_idea_events.39.t
+	desc = utm_idea_events.39.d
+	picture = CAVE_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_hold_ideas
+		any_owned_province = { province_group = hold_province is_city = yes }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { province_group = hold_province is_city = yes } save_event_target_as = utm_place }
+		}
+	}
+
+	option = {
+		name = utm_idea_events.39.a
+		add_treasury = -50
+	}
+
+	option = {
+		name = utm_idea_events.39.b
+		event_target:utm_place = { add_province_modifier = { name = utm_foul_air duration = 1825 } }
+	}
+}
+
+# Masterwork of the Hold
+country_event = {
+	id = utm_idea_events.40
+	title = utm_idea_events.40.t
+	desc = utm_idea_events.40.d
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = utm_under_mountain
+		has_idea_group = utm_hold_ideas
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = utm_idea_events.40.a
+		add_prestige = 15
+	}
+
+	option = {
+		name = utm_idea_events.40.b
+		add_treasury = 75
+	}
+}

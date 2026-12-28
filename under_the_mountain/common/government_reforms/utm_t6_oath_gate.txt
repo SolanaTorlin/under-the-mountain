@@ -1,0 +1,731 @@
+# GENERE par docs/generer_palier6.py : palier 6 de réformes selon le Premier Serment (Throne : pas de parlement, Anvil : parlement obligatoire)
+
+# repris de 06_government_reforms_common.txt
+parliamentary_reform = {
+	icon = "judge"
+	potential = {
+		is_revolutionary = no
+		NOT = { has_government_attribute = is_pirate_republic_reform }
+		
+		
+		OR = {
+			NOT = { culture_group = dwarven }
+			NOT = { capital_scope = { continent = serpentspine } }
+		}
+		NOT = { has_reform = hobgoblin_stratocracy_reform }
+		NOT = { has_reform = azkare_court }
+		NOT = { has_reform = sunrise_court_reform }
+		NOT = { has_reform = corvurian_midnight_reform }
+		NOT = { has_reform = elikhander_autocracy_reform }
+		NOT = { has_reform = teplinbasiet_arena_kingdom_reform }
+		NOT = { has_reform = ogre_kingdom }
+		NOT = { has_reform = mengotsa }
+		NOT = { has_reform = ogre_empire }
+		NOT = { has_reform = great_ogre_horde }
+		NOT = { has_reform = golden_republic_reform }
+		NOT = { has_reform = ameion_parliamentary_reform }
+		NOT = { have_had_reform = ameion_parliamentary_reform }
+		NOT = { has_reform = eltikan_true_riei }
+		NOT = { has_reform = mountainshark_govzenszel }
+		NOT = { has_government_attribute = voltoj_advisors_enabled }
+		NOT = { has_reform = isagumze_scaled_lords_reform }
+		NOT = { has_reform = kai_republic }
+		NOT = { tag = J33 }
+		NOT = { has_reform = chaqway_qhatuway }
+		NOT = { AND = { tag = S23 NOT = { has_country_flag = s23_disaster_over } } }
+		NOT = { has_reform = the_mazukxiem } 
+		NOT = { has_reform = council_of_the_coast }
+	}
+	modifiers = {
+		global_unrest = -1
+	}
+	
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } } # Nain sous la Montagne		
+		if = {
+			limit = { 
+				OR = {
+					has_dlc = "Common Sense"
+					has_dlc = "Domination"
+				} 
+			}
+			OR = {
+				AND = {
+					has_estate = estate_uppercastes
+					crown_stronger_than_estate = { estate = estate_uppercastes }
+				}
+				AND = {
+					has_estate = estate_nobles
+					crown_stronger_than_estate = { estate = estate_nobles }
+				}
+				AND = {
+					NOT = { has_estate = estate_nobles }
+					NOT = { has_estate = estate_uppercastes }
+				}
+				has_reform = parliamentary_reform
+			}
+		}	
+		NOT = { has_reform = elective_monarchy }
+		
+		NOT = { has_reform = polish_elective_monarchy }
+		if = {
+			limit = { NOT = { has_dlc = "Mandate of Heaven" } }
+			NOT = { is_emperor_of_china = yes }
+			NOT = { is_revolutionary_republic_trigger = yes }
+		}
+		if = {
+			limit = { has_reform = krak_clan_council }
+			NOT = { has_reform = krak_clan_council }
+		}
+		if = {
+			limit = { tag = H78 }
+			NOT = { tag = H78 }
+		}
+	}
+
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+		custom_attributes = {
+			disables_estate_nobles = yes
+			blocked_call_diet = yes
+		}
+	}
+	ai = {
+		factor = 1
+		modifier = {
+			factor = 0.5
+			NOT = { technology_group = tech_cannorian }
+			NOT = { technology_group = tech_gerudian }
+			NOT = { technology_group = tech_ynnsmen }
+		}
+		modifier = {
+			factor = 0.5
+			NOT = { technology_group = tech_cannorian }
+			NOT = { technology_group = tech_gerudian }
+			NOT = { technology_group = tech_ynnsmen }
+			NOT = {
+				any_neighbor_country = {
+					OR = {
+						technology_group = tech_cannorian
+						technology_group = tech_gerudian
+						technology_group = tech_ynnsmen
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			OR = {
+				
+				
+				is_emperor_of_china = yes
+				
+				religion_group = faithless
+			}
+		}
+	}
+	post_removed_effect = {
+		give_estate_land_share_init = { estate = estate_nobles }
+	}
+}
+
+# repris de admc_06_government_reforms_common.txt
+amlharaz_reform = {
+	icon = "commander_king_reform"
+	allow_normal_conversion = no
+	lock_level_when_selected = yes
+	potential = {
+		culture_group = dwarven
+		exists = I24
+		capital_scope = { 
+			continent = serpentspine 
+		}
+	}
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } } # Nain sous la Montagne
+		OR = {
+			tag = I24
+			is_subject_of_type = amlharaz_hold
+		}
+	}
+	ai = { factor = 1000 }
+	modifiers = {
+		max_absolutism = -15
+		diplomats = 2
+	}
+	conditional = {
+		allow = { 
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			} 
+		}
+		has_parliament = yes
+		custom_attributes = {
+			blocked_call_diet = yes
+		}
+	}
+}
+
+# repris de admc_06_government_reforms_common.txt
+dwarovar_assembly_of_holds_reform = {
+	icon = "assembly_hall"
+	allow_normal_conversion = yes
+	potential = {
+		culture_group = dwarven
+		capital_scope = { continent = serpentspine }
+		NOT = {
+			has_reform = amlharaz_reform
+			has_adventurer_reform = yes
+		}
+	}
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } } # Nain sous la Montagne
+		num_of_owned_provinces_with = {
+			value = 3
+			province_group = hold_province
+		}
+		if = {
+			limit = { NOT = { has_dlc = "Mandate of Heaven" } }
+			NOT = { is_emperor_of_china = yes }
+			NOT = { is_revolutionary_republic_trigger = yes }
+		}
+		if = {
+			limit = { tag = H78 }
+			NOT = { tag = H78 }
+		}
+		if = {
+			limit = { has_reform = krak_clan_council }
+			has_reform = krak_clan_council
+		}
+	}
+	modifiers = {
+		global_unrest = -1
+		global_autonomy = -0.1
+	}
+
+	effect = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					province_group = hold_province
+					has_seat_in_parliament = yes
+				}
+				add_province_modifier = { name = hold_has_parliament duration = -1 }
+			}
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = { province_group = hold_province }
+				remove_province_modifier = hold_has_parliament
+			}
+		}
+	}
+
+	conditional = {
+		allow = { 
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			} 
+		}
+		has_parliament = yes
+		custom_attributes = {
+			dwarovar_assembly_of_holds_effect = yes
+		}
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+cyranvar_parliament_reform = {
+	icon = "judge"
+	lock_level_when_selected = yes
+	potential = {
+		has_country_flag = cyranvar_parliament_reform
+	}
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } } # Nain sous la Montagne
+		OR = {
+			NOT = { has_estate = estate_nobles }
+			crown_stronger_than_estate = { estate = estate_nobles }
+			has_reform = cyranvar_parliament_reform
+		}
+		if = {
+			limit = { NOT = { has_dlc = "Mandate of Heaven" } }
+			NOT = { is_emperor_of_china = yes }
+			NOT = { is_revolutionary_republic_trigger = yes }
+		}
+	}
+	modifiers = {
+		global_unrest = -1
+	}
+
+	conditional = {
+		allow = { 
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			} 
+		}
+		has_parliament = yes
+		custom_attributes = {
+			blocked_call_diet = yes
+			disables_estate_nobles = yes
+		}
+	}
+	post_removed_effect = {
+		give_estate_land_share_init = { estate = estate_nobles }
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+imperial_parliament_reform = {
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } } # Nain sous la Montagne
+	}
+	icon = "imperial_nobility_reform"
+	allow_normal_conversion = no
+	potential = {
+		OR = {
+			has_dlc = "Domination"
+			has_dlc = "Emperor"
+		}
+		is_emperor = yes
+		hre_reform_passed = anbennar_internal_divisions
+	}
+	modifiers = {
+		administrative_efficiency = 0.025
+		num_of_parliament_issues = 5
+		parliament_effect_duration = -5
+		parliament_backing_chance = -1
+	}
+	effect = {
+		custom_tooltip = eoa_imperial_parliament.tt
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Common Sense"
+			NOT = { has_dlc = "Domination" }
+		}
+		has_parliament = yes
+	}
+	conditional = {
+		allow = { 
+			has_dlc = "Domination"
+		}
+		has_parliament = yes
+		custom_attributes = {
+			estates_influenced_parliament = yes
+		}
+	}
+	
+		
+	
+	ai = {
+		factor = 2
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+khadisrapur_parliament_reform = {
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } } # Nain sous la Montagne
+	}
+	icon = "soldiers_4"
+	lock_level_when_selected = yes
+	allow_normal_conversion = no
+
+	potential = { has_reform = khadisrapur_parliament_reform }
+
+	modifiers = {
+		parliament_backing_chance = -0.15
+		power_projection_from_insults = 1
+		allow_free_estate_privilege_revocation = yes
+	}
+
+	custom_attributes = {
+		has_parliament = yes
+		seizing_land_no_rebels = yes
+		corruption_loss_on_reset = yes
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+sanghariyar_parliament_reform = {
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } } # Nain sous la Montagne
+	}
+	icon = "black_market_consortium"
+	allow_normal_conversion = no
+	lock_level_when_selected = yes
+
+	potential = {
+		OR = {
+			has_reform = sanghariyar_parliament_reform
+			have_had_reform = sanghariyar_parliament_reform
+		}
+	}
+
+	modifiers = {
+		num_accepted_cultures = 1
+		uppercastes_influence_modifier = -0.1
+		promote_culture_cost = -0.33
+	}
+
+	custom_attributes = {
+		has_parliament = yes
+		anb_special_bribes = yes
+		money_bribes_only = yes
+		mana_from_parliament = yes
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+sanghariyar_parliament_reform_2 = {
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } } # Nain sous la Montagne
+	} 
+	icon = "black_market_consortium"
+	allow_normal_conversion = no
+	lock_level_when_selected = yes
+
+	potential = {
+		OR = {
+			has_reform = sanghariyar_parliament_reform_2
+			have_had_reform = sanghariyar_parliament_reform_2
+		}
+	}
+
+	modifiers = {
+		num_accepted_cultures = 1
+		uppercastes_influence_modifier = -0.1
+		parliament_backing_chance = 0.15
+	}
+
+	custom_attributes = {
+		has_parliament = yes
+		anb_special_bribes = yes
+		money_bribes_only = yes
+		mana_from_parliament = yes
+		halved_parliament_bribes = yes
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+unguldavor_council_of_clans_reform = {
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } } # Nain sous la Montagne
+	}
+	icon = "parliament_hall"
+	lock_level_when_selected = yes
+
+	potential = {
+		has_reform = unguldavor_council_of_clans_reform
+	}
+
+	custom_attributes = {
+		has_parliament = yes
+	}
+
+	modifiers = {
+		min_autonomy_in_territories = -0.1
+		global_autonomy = -0.005
+		max_absolutism = 10
+	}
+
+	effect = { 
+		839 = {
+			set_seat_in_parliament = yes
+		}
+		831 = {
+			set_seat_in_parliament = yes
+		}
+		832 = {
+			set_seat_in_parliament = yes
+		}
+		833 = {
+			set_seat_in_parliament = yes
+		}
+		865 = {
+			set_seat_in_parliament = yes
+		}
+		754 = {
+			set_seat_in_parliament = yes
+		}
+		860 = {
+			set_seat_in_parliament = yes
+		}
+		871 = {
+			set_seat_in_parliament = yes
+		}
+		872 = {
+			set_seat_in_parliament = yes
+		}
+		if = {
+			limit = {
+				owns = 774
+			}
+			774 = {
+				set_seat_in_parliament = yes
+			}
+		}
+		if = {
+			limit = {
+				owns = 827
+			}
+			827 = {
+				set_seat_in_parliament = yes
+			}
+		}
+		if = {
+			limit = { owns = 808 }
+			808 = { 
+				set_seat_in_parliament = yes 
+			}
+		}
+	}
+}
+
+# repris de 06_government_reforms_common.txt
+ameion_parliamentary_reform = {
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } } # Nain sous la Montagne
+	} 
+	icon = "parliament"
+	potential = {
+		OR = {
+			tag = G00
+			tag = G52
+		}
+		OR = {
+			has_reform = ameion_parliamentary_reform
+			have_had_reform = ameion_parliamentary_reform
+		}
+	}
+	modifiers = {
+		free_adm_policy = 1
+		possible_policy = 1
+		state_governing_cost = -0.1
+	}
+
+	conditional = {
+		allow = { 
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			} 
+		}
+		has_parliament = yes 
+	}
+	ai = {
+		factor = 10
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+royal_decree_reform = {
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_anvil_tt OR = { NOT = { has_country_flag = utm_oath_anvil } has_reform = U39_kavalali_theo_democracy has_reform = Z88_gerudian_council_reform has_reform = administration_of_the_parliament_reform has_reform = american_republic_legacy has_reform = argordstun_gleaming_council has_reform = argordstun_stubborn_reformists has_reform = azkare_court has_reform = beikdugang_revolutionary_thalassocracy_reform has_reform = blackpowder_commonwealth_monarchy has_reform = blackpowder_commonwealth_republic has_reform = blackpowder_resistance has_reform = breluslad_north_confluence has_reform = bulwar_grand_assembly has_reform = centralized_luna_confederation_reform has_reform = chaqway_qhatuway has_reform = circle_of_hands_reform has_reform = constitutional_monarchy has_reform = constitutional_republic has_reform = council_of_the_coast has_reform = damerian_monarchy has_reform = deliberative_design has_reform = direct_royal_administration_reform has_reform = dutch_republic has_reform = educated_republic_reform has_reform = eltikan_true_riei has_reform = english_monarchy_legacy has_reform = eordand_moon_republic_reform has_reform = farranean_united_farrani_court has_reform = federal_republic_legacy has_reform = federal_senate_reform has_reform = golden_republic_reform has_reform = gongmin_lianbang has_reform = haraagtsedi_league_reform has_reform = hobgoblin_assembly_of_commands has_reform = ikogshaantus_assembly_of_guilds has_reform = imperial_diversity has_reform = iochand_nimszexael_council has_reform = isobelin_government_reform_city_of_the_esteemed_widow has_reform = jadd_exemplary has_reform = kai_republic has_reform = kharunyana_monarchy has_reform = kheionai_the_kheionolyklos has_reform = minor_diets_of_the_vrorensons has_reform = modernized_kelino_monarchy has_reform = moor_lords_reform has_reform = mteibhar_centralized_delath has_reform = mteibhar_delathine_confederation has_reform = mteibhar_grand_confederation has_reform = ogre_clan_assembly_reform has_reform = ourdi_new_bulwari_accord has_reform = overclan_parliament_of_faiths_and_cultures has_reform = pasiragha_gov_hall_all_castes has_reform = peasant_councils_reform has_reform = pirate_representation_reform has_reform = polish_elective_monarchy has_reform = praxic_meritocracy_reform has_reform = protectorate_parliament_legacy has_reform = protectorate_parliament_reform has_reform = railskulker_councils_of_technocrats has_reform = regionally_elected_commanders has_reform = revolutionary_council_reform has_reform = seghdihr_segamlavad has_reform = strengthened_parliament_reform has_reform = sunrise_court_reform has_reform = theinosi_synkletos has_reform = theocratic_democracy_reform has_reform = trollsbayer_pluralism_reform has_reform = united_federation has_reform = vels_bacar_bacaran_republic has_reform = vels_bacar_the_panykorun has_reform = verdical_parliament has_reform = vf_krilavuna_magocracy has_reform = xedaxhaz has_reform = xia_parliament_reform has_reform = z22_silver_diet } } # Nain sous la Montagne
+	}
+	icon = "king"
+	allow_normal_conversion = yes
+	potential = {
+		NOT = { has_reform = hobgoblin_stratocracy_reform }
+		NOT = { has_reform = ogre_kingdom }
+		NOT = { has_reform = mengotsa }
+		NOT = { has_reform = ogre_empire }
+		NOT = { has_reform = great_ogre_horde }
+		is_revolutionary = no
+	}
+	modifiers = {
+		max_absolutism = 5
+		yearly_absolutism = 0.5
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+aristocratic_court_reform = {
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_anvil_tt OR = { NOT = { has_country_flag = utm_oath_anvil } has_reform = U39_kavalali_theo_democracy has_reform = Z88_gerudian_council_reform has_reform = administration_of_the_parliament_reform has_reform = american_republic_legacy has_reform = argordstun_gleaming_council has_reform = argordstun_stubborn_reformists has_reform = azkare_court has_reform = beikdugang_revolutionary_thalassocracy_reform has_reform = blackpowder_commonwealth_monarchy has_reform = blackpowder_commonwealth_republic has_reform = blackpowder_resistance has_reform = breluslad_north_confluence has_reform = bulwar_grand_assembly has_reform = centralized_luna_confederation_reform has_reform = chaqway_qhatuway has_reform = circle_of_hands_reform has_reform = constitutional_monarchy has_reform = constitutional_republic has_reform = council_of_the_coast has_reform = damerian_monarchy has_reform = deliberative_design has_reform = direct_royal_administration_reform has_reform = dutch_republic has_reform = educated_republic_reform has_reform = eltikan_true_riei has_reform = english_monarchy_legacy has_reform = eordand_moon_republic_reform has_reform = farranean_united_farrani_court has_reform = federal_republic_legacy has_reform = federal_senate_reform has_reform = golden_republic_reform has_reform = gongmin_lianbang has_reform = haraagtsedi_league_reform has_reform = hobgoblin_assembly_of_commands has_reform = ikogshaantus_assembly_of_guilds has_reform = imperial_diversity has_reform = iochand_nimszexael_council has_reform = isobelin_government_reform_city_of_the_esteemed_widow has_reform = jadd_exemplary has_reform = kai_republic has_reform = kharunyana_monarchy has_reform = kheionai_the_kheionolyklos has_reform = minor_diets_of_the_vrorensons has_reform = modernized_kelino_monarchy has_reform = moor_lords_reform has_reform = mteibhar_centralized_delath has_reform = mteibhar_delathine_confederation has_reform = mteibhar_grand_confederation has_reform = ogre_clan_assembly_reform has_reform = ourdi_new_bulwari_accord has_reform = overclan_parliament_of_faiths_and_cultures has_reform = pasiragha_gov_hall_all_castes has_reform = peasant_councils_reform has_reform = pirate_representation_reform has_reform = polish_elective_monarchy has_reform = praxic_meritocracy_reform has_reform = protectorate_parliament_legacy has_reform = protectorate_parliament_reform has_reform = railskulker_councils_of_technocrats has_reform = regionally_elected_commanders has_reform = revolutionary_council_reform has_reform = seghdihr_segamlavad has_reform = strengthened_parliament_reform has_reform = sunrise_court_reform has_reform = theinosi_synkletos has_reform = theocratic_democracy_reform has_reform = trollsbayer_pluralism_reform has_reform = united_federation has_reform = vels_bacar_bacaran_republic has_reform = vels_bacar_the_panykorun has_reform = verdical_parliament has_reform = vf_krilavuna_magocracy has_reform = xedaxhaz has_reform = xia_parliament_reform has_reform = z22_silver_diet } } # Nain sous la Montagne
+	}
+	icon = "soldiers_2"
+	allow_normal_conversion = yes
+	potential = {
+		NOT = { has_reform = hobgoblin_stratocracy_reform }
+		NOT = { has_reform = ogre_kingdom }
+		NOT = { has_reform = mengotsa }
+		NOT = { has_reform = ogre_empire }
+		NOT = { has_reform = great_ogre_horde }
+		NOT = { culture_group = goblin }
+	}
+	modifiers = {
+		diplomatic_reputation = 1
+		monthly_favor_modifier = 0.25 
+		improve_relation_modifier = 0.15
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+general_estates_reform = {
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_anvil_tt OR = { NOT = { has_country_flag = utm_oath_anvil } has_reform = U39_kavalali_theo_democracy has_reform = Z88_gerudian_council_reform has_reform = administration_of_the_parliament_reform has_reform = american_republic_legacy has_reform = argordstun_gleaming_council has_reform = argordstun_stubborn_reformists has_reform = azkare_court has_reform = beikdugang_revolutionary_thalassocracy_reform has_reform = blackpowder_commonwealth_monarchy has_reform = blackpowder_commonwealth_republic has_reform = blackpowder_resistance has_reform = breluslad_north_confluence has_reform = bulwar_grand_assembly has_reform = centralized_luna_confederation_reform has_reform = chaqway_qhatuway has_reform = circle_of_hands_reform has_reform = constitutional_monarchy has_reform = constitutional_republic has_reform = council_of_the_coast has_reform = damerian_monarchy has_reform = deliberative_design has_reform = direct_royal_administration_reform has_reform = dutch_republic has_reform = educated_republic_reform has_reform = eltikan_true_riei has_reform = english_monarchy_legacy has_reform = eordand_moon_republic_reform has_reform = farranean_united_farrani_court has_reform = federal_republic_legacy has_reform = federal_senate_reform has_reform = golden_republic_reform has_reform = gongmin_lianbang has_reform = haraagtsedi_league_reform has_reform = hobgoblin_assembly_of_commands has_reform = ikogshaantus_assembly_of_guilds has_reform = imperial_diversity has_reform = iochand_nimszexael_council has_reform = isobelin_government_reform_city_of_the_esteemed_widow has_reform = jadd_exemplary has_reform = kai_republic has_reform = kharunyana_monarchy has_reform = kheionai_the_kheionolyklos has_reform = minor_diets_of_the_vrorensons has_reform = modernized_kelino_monarchy has_reform = moor_lords_reform has_reform = mteibhar_centralized_delath has_reform = mteibhar_delathine_confederation has_reform = mteibhar_grand_confederation has_reform = ogre_clan_assembly_reform has_reform = ourdi_new_bulwari_accord has_reform = overclan_parliament_of_faiths_and_cultures has_reform = pasiragha_gov_hall_all_castes has_reform = peasant_councils_reform has_reform = pirate_representation_reform has_reform = polish_elective_monarchy has_reform = praxic_meritocracy_reform has_reform = protectorate_parliament_legacy has_reform = protectorate_parliament_reform has_reform = railskulker_councils_of_technocrats has_reform = regionally_elected_commanders has_reform = revolutionary_council_reform has_reform = seghdihr_segamlavad has_reform = strengthened_parliament_reform has_reform = sunrise_court_reform has_reform = theinosi_synkletos has_reform = theocratic_democracy_reform has_reform = trollsbayer_pluralism_reform has_reform = united_federation has_reform = vels_bacar_bacaran_republic has_reform = vels_bacar_the_panykorun has_reform = verdical_parliament has_reform = vf_krilavuna_magocracy has_reform = xedaxhaz has_reform = xia_parliament_reform has_reform = z22_silver_diet } } # Nain sous la Montagne
+	}
+	icon = "power_across_cities"
+	allow_normal_conversion = yes
+	potential = {
+		is_revolutionary = no
+		NOT = { has_reform = hobgoblin_stratocracy_reform }
+		NOT = { has_reform = ogre_kingdom }
+		NOT = { has_reform = mengotsa }
+		NOT = { has_reform = ogre_empire }
+		NOT = { has_reform = great_ogre_horde }
+	}
+	modifiers = {
+		monthly_reform_progress_modifier = 0.1
+		all_estate_influence_modifier = 0.05
+		all_estate_loyalty_equilibrium = 0.1
+		ahati_loyalty_modifier = -0.05 
+	}
+	custom_attributes = {
+		diet_increases_not_influence = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+states_general_reform = {
+	icon = "states_general"
+	allow_normal_conversion = yes
+	potential = {
+		is_revolutionary = no
+		NOT = {
+			culture_group = harpy
+			culture_group = goblin
+			has_reform = oak_monarchy_reform
+			has_reform = hobgoblin_stratocracy_reform
+			has_reform = original_castanor_trials_reform
+			has_reform = dynastic_castanor_trials_reform
+			has_reform = ogre_kingdom
+			has_reform = mengotsa
+			has_reform = ogre_empire
+			has_reform = great_ogre_horde
+			has_reform = teplinbasiet_arena_kingdom_reform
+			has_reform = guwaamud_harem_reform
+			has_reform = blorc_monarchy_reform
+			has_reform = varamhar_eternal_empire
+			has_reform = varamhar_eternal_empire_mandate
+			has_government_attribute = has_harem
+			has_reform = dakinshi_warlord_reform
+			has_reform = namasonamingo_reform
+			has_reform = drakonshani_dominion
+			has_reform = khugra_araizary_bond
+			has_government_mechanic = argordstun_luster_mechanic
+			has_reform = tsukqiao_throne_of_lies_reform
+		}
+		NOT = { tag = I20 }
+		NOT = { tag = Z43 }
+		NOT = { ruler_can_revive = yes } 
+		is_emperor_of_china = no
+	}
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_anvil_tt OR = { NOT = { has_country_flag = utm_oath_anvil } has_reform = U39_kavalali_theo_democracy has_reform = Z88_gerudian_council_reform has_reform = administration_of_the_parliament_reform has_reform = american_republic_legacy has_reform = argordstun_gleaming_council has_reform = argordstun_stubborn_reformists has_reform = azkare_court has_reform = beikdugang_revolutionary_thalassocracy_reform has_reform = blackpowder_commonwealth_monarchy has_reform = blackpowder_commonwealth_republic has_reform = blackpowder_resistance has_reform = breluslad_north_confluence has_reform = bulwar_grand_assembly has_reform = centralized_luna_confederation_reform has_reform = chaqway_qhatuway has_reform = circle_of_hands_reform has_reform = constitutional_monarchy has_reform = constitutional_republic has_reform = council_of_the_coast has_reform = damerian_monarchy has_reform = deliberative_design has_reform = direct_royal_administration_reform has_reform = dutch_republic has_reform = educated_republic_reform has_reform = eltikan_true_riei has_reform = english_monarchy_legacy has_reform = eordand_moon_republic_reform has_reform = farranean_united_farrani_court has_reform = federal_republic_legacy has_reform = federal_senate_reform has_reform = golden_republic_reform has_reform = gongmin_lianbang has_reform = haraagtsedi_league_reform has_reform = hobgoblin_assembly_of_commands has_reform = ikogshaantus_assembly_of_guilds has_reform = imperial_diversity has_reform = iochand_nimszexael_council has_reform = isobelin_government_reform_city_of_the_esteemed_widow has_reform = jadd_exemplary has_reform = kai_republic has_reform = kharunyana_monarchy has_reform = kheionai_the_kheionolyklos has_reform = minor_diets_of_the_vrorensons has_reform = modernized_kelino_monarchy has_reform = moor_lords_reform has_reform = mteibhar_centralized_delath has_reform = mteibhar_delathine_confederation has_reform = mteibhar_grand_confederation has_reform = ogre_clan_assembly_reform has_reform = ourdi_new_bulwari_accord has_reform = overclan_parliament_of_faiths_and_cultures has_reform = pasiragha_gov_hall_all_castes has_reform = peasant_councils_reform has_reform = pirate_representation_reform has_reform = polish_elective_monarchy has_reform = praxic_meritocracy_reform has_reform = protectorate_parliament_legacy has_reform = protectorate_parliament_reform has_reform = railskulker_councils_of_technocrats has_reform = regionally_elected_commanders has_reform = revolutionary_council_reform has_reform = seghdihr_segamlavad has_reform = strengthened_parliament_reform has_reform = sunrise_court_reform has_reform = theinosi_synkletos has_reform = theocratic_democracy_reform has_reform = trollsbayer_pluralism_reform has_reform = united_federation has_reform = vels_bacar_bacaran_republic has_reform = vels_bacar_the_panykorun has_reform = verdical_parliament has_reform = vf_krilavuna_magocracy has_reform = xedaxhaz has_reform = xia_parliament_reform has_reform = z22_silver_diet } } # Nain sous la Montagne
+		NOT = { is_lesser_in_union = yes }
+		is_emperor = no
+		custom_trigger_tooltip = {
+			tooltip = usurp_emperor_states_general_tt
+			NOT = {
+				has_country_flag = escanni_wars_usurp_emperorship
+				is_in_war = {
+					attacker_leader = ROOT
+					casus_belli = cb_usurp_emperorship
+				}
+			}
+		}
+		NOT = { has_reform = medasi_reform }
+		if = {
+			limit = { has_reform = corvurian_midnight_reform }
+			NOT = { has_reform = corvurian_midnight_reform }
+		}
+		if = {
+			limit = { has_reform = krak_monarchy }
+			NOT = { has_reform = krak_monarchy }
+		}
+		if = {
+			limit = { tag = H78 }
+			NOT = { tag = H78 }
+		}
+		if = {
+			limit = { has_reform = ghavaanaj_tribes }
+			NOT = { has_reform = ghavaanaj_tribes }
+		}
+	}
+
+	modifiers = {
+		stability_cost_modifier = -0.1
+		no_stability_loss_on_monarch_death = yes
+	}
+
+	ai = {
+		factor = 0 
+	}
+
+	removed_effect = {
+		country_event = { id = dutch_republic.33 }
+	}
+
+	conditional = {
+		allow = { has_dlc = "Res Publica" }
+		queen = no
+		heir = no
+		duration = 4
+		has_term_election = yes
+		is_eligible_for_hre_emperor = no
+		states_general_mechanic = {
+			statists = {
+				diplomatic_reputation = 1
+				global_unrest = -1
+				legitimacy = -0.5
+			}
+
+			monarchists = {
+				prestige = 0.5
+				manpower_recovery_speed = 0.1
+				legitimacy = 0.5
+			}
+		}
+	}
+}
+
+# repris de 01_government_reforms_monarchies.txt
+imperial_decree_reform = {
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_anvil_tt OR = { NOT = { has_country_flag = utm_oath_anvil } has_reform = U39_kavalali_theo_democracy has_reform = Z88_gerudian_council_reform has_reform = administration_of_the_parliament_reform has_reform = american_republic_legacy has_reform = argordstun_gleaming_council has_reform = argordstun_stubborn_reformists has_reform = azkare_court has_reform = beikdugang_revolutionary_thalassocracy_reform has_reform = blackpowder_commonwealth_monarchy has_reform = blackpowder_commonwealth_republic has_reform = blackpowder_resistance has_reform = breluslad_north_confluence has_reform = bulwar_grand_assembly has_reform = centralized_luna_confederation_reform has_reform = chaqway_qhatuway has_reform = circle_of_hands_reform has_reform = constitutional_monarchy has_reform = constitutional_republic has_reform = council_of_the_coast has_reform = damerian_monarchy has_reform = deliberative_design has_reform = direct_royal_administration_reform has_reform = dutch_republic has_reform = educated_republic_reform has_reform = eltikan_true_riei has_reform = english_monarchy_legacy has_reform = eordand_moon_republic_reform has_reform = farranean_united_farrani_court has_reform = federal_republic_legacy has_reform = federal_senate_reform has_reform = golden_republic_reform has_reform = gongmin_lianbang has_reform = haraagtsedi_league_reform has_reform = hobgoblin_assembly_of_commands has_reform = ikogshaantus_assembly_of_guilds has_reform = imperial_diversity has_reform = iochand_nimszexael_council has_reform = isobelin_government_reform_city_of_the_esteemed_widow has_reform = jadd_exemplary has_reform = kai_republic has_reform = kharunyana_monarchy has_reform = kheionai_the_kheionolyklos has_reform = minor_diets_of_the_vrorensons has_reform = modernized_kelino_monarchy has_reform = moor_lords_reform has_reform = mteibhar_centralized_delath has_reform = mteibhar_delathine_confederation has_reform = mteibhar_grand_confederation has_reform = ogre_clan_assembly_reform has_reform = ourdi_new_bulwari_accord has_reform = overclan_parliament_of_faiths_and_cultures has_reform = pasiragha_gov_hall_all_castes has_reform = peasant_councils_reform has_reform = pirate_representation_reform has_reform = polish_elective_monarchy has_reform = praxic_meritocracy_reform has_reform = protectorate_parliament_legacy has_reform = protectorate_parliament_reform has_reform = railskulker_councils_of_technocrats has_reform = regionally_elected_commanders has_reform = revolutionary_council_reform has_reform = seghdihr_segamlavad has_reform = strengthened_parliament_reform has_reform = sunrise_court_reform has_reform = theinosi_synkletos has_reform = theocratic_democracy_reform has_reform = trollsbayer_pluralism_reform has_reform = united_federation has_reform = vels_bacar_bacaran_republic has_reform = vels_bacar_the_panykorun has_reform = verdical_parliament has_reform = vf_krilavuna_magocracy has_reform = xedaxhaz has_reform = xia_parliament_reform has_reform = z22_silver_diet } } # Nain sous la Montagne
+	}
+	icon = "king"
+	allow_normal_conversion = yes
+	potential = {
+		is_revolutionary = yes
+	}
+	modifiers = {
+		max_revolutionary_zeal = 20
+	}
+	ai = {
+		factor = 2.5
+	}
+}

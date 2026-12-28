@@ -1,0 +1,13 @@
+# Cave Troll Gunnery Crew
+# Simply more firepower than chambered demi cannon
+
+type = artillery
+unit_type = tech_east_harimari
+
+maneuver = 2
+offensive_morale = 1
+defensive_morale = 1
+offensive_fire = 3
+defensive_fire = 2
+offensive_shock = 1
+defensive_shock = 2

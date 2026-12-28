@@ -1,0 +1,19 @@
+# GENERE par docs/generer_cb.py : idee Shield of the Kin
+cb_utm_shield_of_kin = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = utm_amlharaz_leader # v0.82 : réservé au High King (avant : idée Shield of the Kin)
+		OR = {
+			is_neighbor_of = FROM
+			any_subject_country = { is_neighbor_of = FROM }
+		}
+		FROM = {
+			NOT = { is_subject_of = ROOT }
+			OR = { culture_group = orcish culture_group = goblin }
+			OR = { owns = 2863 owns = 4247 owns = 4266 owns = 4039 owns = 4124 owns = 4238 owns = 2931 owns = 4093 owns = 4350 owns = 4100 owns = 2973 owns = 2914 owns = 4284 owns = 4311 owns = 4119 owns = 2963 owns = 4323 owns = 2942 owns = 4236 owns = 4056 owns = 4265 owns = 2868 owns = 4078 owns = 4208 owns = 4147 owns = 4020 owns = 4217 owns = 4218 owns = 4097 }
+		}
+	}
+
+	war_goal = utm_war_goal_liberate_kin_hold
+}

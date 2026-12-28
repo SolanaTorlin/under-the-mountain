@@ -1,0 +1,253 @@
+# GENERE par docs/generer_reformes.py : repris du mod Hold of Amldihr, renomme en utm_
+utm_T5_merc_reform = {
+	icon = "utm_T5_merc_reform"
+	allow_normal_conversion = yes
+	potential = {
+		has_dlc = "Domination"
+		has_country_flag = utm_under_mountain
+	}
+	trigger = {
+	}
+	modifiers = {
+ 		mercenary_cost = -0.25
+		mercenary_manpower = 0.25
+		mercenary_discipline = 0.05
+		allow_mercenary_drill = yes
+	}
+ 	custom_attributes = {
+ 		mercs_do_not_cost_army_professionalism = yes
+ 	}
+	
+	ai = {
+		factor = 1
+	}
+}
+
+utm_T5_professional_reform = {
+	icon = "utm_T5_professional_reform"
+	allow_normal_conversion = yes
+	potential = {
+		has_dlc = "Domination"
+		has_country_flag = utm_under_mountain
+	}
+	trigger = {
+	}
+	modifiers = {
+		drill_gain_modifier = 0.5
+		drill_decay_modifier = -0.25
+		land_attrition = -0.15
+	}
+ 	custom_attributes = {
+ 	}
+	
+	ai = {
+		factor = 1
+	}
+}
+
+utm_advanced_use_of_water = {
+	icon = "utm_advanced_use_of_water"
+	potential = { 
+		has_country_flag = utm_under_mountain
+	}
+	trigger = { 
+		custom_trigger_tooltip = {
+			tooltip = dwarovar_ensure_worker_rights_tooltip
+			has_country_flag = hoardcurse_happened
+		}
+	}
+	modifiers = {
+		development_cost = -0.05
+		burghers_loyalty_modifier = 0.05
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = { has_country_modifier = adequate_remuneration }
+				set_country_flag = had_adequate_remuneration
+			}
+			else_if = {
+				limit = { has_country_modifier = adequate_labour }
+				set_country_flag = had_adequate_labour
+			}
+			remove_country_modifier = adequate_remuneration
+			remove_country_modifier = adequate_labour
+ 			every_owned_province = {
+ 				if = {
+ 					limit = {
+						or = {
+							trade_goods = grain
+							trade_goods = wine
+							trade_goods = livestock
+							trade_goods = fungi
+							trade_goods = serpentbloom
+						}
+ 					}
+ 					add_province_modifier = { 
+ 						name = utm_food_bonus_prod
+ 						duration = -1
+ 						hidden = yes
+ 					}
+ 				}
+ 			}
+		}
+	}
+	removed_effect = {
+			hidden_effect = {
+				every_owned_province = {
+					limit = {has_province_modifier = utm_food_bonus_prod}
+					remove_province_modifier = utm_food_bonus_prod
+				}
+			}
+		}
+	custom_attributes = {
+		extra_food_production = yes
+	}
+	ai = { factor = 1 }
+}
+
+utm_direct_aministration = {
+	icon = "utm_direct_aministration"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = utm_under_mountain
+	}
+	trigger = {
+	}
+	modifiers = {
+		governing_capacity = 250
+		min_autonomy_in_territories = -0.1
+	}
+ 	custom_attributes = {
+ 	}
+	ai = {
+		factor = 1
+	}
+}
+
+utm_hall_of_the_ancestors_clergy = {
+	icon = "utm_hall_of_the_ancestors_clergy"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = utm_under_mountain
+	}
+	trigger = {}
+	modifiers = {
+		church_loyalty_modifier = 0.05
+	}
+	removed_effect = {
+		hidden_effect = {
+			remove_country_modifier = utm_ancestor_just
+			remove_country_modifier = utm_ancestor_righteous
+			remove_country_modifier = utm_ancestor_kind_hearted
+			remove_country_modifier = utm_ancestor_free_thinker
+			remove_country_modifier = utm_ancestor_well_connected
+			remove_country_modifier = utm_ancestor_calm
+			remove_country_modifier = utm_ancestor_careful
+			remove_country_modifier = utm_ancestor_secretive
+			remove_country_modifier = utm_ancestor_intricate_web_weaver
+			remove_country_modifier = utm_ancestor_well_advised
+			remove_country_modifier = utm_ancestor_benevolent
+			remove_country_modifier = utm_ancestor_zealot
+			remove_country_modifier = utm_ancestor_pious
+			remove_country_modifier = utm_ancestor_lawgiver
+			remove_country_modifier = utm_ancestor_midas_touched
+			remove_country_modifier = utm_ancestor_incorruptible
+			remove_country_modifier = utm_ancestor_architectural_visionary
+			remove_country_modifier = utm_ancestor_scholar
+			remove_country_modifier = utm_ancestor_entrepreneur
+			remove_country_modifier = utm_ancestor_industrious
+			remove_country_modifier = utm_ancestor_expansionist
+			remove_country_modifier = utm_ancestor_charismatic_negotiator
+			remove_country_modifier = utm_ancestor_silver_tongue
+			remove_country_modifier = utm_ancestor_conqueror
+			remove_country_modifier = utm_ancestor_tactical_genius
+			remove_country_modifier = utm_ancestor_bold_fighter
+			remove_country_modifier = utm_ancestor_strict
+			remove_country_modifier = utm_ancestor_inspiring_leader
+			remove_country_modifier = utm_ancestor_martial_educator
+			remove_country_modifier = utm_ancestor_navigator
+			remove_country_modifier = utm_ancestor_fierce_negotiator
+			remove_country_modifier = utm_ancestor_reformist
+			remove_country_modifier = utm_ancestor_patron_of_arts
+			remove_country_modifier = utm_ancestor_humane
+			remove_country_modifier = utm_ancestor_renowned_adventurer
+		}
+	}
+ 	custom_attributes = {
+ 	}
+	ai = {
+		factor = 1
+	}
+}
+
+utm_indirect_aministration = {
+	icon = "utm_indirect_aministration"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = utm_under_mountain
+	}
+	trigger = {
+	}
+	modifiers = {
+		allow_client_states = yes
+		vassal_forcelimit_bonus = 0.25
+		vassal_income = 0.25
+	}
+ 	custom_attributes = {
+ 	}
+	ai = {
+		factor = 1
+	}
+}
+
+utm_t6_strengthen_king = {
+	icon = "utm_t6_strengthen_king"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = utm_under_mountain
+	}
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_anvil_tt NOT = { has_country_flag = utm_oath_anvil } }
+	}
+	modifiers = {
+			yearly_absolutism = 1
+			max_absolutism = 20
+			global_autonomy = -0.1
+	}
+ 	custom_attributes = {
+		seizing_land_no_rebels = yes
+ 	}
+	ai = {
+		factor = 1
+	}
+}
+
+utm_t6_strengthen_rights = {
+	has_parliament = yes
+	icon = "utm_t6_strengthen_rights"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = utm_under_mountain
+	}
+	trigger = {
+		custom_trigger_tooltip = { tooltip = utm_t6_throne_tt NOT = { has_country_flag = utm_oath_throne } }
+	}
+	modifiers = {
+		parliament_backing_chance = 0.1
+		all_estate_loyalty_equilibrium = 0.05
+		global_autonomy = -0.1
+	}
+	conditional = {
+		allow = { has_dlc = "Common Sense" }
+		custom_attributes = {
+			halved_parliament_bribes = yes
+		}
+	}
+ 	custom_attributes = {
+ 	}
+	
+	ai = {
+		factor = 1
+	}
+}

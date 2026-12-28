@@ -1,0 +1,19 @@
+# GENERE par docs/generer_underhill.py : Underhill, mission II des Missions of the King
+spriteTypes = {
+	spriteType = {
+		name = "GFX_great_project_utm_underhill_district"
+		texturefile = "gfx//interface//great_projects//great_project_utm_underhill_district.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_utm_underhill_district_h76"
+		texturefile = "gfx//interface//great_projects//great_project_utm_underhill_district.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_utm_underhill_district_h78"
+		texturefile = "gfx//interface//great_projects//great_project_utm_underhill_district.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_utm_underhill_district_i22"
+		texturefile = "gfx//interface//great_projects//great_project_utm_underhill_district.dds"
+	}
+}

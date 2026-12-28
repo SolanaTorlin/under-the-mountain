@@ -1,0 +1,17 @@
+# Nain sous la Montagne : pays qui n'ont JAMAIS Under the Mountain (ni d'office ni par le choix du joueur)
+# The Command (R62) et Ovdal Tungr (F23, loueur de flottes de la phase 4), leurs sujets directs, et tous les hobgobelins (decision user du 21/12).
+utm_excluded = {
+	OR = {
+		tag = R62
+		tag = F23
+		is_subject_of = R62
+		is_subject_of = F23
+		culture_group = hobgoblin
+	}
+}
+
+# Pays IA éligible à l activation d office : capitale dans la Serpentspine et pas exclu
+utm_eligible = {
+	NOT = { utm_excluded = yes }
+	capital_scope = { continent = serpentspine }
+}

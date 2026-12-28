@@ -1,0 +1,51 @@
+# Battle Magi
+# Gets the best stats of both the small and large cast iron cannons, plus propagates 1 strength damage defense to front row
+
+type = artillery
+unit_type = tech_cannorian
+
+maneuver = 2
+offensive_morale = 2
+defensive_morale = 1
+offensive_fire = 1
+defensive_fire = 2
+offensive_shock = 0
+defensive_shock = 2
+
+trigger = {
+	NOT = {
+	religion = infernal_court
+	}
+		NOT = {
+			tag_was = B36
+			tag = B36
+				}
+		NOT = {
+			tag_was = A90
+			tag = A90
+				}
+		NOT = {
+			tag_was = Z97
+			tag = Z97
+				}
+		NOT = {
+			tag_was = B02
+			tag = B02
+				}
+		NOT = {
+			tag_was = B58
+			tag = B58
+				}
+		NOT = {
+			tag = J95
+			was_tag = J95
+				}
+		NOT = {
+			tag = J98
+			was_tag = J98
+				}
+		NOT = {
+			tag = J96
+			was_tag = J96
+				}
+}

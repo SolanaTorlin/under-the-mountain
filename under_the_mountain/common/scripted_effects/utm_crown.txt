@@ -1,0 +1,289 @@
+# GENERE par docs/generer_couronne.py : compteur de gemmes affiche dans la fenetre
+utm_crown_refresh = {
+	set_variable = { which = utm_crown_gems value = 0 }
+	if = {
+		limit = { has_country_modifier = dwarovkron_full }
+		set_variable = { which = utm_crown_gems value = 7 }
+	}
+	else = {
+		if = { limit = { has_country_modifier = dwarovkron_amethyst } change_variable = { which = utm_crown_gems value = 1 } }
+		if = { limit = { has_country_modifier = dwarovkron_agate } change_variable = { which = utm_crown_gems value = 1 } }
+		if = { limit = { has_country_modifier = dwarovkron_ruby } change_variable = { which = utm_crown_gems value = 1 } }
+		if = { limit = { has_country_modifier = dwarovkron_diamond } change_variable = { which = utm_crown_gems value = 1 } }
+		if = { limit = { has_country_modifier = dwarovkron_sapphire } change_variable = { which = utm_crown_gems value = 1 } }
+		if = { limit = { has_country_modifier = dwarovkron_jade } change_variable = { which = utm_crown_gems value = 1 } }
+		if = { limit = { has_country_modifier = dwarovkron_citrine } change_variable = { which = utm_crown_gems value = 1 } }
+	}
+	set_variable = { which = utm_crown_authority value = 0 }
+	clr_country_flag = utm_crown_has_leader
+	set_variable = { which = utm_crown_election value = 0 }
+	clr_country_flag = utm_crown_election_known
+	clr_country_flag = utm_crown_voting
+	if = {
+		limit = { has_country_flag = utm_amlharaz_leader }
+		save_event_target_as = utm_crown_leader_t
+	}
+	else = {
+		random_country = { limit = { has_country_flag = utm_amlharaz_leader } save_event_target_as = utm_crown_leader_t }
+	}
+	event_target:utm_crown_leader_t = {
+		save_global_event_target_as = utm_crown_leader
+		ROOT = { set_country_flag = utm_crown_has_leader }
+		set_variable = { which = utm_crown_tmp which = utm_high_king_authority }
+		if = { limit = { check_variable = { which = utm_crown_tmp value = 64 } } subtract_variable = { which = utm_crown_tmp value = 64 } ROOT = { change_variable = { which = utm_crown_authority value = 64 } } }
+		if = { limit = { check_variable = { which = utm_crown_tmp value = 32 } } subtract_variable = { which = utm_crown_tmp value = 32 } ROOT = { change_variable = { which = utm_crown_authority value = 32 } } }
+		if = { limit = { check_variable = { which = utm_crown_tmp value = 16 } } subtract_variable = { which = utm_crown_tmp value = 16 } ROOT = { change_variable = { which = utm_crown_authority value = 16 } } }
+		if = { limit = { check_variable = { which = utm_crown_tmp value = 8 } } subtract_variable = { which = utm_crown_tmp value = 8 } ROOT = { change_variable = { which = utm_crown_authority value = 8 } } }
+		if = { limit = { check_variable = { which = utm_crown_tmp value = 4 } } subtract_variable = { which = utm_crown_tmp value = 4 } ROOT = { change_variable = { which = utm_crown_authority value = 4 } } }
+		if = { limit = { check_variable = { which = utm_crown_tmp value = 2 } } subtract_variable = { which = utm_crown_tmp value = 2 } ROOT = { change_variable = { which = utm_crown_authority value = 2 } } }
+		if = { limit = { check_variable = { which = utm_crown_tmp value = 1 } } subtract_variable = { which = utm_crown_tmp value = 1 } ROOT = { change_variable = { which = utm_crown_authority value = 1 } } }
+		if = {
+			limit = { has_country_flag = utm_election_timed }
+			ROOT = { set_country_flag = utm_crown_election_known }
+			if = { limit = { NOT = { check_variable = { which = utm_election_months value = 1 } } } ROOT = { set_country_flag = utm_crown_voting } }
+			if = { limit = { check_variable = { which = utm_election_months value = 7 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 19 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 31 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 43 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 55 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 67 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 79 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 91 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 103 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 115 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 127 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+			if = { limit = { check_variable = { which = utm_election_months value = 139 } } ROOT = { change_variable = { which = utm_crown_election value = 1 } } }
+		}
+	}
+	set_variable = { which = utm_crown_anc_wait value = 0 }
+	if = {
+		limit = { has_country_flag = utm_ancestor_gove_mech }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 7300 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 6935 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 6570 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 6205 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 5840 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 5475 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 5110 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 4745 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 4380 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 4015 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 3650 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 3285 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 2920 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 2555 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 2190 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 1825 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 1460 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 1095 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 730 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+		if = { limit = { NOT = { had_country_flag = { flag = utm_ancestor_gove_mech days = 365 } } } change_variable = { which = utm_crown_anc_wait value = 1 } }
+	}
+	set_variable = { which = utm_crown_members value = 0 }
+	every_country = { limit = { has_country_flag = utm_amlharaz_member } ROOT = { change_variable = { which = utm_crown_members value = 1 } } }
+	set_variable = { which = utm_crown_loyalty value = 0 }
+	set_variable = { which = utm_crown_influence value = 0 }
+	if = {
+		limit = { has_estate = utm_estate_holds }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 1 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 2 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 3 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 4 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 5 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 6 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 7 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 8 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 9 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 10 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 11 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 12 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 13 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 14 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 15 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 16 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 17 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 18 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 19 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 20 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 21 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 22 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 23 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 24 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 25 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 26 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 27 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 28 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 29 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 30 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 31 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 32 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 33 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 34 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 35 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 36 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 37 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 38 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 39 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 40 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 41 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 42 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 43 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 44 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 45 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 46 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 47 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 48 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 49 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 50 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 51 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 52 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 53 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 54 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 55 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 56 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 57 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 58 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 59 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 60 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 61 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 62 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 63 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 64 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 65 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 66 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 67 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 68 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 69 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 70 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 71 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 72 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 73 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 74 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 75 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 76 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 77 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 78 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 79 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 80 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 81 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 82 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 83 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 84 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 85 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 86 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 87 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 88 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 89 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 90 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 91 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 92 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 93 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 94 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 95 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 96 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 97 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 98 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 99 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_loyalty = { estate = utm_estate_holds loyalty = 100 } } change_variable = { which = utm_crown_loyalty value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 1 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 2 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 3 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 4 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 5 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 6 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 7 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 8 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 9 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 10 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 11 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 12 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 13 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 14 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 15 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 16 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 17 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 18 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 19 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 20 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 21 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 22 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 23 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 24 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 25 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 26 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 27 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 28 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 29 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 30 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 31 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 32 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 33 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 34 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 35 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 36 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 37 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 38 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 39 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 40 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 41 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 42 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 43 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 44 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 45 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 46 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 47 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 48 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 49 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 50 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 51 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 52 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 53 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 54 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 55 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 56 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 57 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 58 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 59 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 60 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 61 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 62 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 63 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 64 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 65 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 66 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 67 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 68 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 69 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 70 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 71 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 72 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 73 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 74 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 75 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 76 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 77 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 78 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 79 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 80 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 81 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 82 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 83 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 84 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 85 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 86 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 87 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 88 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 89 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 90 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 91 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 92 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 93 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 94 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 95 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 96 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 97 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 98 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 99 } } change_variable = { which = utm_crown_influence value = 1 } }
+		if = { limit = { estate_influence = { estate = utm_estate_holds influence = 100 } } change_variable = { which = utm_crown_influence value = 1 } }
+	}
+}

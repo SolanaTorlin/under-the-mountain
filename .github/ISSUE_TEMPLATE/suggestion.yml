@@ -1,0 +1,16 @@
+name: Suggestion
+description: An idea, a balance remark, a piece of lore the mod should use.
+labels: ["suggestion"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What you would like to see, and why it would make a dwarven game better.
+    validations:
+      required: true
+  - type: textarea
+    id: lore
+    attributes:
+      label: Lore or examples
+      description: Optional. A wiki page, a mission, a hold that should behave differently.

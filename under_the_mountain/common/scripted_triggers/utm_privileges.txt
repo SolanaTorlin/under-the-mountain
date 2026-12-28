@@ -1,0 +1,22 @@
+# GENERE par docs/generer_privileges.py : batiments religieux AKT (niveaux 1 a 4 / 2 a 4)
+utm_religious_building = {
+	custom_trigger_tooltip = {
+		tooltip = utm_religious_building_tt
+		OR = {
+			has_building = temple
+			has_building = cathedral
+			has_building = DA_religious_building_3
+			has_building = DA_religious_building_4
+		}
+	}
+}
+utm_religious_building_2 = {
+	custom_trigger_tooltip = {
+		tooltip = utm_religious_building_2_tt
+		OR = {
+			has_building = cathedral
+			has_building = DA_religious_building_3
+			has_building = DA_religious_building_4
+		}
+	}
+}

@@ -1,0 +1,1234 @@
+# GENERE par docs/generer_mandats.py : mandats et actions sur les vassaux holds, repris du mod Hold of Amldihr (renomme en utm_) (amld.N -> utm.(100+N))
+namespace = utm
+
+country_event = {
+	id = utm.114
+	title = "utm.114.tl"
+	desc = "utm.114.ds"
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm.114.a
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = yyl_moista_region_mandate_possible
+					yyl_moista_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = yyl_moista_region_mandate_owns
+					event_target:mandate_target = {yyl_moista_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = yyl_moista_region }
+		}
+	}
+	option = {
+		name = utm.114.b
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = ogre_valley_region_mandate_possible
+					ogre_valley_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = ogre_valley_region_mandate_owns
+					event_target:mandate_target = {ogre_valley_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = ogre_valley_region }
+		}
+	}
+	option = {
+		name = utm.114.c
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = west_forbidden_plains_region_mandate_possible
+					west_forbidden_plains_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = west_forbidden_plains_region_mandate_owns
+					event_target:mandate_target = {west_forbidden_plains_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = west_forbidden_plains_region }
+		}
+	}
+	option = {
+		name = utm.114.d
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = nomsyulhan_region_mandate_possible
+					nomsyulhan_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = nomsyulhan_region_mandate_owns
+					event_target:mandate_target = {nomsyulhan_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = nomsyulhan_region }
+		}
+	}
+	option = {
+		name = utm.114.e
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = inner_castanor_region_mandate_possible
+					inner_castanor_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = inner_castanor_region_mandate_owns
+					event_target:mandate_target = {inner_castanor_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = inner_castanor_region }
+		}
+	}
+	option = {
+		name = utm.114.f
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = south_castanor_region_mandate_possible
+					south_castanor_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = south_castanor_region_mandate_owns
+					event_target:mandate_target = {south_castanor_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = south_castanor_region }
+		}
+	}
+	option = {
+		name = utm.114.g
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = west_castanor_region_mandate_possible
+					west_castanor_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = west_castanor_region_mandate_owns
+					event_target:mandate_target = {west_castanor_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = west_castanor_region }
+		}
+	}
+	option = {
+		name = utm.114.h
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = olavlund_region_mandate_possible
+					olavlund_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = olavlund_region_mandate_owns
+					event_target:mandate_target = {olavlund_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = olavlund_region }
+		}
+	}
+	option = {
+		name = utm.114.i
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = alenic_reach_region_mandate_possible
+					alenic_reach_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = alenic_reach_region_mandate_owns
+					event_target:mandate_target = {alenic_reach_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = alenic_reach_region }
+		}
+	}
+	option = {
+		name = utm.114.j
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = east_deepwoods_region_mandate_possible
+					east_deepwoods_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = east_deepwoods_region_mandate_owns
+					event_target:mandate_target = {east_deepwoods_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = east_deepwoods_region }
+		}
+	}
+	option = {
+		name = utm.114.k
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = west_deepwoods_region_mandate_possible
+					west_deepwoods_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = west_deepwoods_region_mandate_owns
+					event_target:mandate_target = {west_deepwoods_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = west_deepwoods_region }
+		}
+	}
+	option = {
+		name = utm.114.l
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = ourdia_region_mandate_possible
+					ourdia_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = ourdia_region_mandate_owns
+					event_target:mandate_target = {ourdia_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = ourdia_region }
+		}
+	}
+	option = {
+		name = utm.114.m
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = bahar_region_mandate_possible
+					bahar_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = bahar_region_mandate_owns
+					event_target:mandate_target = {bahar_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = bahar_region }
+		}
+	}
+	option = {
+		name = utm.114.n
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = harpy_hills_region_mandate_possible
+					harpy_hills_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = harpy_hills_region_mandate_owns
+					event_target:mandate_target = {harpy_hills_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = harpy_hills_region }
+		}
+	}
+	option = {
+		name = utm.114.o
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = far_bulwar_region_mandate_possible
+					far_bulwar_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = far_bulwar_region_mandate_owns
+					event_target:mandate_target = {far_bulwar_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = far_bulwar_region }
+		}
+	}
+	option = {
+		name = utm.114.p
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = far_salahad_region_mandate_possible
+					far_salahad_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = far_salahad_region_mandate_owns
+					event_target:mandate_target = {far_salahad_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = far_salahad_region }
+		}
+	}
+	option = {
+		name = utm.114.q
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = rakhadesh_region_mandate_possible
+					rakhadesh_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = rakhadesh_region_mandate_owns
+					event_target:mandate_target = {rakhadesh_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = rakhadesh_region }
+		}
+	}
+	option = {
+		name = utm.114.r
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = shamakhad_region_mandate_possible
+					shamakhad_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = shamakhad_region_mandate_owns
+					event_target:mandate_target = {shamakhad_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = shamakhad_region }
+		}
+	}
+	option = {
+		name = utm.114.s
+		trigger = {
+			or = {
+				and = {
+					has_country_flag = demon_hills_region_mandate_possible
+					demon_hills_region = { is_neighbor_of = event_target:mandate_target }
+					not = {
+						is_variable_equal = {
+							which = AmldMaximumMandates
+							which = AmldActiveMandates
+						}
+					}
+				}
+				and = { 
+					has_country_flag = demon_hills_region_mandate_owns
+					event_target:mandate_target = {demon_hills_region = { is_neighbor_of = prev }}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_grant_mandate = {region = demon_hills_region }
+		}
+	}
+	option = {
+		name = utm.114.t
+		hidden_effect  = {
+			subtract_variable = {
+				which = AmldActiveMandates
+				value = 1
+			}
+		}
+	}
+	after = {
+		hidden_effect = {
+			change_variable = {
+				which = AmldActiveMandates
+				value = 1
+			}
+		}
+	}
+}
+
+country_event = {
+	id = utm.115
+	title = "utm.115.tl"
+	desc = "utm.115.ds"
+	picture = CONQUEST_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm.115.a
+		trigger = {
+			event_target:mandate_target = { 
+				has_country_flag = yyl_moista_region_mandate_owns 
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = yyl_moista_region
+					}
+				}
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = yyl_moista_region }
+		}
+	}
+	option = {
+		name = utm.115.b
+		trigger = {
+			event_target:mandate_target = { 
+				has_country_flag = ogre_valley_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = ogre_valley_region
+					}
+				} 
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = ogre_valley_region }
+		}
+	}
+	option = {
+		name = utm.115.c
+		trigger = {
+			event_target:mandate_target = { has_country_flag = west_forbidden_plains_region_mandate_owns 
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = west_forbidden_plains_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = west_forbidden_plains_region }
+		}
+	}
+	option = {
+		name = utm.115.d
+		trigger = {
+			event_target:mandate_target = { has_country_flag = nomsyulhan_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = nomsyulhan_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = nomsyulhan_region }
+		}
+	}
+	option = {
+		name = utm.115.e
+		trigger = {
+			event_target:mandate_target = { has_country_flag = inner_castanor_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = inner_castanor_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = inner_castanor_region }
+		}
+	}
+	option = {
+		name = utm.115.f
+		trigger = {
+			event_target:mandate_target = { has_country_flag = south_castanor_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = south_castanor_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = south_castanor_region }
+		}
+	}
+	option = {
+		name = utm.115.g
+		trigger = {
+			event_target:mandate_target = { has_country_flag = west_castanor_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = west_castanor_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = west_castanor_region }
+		}
+	}
+	option = {
+		name = utm.115.h
+		trigger = {
+			event_target:mandate_target = { has_country_flag = olavlund_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = olavlund_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = olavlund_region }
+		}
+	}
+	option = {
+		name = utm.115.i
+		trigger = {
+			event_target:mandate_target = { has_country_flag = alenic_reach_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = alenic_reach_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = alenic_reach_region }
+		}
+	}
+	option = {
+		name = utm.115.j
+		trigger = {
+			event_target:mandate_target = { has_country_flag = east_deepwoods_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = east_deepwoods_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = east_deepwoods_region }
+		}
+	}
+	option = {
+		name = utm.115.k
+		trigger = {
+			event_target:mandate_target = { has_country_flag = west_deepwoods_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = west_deepwoods_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = west_deepwoods_region }
+		}
+	}
+	option = {
+		name = utm.115.l
+		trigger = {
+			event_target:mandate_target = { has_country_flag = ourdia_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = ourdia_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = ourdia_region }
+		}
+	}
+	option = {
+		name = utm.115.m
+		trigger = {
+			event_target:mandate_target = { has_country_flag = bahar_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = bahar_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = bahar_region }
+		}
+	}
+	option = {
+		name = utm.115.n
+		trigger = {
+			event_target:mandate_target = { has_country_flag = harpy_hills_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = harpy_hills_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = harpy_hills_region }
+		}
+	}
+	option = {
+		name = utm.115.o
+		trigger = {
+			event_target:mandate_target = { has_country_flag = far_bulwar_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = far_bulwar_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = far_bulwar_region }
+		}
+	}
+	option = {
+		name = utm.115.p
+		trigger = {
+			event_target:mandate_target = { has_country_flag = far_salahad_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = far_salahad_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = far_salahad_region }
+		}
+	}
+	option = {
+		name = utm.115.q
+		trigger = {
+			event_target:mandate_target = { has_country_flag = rakhadesh_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = rakhadesh_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = rakhadesh_region }
+		}
+	}
+	option = {
+		name = utm.115.r
+		trigger = {
+			event_target:mandate_target = { has_country_flag = shamakhad_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = shamakhad_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = shamakhad_region }
+		}
+	}
+	option = {
+		name = utm.115.s
+		trigger = {
+			event_target:mandate_target = { has_country_flag = demon_hills_region_mandate_owns
+				not = {
+					num_of_owned_provinces_with = {
+						value = 5
+						region = demon_hills_region
+					}
+				}  
+			}
+		}
+		event_target:mandate_target = {
+			utm_retract_mandate = {region = demon_hills_region }
+		}
+	}
+	option = {
+		name = utm.115.t
+		hidden_effect = {
+			change_variable = {
+				which = AmldActiveMandates
+				value = 1
+			}
+		}
+	}
+	after = {
+		hidden_effect  = {
+			subtract_variable = {
+				which = AmldActiveMandates
+				value = 1
+			}
+		}
+	}
+}
+
+country_event = {
+	id = utm.122
+	title = "utm.122.tl"
+	desc = "utm.122.ds"
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm.122.a
+		trigger = {
+			has_country_flag = yyl_moista_region_mandate_possible
+		}
+		utm_get_mandate = {region = yyl_moista_region }
+	}
+	option = {
+		name = utm.122.b
+		trigger = {
+			has_country_flag = ogre_valley_region_mandate_possible
+		}
+		utm_get_mandate = {region = ogre_valley_region }
+	}
+	option = {
+		name = utm.122.c
+		trigger = {
+			has_country_flag = west_forbidden_plains_region_mandate_possible
+		}
+		utm_get_mandate = {region = west_forbidden_plains_region }
+	}
+	option = {
+		name = utm.122.d
+		trigger = {
+			has_country_flag = nomsyulhan_region_mandate_possible
+		}
+		utm_get_mandate = {region = nomsyulhan_region }
+	}
+	option = {
+		name = utm.122.e
+		trigger = {
+			has_country_flag = inner_castanor_region_mandate_possible
+		}
+		utm_get_mandate = {region = inner_castanor_region }
+	}
+	option = {
+		name = utm.122.f
+		trigger = {
+			has_country_flag = south_castanor_region_mandate_possible
+		}
+		utm_get_mandate = {region = south_castanor_region }
+	}
+	option = {
+		name = utm.122.g
+		trigger = {
+			has_country_flag = west_castanor_region_mandate_possible
+		}
+		utm_get_mandate = {region = west_castanor_region }
+	}
+	option = {
+		name = utm.122.h
+		trigger = {
+			has_country_flag = olavlund_region_mandate_possible
+		}
+		utm_get_mandate = {region = olavlund_region }
+	}
+	option = {
+		name = utm.122.i
+		trigger = {
+			has_country_flag = alenic_reach_region_mandate_possible
+		}
+		utm_get_mandate = {region = alenic_reach_region }
+	}
+	option = {
+		name = utm.122.j
+		trigger = {
+			has_country_flag = east_deepwoods_region_mandate_possible
+		}
+		utm_get_mandate = {region = east_deepwoods_region }
+	}
+	option = {
+		name = utm.122.k
+		trigger = {
+			has_country_flag = west_deepwoods_region_mandate_possible
+		}
+		utm_get_mandate = {region = west_deepwoods_region }
+	}
+	option = {
+		name = utm.122.l
+		trigger = {
+			has_country_flag = ourdia_region_mandate_possible
+		}
+		utm_get_mandate = {region = ourdia_region }
+	}
+	option = {
+		name = utm.122.m
+		trigger = {
+			has_country_flag = bahar_region_mandate_possible
+		}
+		utm_get_mandate = {region = bahar_region }
+	}
+	option = {
+		name = utm.122.n
+		trigger = {
+			has_country_flag = harpy_hills_region_mandate_possible
+		}
+		utm_get_mandate = {region = harpy_hills_region }
+	}
+	option = {
+		name = utm.122.o
+		trigger = {
+			has_country_flag = far_bulwar_region_mandate_possible
+		}
+		utm_get_mandate = {region = far_bulwar_region }
+	}
+	option = {
+		name = utm.122.p
+		trigger = {
+			has_country_flag = far_salahad_region_mandate_possible
+		}
+		utm_get_mandate = {region = far_salahad_region }
+	}
+	option = {
+		name = utm.122.q
+		trigger = {
+			has_country_flag = rakhadesh_region_mandate_possible
+		}
+		utm_get_mandate = {region = rakhadesh_region }
+	}
+	option = {
+		name = utm.122.r
+		trigger = {
+			has_country_flag = shamakhad_region_mandate_possible
+		}
+		utm_get_mandate = {region = shamakhad_region }
+	}
+	option = {
+		name = utm.122.s
+		trigger = {
+			has_country_flag = demon_hills_region_mandate_possible
+		}
+		utm_get_mandate = {region = demon_hills_region }
+	}
+	option = {
+		name = utm.122.t
+		subtract_variable = {
+			which = AmldActiveMandates
+			value = 1
+		}
+	}
+}
+
+country_event = {
+	id = utm.123
+	title = "utm.123.tl"
+	desc = "utm.123.ds"
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm.123.a
+		trigger = {
+			has_country_flag = yyl_moista_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = yyl_moista_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = yyl_moista_region }
+	}
+	option = {
+		name = utm.123.b
+		trigger = {
+			has_country_flag = ogre_valley_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = ogre_valley_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = ogre_valley_region }
+	}
+	option = {
+		name = utm.123.c
+		trigger = {
+			has_country_flag = west_forbidden_plains_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = west_forbidden_plains_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = west_forbidden_plains_region }
+	}
+	option = {
+		name = utm.123.d
+		trigger = {
+			has_country_flag = nomsyulhan_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = nomsyulhan_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = nomsyulhan_region }
+	}
+	option = {
+		name = utm.123.e
+		trigger = {
+			has_country_flag = inner_castanor_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = inner_castanor_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = inner_castanor_region }
+	}
+	option = {
+		name = utm.123.f
+		trigger = {
+			has_country_flag = south_castanor_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = south_castanor_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = south_castanor_region }
+	}
+	option = {
+		name = utm.123.g
+		trigger = {
+			has_country_flag = west_castanor_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = west_castanor_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = west_castanor_region }
+	}
+	option = {
+		name = utm.123.h
+		trigger = {
+			has_country_flag = olavlund_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = olavlund_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = olavlund_region }
+	}
+	option = {
+		name = utm.123.i
+		trigger = {
+			has_country_flag = alenic_reach_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = alenic_reach_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = alenic_reach_region }
+	}
+	option = {
+		name = utm.123.j
+		trigger = {
+			has_country_flag = east_deepwoods_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = east_deepwoods_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = east_deepwoods_region }
+	}
+	option = {
+		name = utm.123.k
+		trigger = {
+			has_country_flag = west_deepwoods_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = west_deepwoods_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = west_deepwoods_region }
+	}
+	option = {
+		name = utm.123.l
+		trigger = {
+			has_country_flag = ourdia_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = ourdia_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = ourdia_region }
+	}
+	option = {
+		name = utm.123.m
+		trigger = {
+			has_country_flag = bahar_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = bahar_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = bahar_region }
+	}
+	option = {
+		name = utm.123.n
+		trigger = {
+			has_country_flag = harpy_hills_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = harpy_hills_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = harpy_hills_region }
+	}
+	option = {
+		name = utm.123.o
+		trigger = {
+			has_country_flag = far_bulwar_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = far_bulwar_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = far_bulwar_region }
+	}
+	option = {
+		name = utm.123.p
+		trigger = {
+			has_country_flag = far_salahad_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = far_salahad_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = far_salahad_region }
+	}
+	option = {
+		name = utm.123.q
+		trigger = {
+			has_country_flag = rakhadesh_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = rakhadesh_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = rakhadesh_region }
+	}
+	option = {
+		name = utm.123.r
+		trigger = {
+			has_country_flag = shamakhad_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = shamakhad_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = shamakhad_region }
+	}
+	option = {
+		name = utm.123.s
+		trigger = {
+			has_country_flag = demon_hills_region_mandate_owns
+			not = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = demon_hills_region
+					value = 5
+				}
+			}
+		}
+		utm_give_up_mandate = {region = demon_hills_region }
+	}
+	option = {
+		name = utm.123.t
+		hidden_effect = {
+			change_variable = {
+				which = AmldActiveMandates
+				value = 1
+			}
+		}
+	}
+	after = {
+		hidden_effect  = {
+			subtract_variable = {
+				which = AmldActiveMandates
+				value = 1
+			}
+		}
+	}
+}

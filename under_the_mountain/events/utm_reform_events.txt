@@ -1,0 +1,941 @@
+# GENERE par docs/generer_reformes.py : repris du mod Hold of Amldihr, renomme en utm_ (amld.N -> utm.(100+N))
+namespace = utm
+
+country_event = {
+	id = utm.102
+	title = "utm.102.tl"
+	desc = "utm.102.ds"
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm.102.a
+		trigger = { ruler_has_personality = just_personality not = { has_country_flag = utm_recorded_just }}
+		set_country_flag = utm_recorded_just
+	}
+	option = {
+		name = utm.102.b
+		trigger = { ruler_has_personality = righteous_personality not = { has_country_flag = utm_recorded_righteous }}
+		set_country_flag = utm_recorded_righteous
+	}
+	option = {
+		name = utm.102.c
+		trigger = { ruler_has_personality = kind_hearted_personality not = { has_country_flag = utm_recorded_kind_hearted }}
+		set_country_flag = utm_recorded_kind_hearted
+	}
+	option = {
+		name = utm.102.d
+		trigger = { ruler_has_personality = free_thinker_personality not = { has_country_flag = utm_recorded_free_thinker }}
+		set_country_flag = utm_recorded_free_thinker
+	}
+	option = {
+		name = utm.102.e
+		trigger = { ruler_has_personality = well_connected_personality not = { has_country_flag = utm_recorded_well_connected }}
+		set_country_flag = utm_recorded_well_connected
+	}
+	option = {
+		name = utm.102.f
+		trigger = { ruler_has_personality = calm_personality not = { has_country_flag = utm_recorded_calm }}
+		set_country_flag = utm_recorded_calm
+	}
+	option = {
+		name = utm.102.g
+		trigger = { ruler_has_personality = careful_personality not = { has_country_flag = utm_recorded_careful }}
+		set_country_flag = utm_recorded_careful
+	}
+	option = {
+		name = utm.102.h
+		trigger = { ruler_has_personality = secretive_personality not = { has_country_flag = utm_recorded_secretive }}
+		set_country_flag = utm_recorded_secretive
+	}
+	option = {
+		name = utm.102.i
+		trigger = { ruler_has_personality = intricate_web_weaver_personality not = { has_country_flag = utm_recorded_intricate_web_weaver }}
+		set_country_flag = utm_recorded_intricate_web_weaver
+	}
+	option = {
+		name = utm.102.j
+		trigger = { ruler_has_personality = well_advised_personality not = { has_country_flag = utm_recorded_well_advised }}
+		set_country_flag = utm_recorded_well_advised
+	}
+	option = {
+		name = utm.102.k
+		trigger = { ruler_has_personality = benevolent_personality not = { has_country_flag = utm_recorded_benevolent }}
+		set_country_flag = utm_recorded_benevolent
+	}
+	option = {
+		name = utm.102.l
+		trigger = { ruler_has_personality = zealot_personality not = { has_country_flag = utm_recorded_zealot }}
+		set_country_flag = utm_recorded_zealot
+	}
+	option = {
+		name = utm.102.m
+		trigger = { ruler_has_personality = pious_personality not = { has_country_flag = utm_recorded_pious }}
+		set_country_flag = utm_recorded_pious
+	}
+	option = {
+		name = utm.102.n
+		trigger = { ruler_has_personality = lawgiver_personality not = { has_country_flag = utm_recorded_lawgiver }}
+		set_country_flag = utm_recorded_lawgiver
+	}
+	option = {
+		name = utm.102.o
+		trigger = { ruler_has_personality = midas_touched_personality not = { has_country_flag = utm_recorded_midas_touched }}
+		set_country_flag = utm_recorded_midas_touched
+	}
+	option = {
+		name = utm.102.p
+		trigger = { ruler_has_personality = incorruptible_personality not = { has_country_flag = utm_recorded_incorruptible }}
+		set_country_flag = utm_recorded_incorruptible
+	}
+	option = {
+		name = utm.102.q
+		trigger = { ruler_has_personality = architectural_visionary_personality not = { has_country_flag = utm_recorded_architectural_visionary }}
+		set_country_flag = utm_recorded_architectural_visionary
+	}
+	option = {
+		name = utm.102.r
+		trigger = { ruler_has_personality = scholar_personality not = { has_country_flag = utm_recorded_scholar }}
+		set_country_flag = utm_recorded_scholar
+	}
+	option = {
+		name = utm.102.s
+		trigger = { ruler_has_personality = entrepreneur_personality not = { has_country_flag = utm_recorded_entrepreneur }}
+		set_country_flag = utm_recorded_entrepreneur
+	}
+	option = {
+		name = utm.102.t
+		trigger = { ruler_has_personality = industrious_personality not = { has_country_flag = utm_recorded_industrious }}
+		set_country_flag = utm_recorded_industrious
+	}
+	option = {
+		name = utm.102.u
+		trigger = { ruler_has_personality = expansionist_personality not = { has_country_flag = utm_recorded_expansionist }}
+		set_country_flag = utm_recorded_expansionist
+	}
+	option = {
+		name = utm.102.v
+		trigger = { ruler_has_personality = charismatic_negotiator_personality not = { has_country_flag = utm_recorded_charismatic_negotiator }}
+		set_country_flag = utm_recorded_charismatic_negotiator
+	}
+	option = {
+		name = utm.102.w
+		trigger = { ruler_has_personality = silver_tongue_personality not = { has_country_flag = utm_recorded_silver_tongue }}
+		set_country_flag = utm_recorded_silver_tongue
+	}
+	option = {
+		name = utm.102.x
+		trigger = { ruler_has_personality = conqueror_personality not = { has_country_flag = utm_recorded_conqueror }}
+		set_country_flag = utm_recorded_conqueror
+	}
+	option = {
+		name = utm.102.y
+		trigger = { ruler_has_personality = tactical_genius_personality not = { has_country_flag = utm_recorded_tactical_genius }}
+		set_country_flag = utm_recorded_tactical_genius
+	}
+	option = {
+		name = utm.102.z
+		trigger = { ruler_has_personality = bold_fighter_personality not = { has_country_flag = utm_recorded_bold_fighter }}
+		set_country_flag = utm_recorded_bold_fighter
+	}
+	option = {
+		name = utm.102.aa
+		trigger = { ruler_has_personality = strict_personality not = { has_country_flag = utm_recorded_strict }}
+		set_country_flag = utm_recorded_strict
+	}
+	option = {
+		name = utm.102.bb
+		trigger = { ruler_has_personality = inspiring_leader_personality not = { has_country_flag = utm_recorded_inspiring_leader }}
+		set_country_flag = utm_recorded_inspiring_leader
+	}
+	option = {
+		name = utm.102.cc
+		trigger = { ruler_has_personality = martial_educator_personality not = { has_country_flag = utm_recorded_martial_educator }}
+		set_country_flag = utm_recorded_martial_educator
+	}
+	option = {
+		name = utm.102.dd
+		trigger = { ruler_has_personality = navigator_personality not = { has_country_flag = utm_recorded_navigator }}
+		set_country_flag = utm_recorded_navigator
+	}
+	option = {
+		name = utm.102.ee
+		trigger = { ruler_has_personality = fierce_negotiator_personality not = { has_country_flag = utm_recorded_fierce_negotiator }}
+		set_country_flag = utm_recorded_fierce_negotiator
+	}
+	option = {
+		name = utm.102.ff
+		trigger = { ruler_has_personality = reformist_personality not = { has_country_flag = utm_recorded_reformist }}
+		set_country_flag = utm_recorded_reformist
+	}
+	option = {
+		name = utm.102.gg
+		trigger = { ruler_has_personality = patron_of_arts_personality not = { has_country_flag = utm_recorded_patron_of_arts }}
+		set_country_flag = utm_recorded_patron_of_arts
+	}
+	option = {
+		name = utm.102.hh
+		trigger = { ruler_has_personality = humane_personality not = { has_country_flag = utm_recorded_humane }}
+		set_country_flag = utm_recorded_humane
+	}
+	option = {
+		name = utm.102.ii
+		trigger = { ruler_has_personality = renowned_adventurer_personality not = { has_country_flag = utm_recorded_renowned_adventurer }}
+		set_country_flag = utm_recorded_renowned_adventurer
+	}
+	option = {
+		name = utm.102.jj
+	}
+	after = {country_event = { id = utm.103 }}
+}
+
+country_event = {
+	id = utm.103
+	title = "utm.103.tl"
+	desc = "utm.103.ds"
+	picture = GOOD_WITH_MONARCH_eventPicture
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			remove_country_modifier = utm_ancestor_just
+			remove_country_modifier = utm_ancestor_righteous
+			remove_country_modifier = utm_ancestor_kind_hearted
+			remove_country_modifier = utm_ancestor_free_thinker
+			remove_country_modifier = utm_ancestor_well_connected
+			remove_country_modifier = utm_ancestor_calm
+			remove_country_modifier = utm_ancestor_careful
+			remove_country_modifier = utm_ancestor_secretive
+			remove_country_modifier = utm_ancestor_intricate_web_weaver
+			remove_country_modifier = utm_ancestor_well_advised
+			remove_country_modifier = utm_ancestor_benevolent
+			remove_country_modifier = utm_ancestor_zealot
+			remove_country_modifier = utm_ancestor_pious
+			remove_country_modifier = utm_ancestor_lawgiver
+			remove_country_modifier = utm_ancestor_midas_touched
+			remove_country_modifier = utm_ancestor_incorruptible
+			remove_country_modifier = utm_ancestor_architectural_visionary
+			remove_country_modifier = utm_ancestor_scholar
+			remove_country_modifier = utm_ancestor_entrepreneur
+			remove_country_modifier = utm_ancestor_industrious
+			remove_country_modifier = utm_ancestor_expansionist
+			remove_country_modifier = utm_ancestor_charismatic_negotiator
+			remove_country_modifier = utm_ancestor_silver_tongue
+			remove_country_modifier = utm_ancestor_conqueror
+			remove_country_modifier = utm_ancestor_tactical_genius
+			remove_country_modifier = utm_ancestor_bold_fighter
+			remove_country_modifier = utm_ancestor_strict
+			remove_country_modifier = utm_ancestor_inspiring_leader
+			remove_country_modifier = utm_ancestor_martial_educator
+			remove_country_modifier = utm_ancestor_navigator
+			remove_country_modifier = utm_ancestor_fierce_negotiator
+			remove_country_modifier = utm_ancestor_reformist
+			remove_country_modifier = utm_ancestor_patron_of_arts
+			remove_country_modifier = utm_ancestor_humane
+		}
+	}
+	option = {
+		name = utm.103.a
+		trigger = { has_country_flag = utm_recorded_just}
+		add_country_modifier = {
+			name = utm_ancestor_just
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.b
+		trigger = { has_country_flag = utm_recorded_righteous }
+		add_country_modifier = {
+			name = utm_ancestor_righteous
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.c
+		trigger = { has_country_flag = utm_recorded_kind_hearted }
+		add_country_modifier = {
+			name = utm_ancestor_kind_hearted
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.d
+		trigger = { has_country_flag = utm_recorded_free_thinker }
+		add_country_modifier = {
+			name = utm_ancestor_free_thinker
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.e
+		trigger = { has_country_flag = utm_recorded_well_connected }
+		add_country_modifier = {
+			name = utm_ancestor_well_connected
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.f
+		trigger = {has_country_flag = utm_recorded_calm }
+		add_country_modifier = {
+			name = utm_ancestor_calm
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.g
+		trigger = {has_country_flag = utm_recorded_well_advised }
+		add_country_modifier = {
+			name = utm_ancestor_well_advised 
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.h
+		trigger = {has_country_flag = utm_recorded_zealot }
+		add_country_modifier = {
+			name = utm_ancestor_zealot
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.i
+		trigger = { has_country_flag = utm_recorded_pious }
+		add_country_modifier = {
+			name = utm_ancestor_pious
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.j
+		trigger = { has_country_flag = utm_recorded_lawgiver }
+		add_country_modifier = {
+			name = utm_ancestor_lawgiver
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.k
+		trigger = { has_country_flag = utm_recorded_midas_touched }
+		add_country_modifier = {
+			name = utm_ancestor_midas_touched
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.l
+		trigger = { has_country_flag = utm_recorded_incorruptible }
+		add_country_modifier = {
+			name = utm_ancestor_incorruptible
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.m
+		trigger = { has_country_flag = utm_recorded_architectural_visionary }
+		add_country_modifier = {
+			name = utm_ancestor_architectural_visionary
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.n
+		trigger = { has_country_flag = utm_recorded_scholar }
+		add_country_modifier = {
+			name = utm_ancestor_scholar 
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.o
+		trigger = { has_country_flag = utm_recorded_industrious }
+		add_country_modifier = {
+			name = utm_ancestor_industrious
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.p
+		trigger = {has_country_flag = utm_recorded_reformist }
+		add_country_modifier = {
+			name = utm_ancestor_reformist
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.q
+		trigger = { has_country_flag = utm_recorded_patron_of_arts }
+		add_country_modifier = {
+			name = utm_ancestor_patron_of_arts
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.103.r
+	}
+	after = {
+	   country_event = { id = utm.104 }
+	}
+}
+
+country_event = {
+	id = utm.104
+	title = "utm.104.tl"
+	desc = "utm.104.ds"
+	picture = DIPLOMAT_INTERROGATION_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm.104.a
+		trigger = { has_country_flag = utm_recorded_careful}
+		add_country_modifier = {
+			name = utm_ancestor_careful
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.104.b
+		trigger = { has_country_flag = utm_recorded_secretive }
+		add_country_modifier = {
+			name = utm_ancestor_secretive
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.104.c
+		trigger = { has_country_flag = utm_recorded_intricate_web_weaver }
+		add_country_modifier = {
+			name = utm_ancestor_intricate_web_weaver
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.104.d
+		trigger = { has_country_flag = utm_recorded_benevolent }
+		add_country_modifier = {
+			name = utm_ancestor_benevolent
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.104.e
+		trigger = { has_country_flag = utm_recorded_entrepreneur }
+		add_country_modifier = {
+			name = utm_ancestor_entrepreneur
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.104.f
+		trigger = { has_country_flag = utm_recorded_expansionist }
+		add_country_modifier = {
+			name = utm_ancestor_expansionist
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.104.g
+		trigger = { has_country_flag = utm_recorded_charismatic_negotiator }
+		add_country_modifier = {
+			name = utm_ancestor_charismatic_negotiator
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.104.h
+		trigger = {has_country_flag = utm_recorded_silver_tongue }
+		add_country_modifier = {
+			name = utm_ancestor_silver_tongue
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.104.i
+		trigger = {has_country_flag = utm_recorded_conqueror }
+		add_country_modifier = {
+			name = utm_ancestor_conqueror
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.104.j
+		trigger = {has_country_flag = utm_recorded_humane }
+		add_country_modifier = {
+			name = utm_ancestor_humane
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.104.k
+	}
+	after = {
+	   country_event = { id = utm.105 }
+	}
+}
+
+country_event = {
+	id = utm.105
+	title = "utm.105.tl"
+	desc = "utm.105.ds"
+	picture = LAND_MILITARY_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm.105.a
+		trigger = { has_country_flag = utm_recorded_tactical_genius}
+		add_country_modifier = {
+			name = utm_ancestor_tactical_genius
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.105.b
+		trigger = { has_country_flag = utm_recorded_bold_fighter }
+		add_country_modifier = {
+			name = utm_ancestor_bold_fighter
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.105.c
+		trigger = { has_country_flag = utm_recorded_strict}
+		add_country_modifier = {
+			name = utm_ancestor_strict
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.105.d
+		trigger = { has_country_flag = utm_recorded_inspiring_leader }
+		add_country_modifier = {
+			name = utm_ancestor_inspiring_leader
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.105.e
+		trigger = { has_country_flag = utm_recorded_martial_educator }
+		add_country_modifier = {
+			name = utm_ancestor_martial_educator
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.105.f
+		trigger = { has_country_flag = utm_recorded_navigator }
+		add_country_modifier = {
+			name = utm_ancestor_navigator
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.105.g
+		trigger = {has_country_flag = utm_recorded_fierce_negotiator }
+		add_country_modifier = {
+			name = utm_ancestor_fierce_negotiator
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.105.h
+		trigger = {has_country_flag = utm_recorded_renowned_adventurer }
+		add_country_modifier = {
+			name = utm_ancestor_renowned_adventurer
+			duration = -1
+			hidden = yes
+		}
+	}
+	option = {
+		name = utm.105.i
+	}
+}
+
+country_event = {
+	id = utm.106
+	title = "utm.106.tl"
+	desc = "utm.106.ds"
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = utm.106.a
+		if = {
+			limit = {
+				not = {ruler_has_personality = babbling_buffoon_personality }
+				not = {ruler_has_personality = embezzler_personality }
+				not = {ruler_has_personality = infertile_personality }
+				not = {ruler_has_personality = drunkard_personality }
+				not = {ruler_has_personality = sinner_personality }
+				not = {ruler_has_personality = greedy_personality }
+				not = {ruler_has_personality = cruel_personality }
+				not = {ruler_has_personality = naive_personality }
+				not = {ruler_has_personality = craven_personality }
+				not = {ruler_has_personality = loose_lips_personality }
+				not = {ruler_has_personality = obsessive_perfectionist_personality }
+				not = {ruler_has_personality = malevolent_personality }
+				not = {ruler_has_personality = petty_personality }
+			}
+			add_country_modifier = {
+				name = utm_paragon
+				duration = 7300
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					or = {
+						ruler_has_personality = babbling_buffoon_personality
+						ruler_has_personality = embezzler_personality
+						ruler_has_personality = infertile_personality
+						ruler_has_personality = drunkard_personality
+						ruler_has_personality = sinner_personality
+						ruler_has_personality = greedy_personality
+						ruler_has_personality = cruel_personality
+						ruler_has_personality = naive_personality
+						ruler_has_personality = craven_personality
+						ruler_has_personality = loose_lips_personality
+						ruler_has_personality = obsessive_perfectionist_personality
+						ruler_has_personality = malevolent_personality
+						ruler_has_personality = petty_personality
+					}
+				}
+				custom_tooltip = utm_remove_negative_trait_tt
+				hidden_effect = {
+					random_list = {
+						1 = {
+							trigger = { ruler_has_personality = babbling_buffoon_personality }
+							remove_ruler_personality = babbling_buffoon_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = embezzler_personality }
+							remove_ruler_personality = embezzler_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = infertile_personality }
+							remove_ruler_personality = infertile_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = drunkard_personality }
+							remove_ruler_personality = drunkard_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = sinner_personality }
+							remove_ruler_personality = sinner_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = greedy_personality }
+							remove_ruler_personality = greedy_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = cruel_personality }
+							remove_ruler_personality = cruel_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = naive_personality }
+							remove_ruler_personality = naive_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = craven_personality }
+							remove_ruler_personality = craven_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = loose_lips_personality }
+							remove_ruler_personality = loose_lips_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = obsessive_perfectionist_personality }
+							remove_ruler_personality = obsessive_perfectionist_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = malevolent_personality}
+							remove_ruler_personality = malevolent_personality
+						}
+						1 = {
+							trigger = { ruler_has_personality = petty_personality }
+							remove_ruler_personality = petty_personality
+						}
+					}
+				}
+				random_list = {
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_righteous
+							not = { ruler_has_personality = righteous_personality }
+						}
+						add_ruler_personality = righteous_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_just 
+							not = { ruler_has_personality = just_personality }
+						}
+						add_ruler_personality = just_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_kind_hearted
+							not = { ruler_has_personality = kind_hearted_personality }
+						}
+						add_ruler_personality = kind_hearted_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_free_thinker
+							not = { ruler_has_personality = free_thinker_personality }
+						}
+						add_ruler_personality = free_thinker_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_well_connected
+							not = { ruler_has_personality = well_connected_personality }
+						}
+						add_ruler_personality = well_connected_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_calm
+							not = { ruler_has_personality = calm_personality }
+						}
+						add_ruler_personality = calm_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_careful
+							not = { ruler_has_personality = careful_personality }
+						}
+						add_ruler_personality = careful_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_secretive
+							not = { ruler_has_personality = secretive_personality }
+						}
+						add_ruler_personality = secretive_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_intricate_web_weaver
+							not = { ruler_has_personality = intricate_web_weaver_personality }
+						}
+						add_ruler_personality = intricate_web_weaver_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_well_advised
+							not = { ruler_has_personality = well_advised_personality }
+						}
+						add_ruler_personality = well_advised_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_well_advised
+							not = { ruler_has_personality = well_advised_personality }
+						}
+						add_ruler_personality = well_advised_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_benevolent
+							not = { ruler_has_personality = benevolent_personality }
+						}
+						add_ruler_personality = benevolent_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_zealot
+							not = { ruler_has_personality = zealot_personality }
+						}
+						add_ruler_personality = zealot_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_pious
+							not = { ruler_has_personality = pious_personality }
+						}
+						add_ruler_personality = pious_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_lawgiver
+							not = { ruler_has_personality = lawgiver_personality }
+						}
+						add_ruler_personality = lawgiver_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_midas_touched 
+							not = { ruler_has_personality = midas_touched_personality }
+						}
+						add_ruler_personality = midas_touched_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_incorruptible
+							not = { ruler_has_personality = incorruptible_personality }
+						}
+						add_ruler_personality = incorruptible_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_architectural_visionary
+							not = { ruler_has_personality = architectural_visionary_personality }
+						}
+						add_ruler_personality = architectural_visionary_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_scholar
+							not = { ruler_has_personality = scholar_personality }
+						}
+						add_ruler_personality = scholar_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_entrepreneur
+							not = { ruler_has_personality = just_personality }
+						}
+						add_ruler_personality = entrepreneur_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_industrious
+							not = { ruler_has_personality = industrious_personality }
+						}
+						add_ruler_personality = industrious_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_expansionist 
+							not = { ruler_has_personality = expansionist_personality }
+						}
+						add_ruler_personality = expansionist_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_charismatic_negotiator
+							not = { ruler_has_personality = charismatic_negotiator_personality }
+						}
+						add_ruler_personality = charismatic_negotiator_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_silver_tongue
+							not = { ruler_has_personality = silver_tongue_personality }
+						}
+						add_ruler_personality = silver_tongue_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_conqueror
+							not = { ruler_has_personality = conqueror_personality }
+						}
+						add_ruler_personality = conqueror_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_tactical_genius
+							not = { ruler_has_personality = tactical_genius_personality }
+						}
+						add_ruler_personality = tactical_genius_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_bold_fighter
+							not = { ruler_has_personality = bold_fighter_personality }
+						}
+						add_ruler_personality = bold_fighter_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_strict
+							not = { ruler_has_personality = strict_personality }
+						}
+						add_ruler_personality = strict_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_inspiring_leader
+							not = { ruler_has_personality = inspiring_leader_personality }
+						}
+						add_ruler_personality = inspiring_leader_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_martial_educator
+							not = { ruler_has_personality = martial_educator_personality }
+						}
+						add_ruler_personality = martial_educator_personality
+						
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_navigator
+							not = { ruler_has_personality = navigator_personality }
+						}
+						add_ruler_personality = navigator_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_fierce_negotiator
+							not = { ruler_has_personality = fierce_negotiator_personality }
+						}
+						add_ruler_personality = fierce_negotiator_personality
+					}
+					1 = {
+						trigger = { 
+							has_country_flag = utm_recorded_reformist
+							not = { ruler_has_personality = reformist_personality }
+						}
+						add_ruler_personality = reformist_personality
+					}
+					1 = {
+						trigger = {
+							has_country_flag = utm_recorded_patron_of_arts
+							not = { ruler_has_personality = patron_of_arts_personality }
+						}
+						add_ruler_personality = patron_of_arts_personality
+					}
+					1 = {
+						trigger = {
+							has_country_flag = utm_recorded_renowned_adventurer
+							not = { ruler_has_personality = renowned_adventurer_personality }
+						}
+						add_ruler_personality = renowned_adventurer_personality
+					}
+				}
+			}
+		}
+	}
+}

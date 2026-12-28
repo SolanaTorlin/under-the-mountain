@@ -1,0 +1,37 @@
+# Nain sous la Montagne, phase 4 : location d'une flotte a Ovdal Tungr (genere par docs/generer_ovdal.py)
+country_decisions = {
+	utm_hire_ovdal_fleet = {
+		major = yes
+		potential = {
+			has_country_flag = utm_under_mountain
+			NOT = { tag = F23 }
+		}
+		allow = {
+			526 = {
+				has_port = yes
+				units_in_province = ROOT
+			}
+			# Ovdal Tungr appartient a F23 (acces militaire, pas de guerre) ou a nous / un de nos sujets (hold restaure)
+			OR = {
+				526 = { country_or_subject_holds = ROOT }
+				AND = {
+					526 = { owned_by = F23 }
+					NOT = { war_with = F23 }
+					F23 = { gives_military_access_to = ROOT }
+				}
+			}
+			NOT = { has_country_flag = utm_ovdal_contract }
+			if = {
+				limit = { has_country_flag = utm_ovdal_tungr_bound }
+				years_of_income = 0.25
+			}
+			else = {
+				years_of_income = 0.5
+			}
+		}
+		effect = {
+			country_event = { id = utm.10 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

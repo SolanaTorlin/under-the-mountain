@@ -1,0 +1,66 @@
+# GENERE par docs/generer_desastre.py : The Broken Oaths
+country_decisions = {
+	utm_renew_the_oaths = {
+		major = yes
+		potential = { has_disaster = utm_broken_oaths NOT = { has_country_flag = utm_oaths_settled } NOT = { has_country_flag = utm_war_on_holds } }
+		allow = {
+			stability = 0
+			adm_power = 100
+			if = { limit = { has_country_flag = utm_oath_anvil } years_of_income = 1.0 }
+			else = { years_of_income = 0.5 }
+			if = { limit = { has_country_flag = utm_oath_anvil } custom_trigger_tooltip = { tooltip = utm_time_heals_tt had_country_flag = { flag = utm_crisis_began days = 1825 } } }
+			else = { custom_trigger_tooltip = { tooltip = utm_time_heals_tt had_country_flag = { flag = utm_crisis_began days = 730 } } }
+		}
+		effect = {
+			add_adm_power = -100
+			if = { limit = { has_country_flag = utm_oath_anvil } add_years_of_income = -1.0 }
+			else = { add_years_of_income = -0.5 }
+			set_country_flag = utm_oaths_settled
+			set_country_flag = utm_oaths_renewed
+			custom_tooltip = utm_renew_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+	utm_break_the_gates = {
+		major = yes
+		potential = { has_disaster = utm_broken_oaths NOT = { has_country_flag = utm_oaths_settled } NOT = { has_country_flag = utm_war_on_holds } }
+		allow = { is_at_war = no }
+		effect = {
+			set_country_flag = utm_war_on_holds
+			add_estate_loyalty = { estate = utm_estate_holds loyalty = -30 }
+			if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = 15 } }
+			custom_tooltip = utm_break_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = { has_province_modifier = utm_closed_gates }
+					if = {
+						limit = { owner = { has_country_flag = utm_oath_anvil } }
+						spawn_rebels = { type = utm_holds_rebels size = 2 }
+					}
+					else = { spawn_rebels = { type = utm_holds_rebels size = 1 } }
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	utm_judgement_of_the_amlharaz = {
+		major = yes
+		potential = { has_disaster = utm_broken_oaths NOT = { has_country_flag = utm_oaths_settled } NOT = { has_country_flag = utm_war_on_holds } has_country_flag = utm_amlharaz_leader }
+		allow = {
+			dip_power = 50
+			if = { limit = { has_country_flag = utm_oath_anvil } custom_trigger_tooltip = { tooltip = utm_judge_75_tt check_variable = { which = utm_high_king_authority value = 75 } } }
+			else = { custom_trigger_tooltip = { tooltip = utm_judge_50_tt check_variable = { which = utm_high_king_authority value = 50 } } }
+		}
+		effect = {
+			add_dip_power = -50
+			hidden_effect = {
+				if = { limit = { has_country_flag = utm_oath_anvil } change_variable = { which = utm_high_king_authority value = -75 } }
+				else = { change_variable = { which = utm_high_king_authority value = -50 } }
+			}
+			set_country_flag = utm_oaths_settled
+			set_country_flag = utm_oaths_judged
+			custom_tooltip = utm_judge_effect_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

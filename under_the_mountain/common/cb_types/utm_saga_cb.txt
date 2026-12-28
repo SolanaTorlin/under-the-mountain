@@ -1,0 +1,12 @@
+# GENERE par docs/generer_saga_griffon.py : saga The Griffon and the Hammer
+utm_cb_saga_reclaim = {
+	valid_for_subject = no
+	months = 120
+	prerequisites_self = {
+		has_country_flag = utm_under_mountain
+	}
+	prerequisites = {
+		FROM = { OR = { owns = 817 owns = 4097 } }
+	}
+	war_goal = take_claim
+}

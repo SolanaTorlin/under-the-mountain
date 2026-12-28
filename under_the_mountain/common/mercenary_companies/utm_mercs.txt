@@ -1,0 +1,91 @@
+# GENERE par docs/generer_restauration.py : compagnies debloquees par la restauration des holds
+
+merc_utm_lords_of_platinum = {
+	home_province = 2868
+	regiments_per_development = 0.04
+	sprites = { group_dwarves_sprite_pack }
+	cavalry_weight = 0
+	cavalry_cap = 0
+	artillery_weight = 0
+	cost_modifier = 1.0
+	modifier = { shock_damage_received = -0.1 }
+	trigger = {
+		has_unlocked_merc_company = { merc_company = merc_utm_lords_of_platinum }
+	}
+}
+
+merc_utm_ramsteel_company = {
+	home_province = 4147
+	regiments_per_development = 0.02
+	sprites = { group_dwarves_sprite_pack }
+	cavalry_weight = 1
+	modifier = {
+		cavalry_power = 0.15
+		cav_to_inf_ratio = 1
+		movement_speed = 0.1
+	}
+	trigger = {
+		has_unlocked_merc_company = { merc_company = merc_utm_ramsteel_company }
+		4147 = { country_or_subject_holds = ROOT }
+	}
+}
+
+merc_utm_escann_free_company = {
+	home_province = 2863
+	regiments_per_development = 0.04
+	cavalry_weight = 0.2
+	cavalry_cap = 4
+	modifier = { infantry_power = 0.05 }
+	trigger = {
+		has_unlocked_merc_company = { merc_company = merc_utm_escann_free_company }
+		2863 = { country_or_subject_holds = ROOT }
+	}
+}
+
+merc_utm_bulwari_free_company = {
+	home_province = 4124
+	regiments_per_development = 0.04
+	cavalry_weight = 0.2
+	cavalry_cap = 4
+	modifier = { shock_damage = 0.10 }
+	trigger = {
+		has_unlocked_merc_company = { merc_company = merc_utm_bulwari_free_company }
+		4124 = { country_or_subject_holds = ROOT }
+	}
+}
+
+merc_utm_griffon_knight = {
+	home_province = 895
+	regiments_per_development = 0.015
+	cavalry_weight = 1.0
+	artillery_weight = 0
+	sprites = { easterngfx_sprite_pack }
+	modifier = {
+		cav_to_inf_ratio = 1.0
+		cavalry_power = 0.25
+		movement_speed = 0.2
+		prestige_from_land = 1
+	}
+	trigger = {
+		has_unlocked_merc_company = { merc_company = merc_utm_griffon_knight }
+		895 = { country_or_subject_holds = ROOT }
+	}
+}
+
+merc_utm_kanzad_cannons = {
+	home_province = 4247
+	regiments_per_development = 0.025
+	cavalry_weight = 0
+	artillery_weight = 1
+	cavalry_cap = 0
+	sprites = { group_dwarves_sprite_pack }
+	modifier = {
+		siege_ability = 0.25
+		artillery_levels_available_vs_fort = 3
+		fire_damage = 0.10
+	}
+	trigger = {
+		has_unlocked_merc_company = { merc_company = merc_utm_kanzad_cannons }
+		4247 = { country_or_subject_holds = ROOT }
+	}
+}

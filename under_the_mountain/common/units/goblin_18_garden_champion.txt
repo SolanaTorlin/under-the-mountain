@@ -1,0 +1,23 @@
+# Griffon Lancers
+# Simply more firepower than chambered demi cannon
+
+type = artillery
+unit_type = tech_goblin
+
+maneuver = 2
+offensive_morale = 1
+defensive_morale = 1
+offensive_fire = 3
+defensive_fire = 2
+offensive_shock = 1
+defensive_shock = 2
+
+trigger = {
+	NOT = {
+	religion = infernal_court
+	}
+	OR = {
+	tag = B43
+	was_tag = B43
+	}
+}

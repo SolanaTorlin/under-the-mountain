@@ -1,0 +1,32 @@
+# GENERE par docs/generer_desastre.py : The Broken Oaths
+
+# Le desastre est force : l'age des couronnes absolues, ou l'Autorite absolue reclamee sur l'Amlharaz
+utm_oaths_forced = {
+	OR = {
+		has_country_flag = utm_absolute_claim
+		AND = {
+			ai = no
+			OR = { is_year = 1600 is_absolutism_active = yes }
+		}
+	}
+}
+
+# Les holds ont de quoi se plaindre
+utm_oaths_tension = {
+	OR = {
+		utm_oaths_forced = yes
+		AND = {
+			is_year = 1520
+			OR = {
+				check_variable = { which = utm_holds_neglect value = 1 }
+				check_variable = { which = utm_holds_griefs value = 2 }
+			}
+		}
+	}
+}
+
+# Royaume prepare : ni delaissement, ni griefs qui pesent
+utm_oaths_prepared = {
+	NOT = { check_variable = { which = utm_holds_neglect value = 1 } }
+	NOT = { check_variable = { which = utm_holds_griefs value = 2 } }
+}

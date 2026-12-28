@@ -1,0 +1,60 @@
+# GENERE par docs/generer_desastre.py : The Broken Oaths
+
+utm_broken_oaths = {
+	potential = {
+		has_estate = utm_estate_holds
+		has_country_flag = utm_oath_sworn
+		NOT = { has_country_flag = utm_oaths_resolved }
+		OR = { is_year = 1520 has_country_flag = utm_absolute_claim }
+	}
+	can_start = {
+		has_any_disaster = no
+		OR = { num_of_owned_provinces_with = { value = 1 utm_is_living_hall = yes } any_subject_country = { OR = { is_subject_of_type = utm_amlharaz_independent_hold is_subject_of_type = utm_amlharaz_loyal_hold is_subject_of_type = utm_dwarven_vassal } } }
+		custom_trigger_tooltip = { tooltip = utm_oaths_tension_tt utm_oaths_tension = yes }
+	}
+	can_stop = {
+		OR = {
+			has_any_disaster = yes
+			custom_trigger_tooltip = { tooltip = utm_oaths_no_tension_tt NOT = { utm_oaths_tension = yes } }
+		}
+	}
+	down_progress = {
+		factor = 1
+	}
+	progress = {
+		modifier = { factor = 100 utm_oaths_forced = yes }
+		modifier = { factor = 0.25 NOT = { has_country_flag = utm_oath_throne } check_variable = { which = utm_holds_neglect value = 1 } NOT = { check_variable = { which = utm_holds_neglect value = 2 } } }
+		modifier = { factor = 0.167 has_country_flag = utm_oath_throne check_variable = { which = utm_holds_neglect value = 1 } NOT = { check_variable = { which = utm_holds_neglect value = 2 } } }
+		modifier = { factor = 0.4 NOT = { has_country_flag = utm_oath_throne } check_variable = { which = utm_holds_neglect value = 2 } NOT = { check_variable = { which = utm_holds_neglect value = 3 } } }
+		modifier = { factor = 0.267 has_country_flag = utm_oath_throne check_variable = { which = utm_holds_neglect value = 2 } NOT = { check_variable = { which = utm_holds_neglect value = 3 } } }
+		modifier = { factor = 0.6 NOT = { has_country_flag = utm_oath_throne } check_variable = { which = utm_holds_neglect value = 3 } }
+		modifier = { factor = 0.4 has_country_flag = utm_oath_throne check_variable = { which = utm_holds_neglect value = 3 } }
+		modifier = { factor = 0.10 check_variable = { which = utm_holds_griefs value = 2 } }
+		modifier = { factor = 0.05 check_variable = { which = utm_holds_griefs value = 4 } }
+	}
+	can_end = {
+		OR = {
+			custom_trigger_tooltip = { tooltip = utm_oaths_settled_tt has_country_flag = utm_oaths_settled }
+			AND = {
+				custom_trigger_tooltip = { tooltip = utm_war_on_holds_tt had_country_flag = { flag = utm_war_on_holds days = 180 } }
+				NOT = { num_of_rebel_controlled_provinces = 1 }
+				NOT = { num_of_rebel_armies = 1 }
+			}
+		}
+	}
+	modifier = {
+		stability_cost_modifier = 0.25
+	}
+	on_start = utm_oath.30
+	on_end = utm_oath.39
+	on_monthly = {
+		events = { utm_oath.35 }
+		random_events = {
+			3000 = 0
+			100 = utm_oath.31
+			100 = utm_oath.32
+			100 = utm_oath.33
+			100 = utm_oath.34
+		}
+	}
+}

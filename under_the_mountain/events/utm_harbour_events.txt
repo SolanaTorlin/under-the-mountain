@@ -1,0 +1,261 @@
+# GENERE par docs/generer_saga_harbour.py : saga The Copper Harbour (Ovdal Tungr devient notre Fleet Harbour)
+namespace = utm_harbour
+
+# Horloge : cachée, chaque mois, joueur Under the Mountain seulement
+country_event = {
+	id = utm_harbour.0
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { ai = no has_country_flag = utm_under_mountain NOT = { tag = F23 } }
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = utm_harbour_started }
+				NOT = { has_country_flag = utm_harbour_done }
+				OR = {
+					NOT = { has_country_flag = utm_harbour_refused }
+					had_country_flag = { flag = utm_harbour_refused days = 5475 }
+				}
+				OR = {
+					NOT = { has_country_flag = utm_harbour_failed }
+					had_country_flag = { flag = utm_harbour_failed days = 3650 }
+				}
+				526 = { has_discovered = ROOT }
+				NOT = { F23 = { is_subject_of = ROOT has_country_flag = utm_is_fleet_harbour } }
+				F23 = {
+					exists = yes
+					NOT = { war_with = ROOT }
+				OR = {
+					AND = { is_subject = yes NOT = { is_subject_of = ROOT } }
+					AND = { has_country_flag = utm_amlharaz_member NOT = { is_subject_of = ROOT } }
+					AND = { is_subject_of = ROOT ROOT = { has_country_flag = utm_ovdal_tungr_bound } }
+				}
+				}
+			}
+			clr_country_flag = utm_harbour_refused
+			clr_country_flag = utm_harbour_failed
+			set_country_flag = utm_harbour_started
+			set_variable = { which = utm_harbour_votes value = 0 }
+			country_event = { id = utm_harbour.1 }
+		}
+		# Ovdal Tûngr disparaît ou entre en guerre contre nous en cours de route : la saga s'arrête
+		if = {
+			limit = {
+				has_country_flag = utm_harbour_started
+				OR = { F23 = { exists = no } F23 = { war_with = ROOT } }
+			}
+			clr_country_flag = utm_harbour_started
+			set_country_flag = utm_harbour_failed
+		}
+	}
+}
+
+# 1. Les capitaines viennent nous voir
+country_event = {
+	id = utm_harbour.1
+	title = utm_harbour.1.t
+	desc = { trigger = { F23 = { is_subject = yes NOT = { is_subject_of = ROOT } } } desc = utm_harbour.1.d_other }
+	desc = { trigger = { F23 = { is_subject_of = ROOT } } desc = utm_harbour.1.d_ours }
+	desc = { trigger = { F23 = { is_subject = no } } desc = utm_harbour.1.d_league }
+	picture = SHIP_SAILING_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm_harbour.1.a
+		F23 = { add_opinion = { who = ROOT modifier = utm_harbour_heard } }
+		custom_tooltip = utm_harbour.1.a.tt
+		hidden_effect = { country_event = { id = utm_harbour.2 days = 365 random = 365 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = utm_harbour.1.b
+		clr_country_flag = utm_harbour_started
+		set_country_flag = utm_harbour_refused
+		custom_tooltip = utm_harbour.1.b.tt
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 2. Les dettes des quais
+country_event = {
+	id = utm_harbour.2
+	title = utm_harbour.2.t
+	desc = utm_harbour.2.d
+	picture = MERCHANTS_TALKING_eventPicture
+	is_triggered_only = yes
+	trigger = { has_country_flag = utm_harbour_started F23 = { exists = yes } }
+
+	option = {
+		name = utm_harbour.2.a
+		trigger = { years_of_income = 1 }
+		add_years_of_income = -1
+		F23 = { add_opinion = { who = ROOT modifier = utm_harbour_debts_paid } }
+		change_variable = { which = utm_harbour_votes value = 2 }
+		custom_tooltip = utm_harbour.votes_2_tt
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = utm_harbour.2.b
+		add_country_modifier = { name = utm_harbour_copper_charter duration = 7300 }
+		F23 = { add_opinion = { who = ROOT modifier = utm_harbour_charter } }
+		change_variable = { which = utm_harbour_votes value = 1 }
+		custom_tooltip = utm_harbour.votes_1_tt
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = utm_harbour.2.c
+		add_prestige = 5
+		F23 = { add_opinion = { who = ROOT modifier = utm_harbour_leaned_on } }
+		change_variable = { which = utm_harbour_votes value = 1 }
+		custom_tooltip = utm_harbour.votes_1_tt
+		set_country_flag = utm_harbour_bullied
+		ai_chance = { factor = 0 }
+	}
+	after = {
+		hidden_effect = {
+			if = {
+				limit = { F23 = { is_subject = yes NOT = { is_subject_of = ROOT } } }
+				country_event = { id = utm_harbour.3 days = 120 random = 120 }
+			}
+			else = { country_event = { id = utm_harbour.4 days = 365 } }
+		}
+	}
+}
+
+# 3. Le suzerain proteste
+country_event = {
+	id = utm_harbour.3
+	title = utm_harbour.3.t
+	desc = utm_harbour.3.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	trigger = { has_country_flag = utm_harbour_started F23 = { exists = yes is_subject = yes } }
+
+	immediate = { hidden_effect = { F23 = { overlord = { save_event_target_as = utm_harbour_overlord } } } }
+
+	option = {
+		name = utm_harbour.3.a
+		trigger = { years_of_income = 0.5 }
+		add_years_of_income = -0.5
+		event_target:utm_harbour_overlord = {
+			add_treasury = 100
+			add_opinion = { who = ROOT modifier = utm_harbour_compensated }
+		}
+		change_variable = { which = utm_harbour_votes value = 1 }
+		custom_tooltip = utm_harbour.votes_1_tt
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = utm_harbour.3.b
+		trigger = { has_country_flag = utm_amlharaz_leader }
+		custom_tooltip = utm_harbour.3.b.tt
+		hidden_effect = { change_variable = { which = utm_high_king_authority value = -10 } }
+		event_target:utm_harbour_overlord = { add_opinion = { who = ROOT modifier = utm_harbour_league_law } }
+		change_variable = { which = utm_harbour_votes value = 1 }
+		custom_tooltip = utm_harbour.votes_1_tt
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = utm_harbour.3.c
+		event_target:utm_harbour_overlord = { add_opinion = { who = ROOT modifier = utm_harbour_ignored } }
+		ai_chance = { factor = 0 }
+	}
+	after = { hidden_effect = { country_event = { id = utm_harbour.4 days = 365 } } }
+}
+
+# 4. Le vote des quais
+country_event = {
+	id = utm_harbour.4
+	title = utm_harbour.4.t
+	desc = utm_harbour.4.d
+	picture = HARBOUR_eventPicture
+	is_triggered_only = yes
+	trigger = { has_country_flag = utm_harbour_started F23 = { exists = yes NOT = { war_with = ROOT } } }
+
+	# laisser voter : 1 voix = 35 %, 2 = 65 %, 3 ou plus = 90 % ; la pression de .2 coûte une partie des voix
+	option = {
+		name = utm_harbour.4.a
+		custom_tooltip = utm_harbour.4.a.tt
+		hidden_effect = {
+			if = { limit = { has_country_flag = utm_harbour_bullied } change_variable = { which = utm_harbour_votes value = -1 } }
+			if = {
+				limit = { check_variable = { which = utm_harbour_votes value = 3 } }
+				random_list = { 90 = { country_event = { id = utm_harbour.5 } } 10 = { country_event = { id = utm_harbour.6 } } }
+			}
+			else_if = {
+				limit = { check_variable = { which = utm_harbour_votes value = 2 } }
+				random_list = { 65 = { country_event = { id = utm_harbour.5 } } 35 = { country_event = { id = utm_harbour.6 } } }
+			}
+			else = {
+				random_list = { 35 = { country_event = { id = utm_harbour.5 } } 65 = { country_event = { id = utm_harbour.6 } } }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	# notre amiral parle aux quais : vote gagné, contre une flotte digne de ce nom et de la puissance militaire
+	option = {
+		name = utm_harbour.4.b
+		trigger = { num_of_heavy_ship = 10 mil_power = 100 }
+		add_mil_power = -100
+		hidden_effect = { country_event = { id = utm_harbour.5 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 5. Le serment du port
+country_event = {
+	id = utm_harbour.5
+	goto = 526   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_harbour.5.t
+	desc = utm_harbour.5.d
+	picture = NAVAL_MILITARY_eventPicture
+	is_triggered_only = yes
+
+	immediate = { hidden_effect = { F23 = { if = { limit = { is_subject = yes } overlord = { save_event_target_as = utm_harbour_overlord } } } } }
+
+	option = {
+		name = utm_harbour.5.a
+		clr_country_flag = utm_harbour_started
+		set_country_flag = utm_harbour_done
+		custom_tooltip = utm_resto_ovdal_harbour_tt
+		hidden_effect = {
+			# libéré de son suzerain s'il en a un autre que nous, puis notre Fleet Harbour
+			if = {
+				limit = { F23 = { is_subject = yes NOT = { is_subject_of = ROOT } } }
+				event_target:utm_harbour_overlord = {
+					free_vassal = F23
+					add_opinion = { who = ROOT modifier = utm_harbour_took_it }
+				}
+			}
+			create_subject = { subject_type = utm_fleet_harbour subject = F23 }
+			F23 = { set_country_flag = utm_is_fleet_harbour }
+		}
+		# les flottes d'Ovdal Tûngr à moitié prix, comme après le lien du hold ; le hold compte comme lié (jamais restauré)
+		if = {
+			limit = { NOT = { has_country_flag = utm_ovdal_tungr_bound } }
+			set_country_flag = utm_ovdal_tungr_bound
+			custom_tooltip = utm_resto_ovdal_tungr_tt
+			526 = { set_province_flag = utm_hold_bound }
+		}
+		add_prestige = 15
+		F23 = { add_opinion = { who = ROOT modifier = utm_harbour_sworn } }
+	}
+}
+
+# 6. Les capitaines refusent
+country_event = {
+	id = utm_harbour.6
+	title = utm_harbour.6.t
+	desc = utm_harbour.6.d
+	picture = HARBOUR_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = utm_harbour.6.a
+		clr_country_flag = utm_harbour_started
+		set_country_flag = utm_harbour_failed
+		clr_country_flag = utm_harbour_bullied
+		add_prestige = -10
+		custom_tooltip = utm_harbour.6.a.tt
+	}
+}

@@ -1,0 +1,259 @@
+# GENERE par docs/generer_desastre.py : The Broken Oaths
+
+# Le hold le plus pauvre encore ouvert ferme ses portes
+utm_close_poorest_gate = {
+	if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 6 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 6 } } add_province_modifier = { name = utm_closed_gates duration = -1 } save_event_target_as = utm_closed_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 9 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 9 } } add_province_modifier = { name = utm_closed_gates duration = -1 } save_event_target_as = utm_closed_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 12 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 12 } } add_province_modifier = { name = utm_closed_gates duration = -1 } save_event_target_as = utm_closed_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 15 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 15 } } add_province_modifier = { name = utm_closed_gates duration = -1 } save_event_target_as = utm_closed_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 20 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 20 } } add_province_modifier = { name = utm_closed_gates duration = -1 } save_event_target_as = utm_closed_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 25 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 25 } } add_province_modifier = { name = utm_closed_gates duration = -1 } save_event_target_as = utm_closed_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 30 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 30 } } add_province_modifier = { name = utm_closed_gates duration = -1 } save_event_target_as = utm_closed_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 40 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 40 } } add_province_modifier = { name = utm_closed_gates duration = -1 } save_event_target_as = utm_closed_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 50 } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } NOT = { development = 50 } } add_province_modifier = { name = utm_closed_gates duration = -1 } save_event_target_as = utm_closed_hall }
+	}
+	else_if = {
+		limit = { any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } } }
+		random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } } add_province_modifier = { name = utm_closed_gates duration = -1 } save_event_target_as = utm_closed_hall }
+	}
+}
+
+# Le hold marque utm_seceding prend son independance sous sa propre banniere (effets de Restore a Hold)
+utm_hold_secedes = {
+	if = {
+		limit = { 4119 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I01 province = 4119 } }
+		utm_release_hold_effect = { culture = kronium_dwarf tag = I01 province = 4119 }
+		utm_restore_align_released = yes
+		I01 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4208 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I02 province = 4208 } }
+		utm_release_hold_effect = { culture = quartz_dwarf tag = I02 province = 4208 }
+		utm_restore_align_released = yes
+		I02 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4020 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I03 province = 4020 } }
+		utm_release_hold_effect = { culture = sapphire_dwarf tag = I03 province = 4020 }
+		utm_restore_align_released = yes
+		I03 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4147 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I04 province = 4147 } }
+		utm_release_hold_effect = { culture = ramsteel_dwarf tag = I04 province = 4147 }
+		utm_restore_align_released = yes
+		I04 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4236 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I05 province = 4236 } }
+		utm_release_hold_effect = { culture = mithril_dwarf tag = I05 province = 4236 }
+		utm_restore_align_released = yes
+		I05 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 2931 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I06 province = 2931 } }
+		utm_release_hold_effect = { culture = dagrite_dwarf tag = I06 province = 2931 }
+		utm_restore_align_released = yes
+		I06 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 2863 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I07 province = 2863 } }
+		utm_release_hold_effect = { culture = agate_dwarf tag = I07 province = 2863 }
+		utm_restore_align_released = yes
+		I07 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 2868 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I08 province = 2868 } }
+		utm_release_hold_effect = { culture = platinum_dwarf tag = I08 province = 2868 }
+		utm_restore_align_released = yes
+		I08 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4056 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I09 province = 4056 } }
+		utm_release_hold_effect = { culture = opal_dwarf tag = I09 province = 4056 }
+		utm_restore_align_released = yes
+		I09 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 2963 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I10 province = 2963 } }
+		utm_release_hold_effect = { culture = lead_dwarf tag = I10 province = 2963 }
+		utm_restore_align_released = yes
+		I10 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 2942 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I11 province = 2942 } }
+		utm_release_hold_effect = { culture = marble_dwarf tag = I11 province = 2942 }
+		utm_restore_align_released = yes
+		I11 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4238 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I12 province = 4238 } }
+		utm_release_hold_effect = { culture = cobalt_dwarf tag = I12 province = 4238 }
+		utm_restore_align_released = yes
+		I12 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4100 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I13 province = 4100 } }
+		utm_release_hold_effect = { culture = flint_dwarf tag = I13 province = 4100 }
+		utm_restore_align_released = yes
+		I13 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4217 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I14 province = 4217 } }
+		utm_release_hold_effect = { culture = titanium_dwarf tag = I14 province = 4217 }
+		utm_restore_align_released = yes
+		I14 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4078 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I15 province = 4078 } }
+		utm_release_hold_effect = { culture = pyrite_dwarf tag = I15 province = 4078 }
+		utm_restore_align_released = yes
+		I15 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4039 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I16 province = 4039 } }
+		utm_release_hold_effect = { culture = basalt_dwarf tag = I16 province = 4039 }
+		utm_restore_align_released = yes
+		I16 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4218 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I17 province = 4218 } }
+		utm_release_hold_effect = { culture = topaz_dwarf tag = I17 province = 4218 }
+		utm_restore_align_released = yes
+		I17 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4265 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I18 province = 4265 } }
+		utm_release_hold_effect = { culture = peridot_dwarf tag = I18 province = 4265 }
+		utm_restore_align_released = yes
+		I18 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4284 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I19 province = 4284 } }
+		utm_release_hold_effect = { culture = granite_dwarf tag = I19 province = 4284 }
+		utm_restore_align_released = yes
+		I19 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4266 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I20 province = 4266 } }
+		utm_release_hold_effect = { culture = amethyst_dwarf tag = I20 province = 4266 }
+		utm_restore_align_released = yes
+		I20 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4350 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I21 province = 4350 } }
+		utm_release_hold_effect = { culture = emerald_dwarf tag = I21 province = 4350 }
+		utm_restore_align_released = yes
+		I21 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4311 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I22 province = 4311 } }
+		utm_release_hold_effect = { culture = jade_dwarf tag = I22 province = 4311 }
+		utm_restore_align_released = yes
+		I22 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4323 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = I25 province = 4323 } }
+		utm_release_hold_effect = { culture = malachite_dwarf tag = I25 province = 4323 }
+		utm_restore_align_released = yes
+		I25 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4093 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = H76 province = 4093 } }
+		utm_release_hold_effect = { culture = diamond_dwarf tag = H76 province = 4093 }
+		utm_restore_align_released = yes
+		H76 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 2973 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = H77 province = 2973 } }
+		utm_release_hold_effect = { culture = garnet_dwarf tag = H77 province = 2973 }
+		utm_restore_align_released = yes
+		H77 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4124 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = H78 province = 4124 } }
+		utm_release_hold_effect = { culture = citrine_dwarf tag = H78 province = 4124 }
+		utm_restore_align_released = yes
+		H78 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 2914 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = F47 province = 2914 } }
+		utm_release_hold_effect = { culture = gold_dwarf tag = F47 province = 2914 }
+		utm_restore_align_released = yes
+		F47 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4247 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = H79 province = 4247 } }
+		utm_release_hold_effect = { culture = amber_dwarf tag = H79 province = 4247 }
+		utm_restore_align_released = yes
+		H79 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 4097 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = B36 province = 4097 } }
+		utm_release_hold_effect = { culture = ruby_dwarf tag = B36 province = 4097 }
+		utm_restore_align_released = yes
+		B36 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 526 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = F23 province = 526 } }
+		utm_release_hold_effect = { culture = copper_dwarf tag = F23 province = 526 }
+		utm_restore_align_released = yes
+		F23 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 52 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = A20 province = 52 } }
+		utm_release_hold_effect = { culture = ruby_dwarf tag = A20 province = 52 }
+		utm_restore_align_released = yes
+		A20 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 912 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = A73 province = 912 } }
+		utm_release_hold_effect = { culture = silver_dwarf tag = A73 province = 912 }
+		utm_restore_align_released = yes
+		A73 = { grant_independence = yes }
+	}
+	else_if = {
+		limit = { 5424 = { has_province_flag = utm_seceding } utm_hold_release_trigger = { tag = Y63 province = 5424 } }
+		utm_release_hold_effect = { culture = nephrite_dwarf tag = Y63 province = 5424 }
+		utm_restore_align_released = yes
+		Y63 = { grant_independence = yes }
+	}
+	# nation deja existante ou hold sans nation : revolte armee
+	else = {
+		random_owned_province = {
+			limit = { has_province_flag = utm_seceding }
+			spawn_rebels = { type = utm_holds_rebels size = 2 }
+		}
+	}
+	every_province = { limit = { has_province_flag = utm_seceding } clr_province_flag = utm_seceding remove_province_modifier = utm_closed_gates }
+}
+
+utm_open_all_gates = {
+	every_owned_province = { limit = { has_province_modifier = utm_closed_gates } remove_province_modifier = utm_closed_gates add_province_modifier = { name = utm_reopened_gates duration = 7300 } }
+}

@@ -1,0 +1,34 @@
+# Guild Wizards
+# Deals less damage than large cannon, but propagates 1 morale defense to front row in both phases
+
+type = artillery
+unit_type = 
+
+maneuver = 2
+offensive_morale = 1
+defensive_morale = 1
+offensive_fire = 1
+defensive_fire = 1
+offensive_shock = 0
+defensive_shock = 2
+
+trigger = {
+religion = infernal_court
+NOT = {
+		OR = {
+		has_personal_deity = hedine
+		has_personal_deity = forsara
+		has_personal_deity = ibberal
+		has_personal_deity = ildran
+		has_personal_deity = mesner
+		has_personal_deity = canturian
+		has_personal_deity = hedine_upgrade
+		has_personal_deity = forsara_upgrade
+		has_personal_deity = ibberal_upgrade
+		has_personal_deity = ildran_upgrade
+		has_personal_deity = mesner_upgrade
+		has_personal_deity = canturian_upgrade
+		}
+	}
+
+}

@@ -1,0 +1,90 @@
+7
+	enable = chaingrasper_7_necro_shaman
+	enable = undead_chaingrasper_7_necro_shaman
+	enable = truedagger_7_goblin_cutthroats
+	enable = thieving_arrow_7_sneaky_bombers
+	enable = spiderwretch_7_giant_spider
+	enable = snotfinger_7_drug_runner
+	enable = railskulker_7_bomb_cart
+	enable = mountainshark_7_wild_bulette
+	enable = greedy_grin_7_greedy_infiltrator
+10
+	enable = chaingrasper_10_undead_cave_troll
+	enable = undead_chaingrasper_10_undead_cave_troll
+	enable = truedagger_10_sneaky_backstabbers
+	enable = thieving_arrow_10_blackpowder_saboteurs
+	enable = spiderwretch_10_spawn_bomber
+	enable = snotfinger_10_toxic_mushroom_catapult
+	enable = railskulker_10_explosive_pumpwagon
+	enable = mountainshark_10_blackpowder_miners
+	enable = greedy_grin_10_vault_burrowers
+13
+	enable = chaingrasper_13_cabal_apprentice
+	enable = undead_chaingrasper_13_cabal_apprentice
+	enable = truedagger_13_kartel_hitgoblin
+	enable = thieving_arrow_13_handgun_ambushers
+	enable = spiderwretch_13_venom_spitter
+	enable = snotfinger_13_chemblast_bomb
+	enable = railskulker_13_salvaged_dwarovrod_gun
+	enable = mountainshark_13_trained_bulette
+	enable = greedy_grin_13_blackpowder_saboteur
+16
+	enable = chaingrasper_16_chaingrasper_necromancer
+	enable = undead_chaingrasper_16_chaingrasper_necromancer
+	enable = truedagger_16_shadowdagger_assassin
+	enable = thieving_arrow_16_holdbreach_saboteurs
+	enable = spiderwretch_16_arachnid_cannoneer
+	enable = snotfinger_16_caustic_sprayer
+	enable = railskulker_16_weaponised_train
+	enable = mountainshark_16_recycled_hold_cannon
+	enable = greedy_grin_16_gatebreach_sapper
+18
+	enable = chaingrasper_18_dakcolyte
+	enable = undead_chaingrasper_18_dakcolyte
+	enable = truedagger_18_shadowmancer_mage
+	enable = thieving_arrow_18_dwarven_gate_cannon
+	enable = spiderwretch_18_crystal_crawler
+	enable = snotfinger_18_mage_on_drugs
+	enable = railskulker_18_holdbreacher_train
+	enable = mountainshark_18_troll_auxillary_gunner
+	enable = greedy_grin_18_bribe_bomber
+20
+	enable = chaingrasper_20_damestear_demo_team
+	enable = undead_chaingrasper_20_damestear_demo_team
+	enable = truedagger_20_clever_cannon_crew
+	enable = thieving_arrow_20_skomdihr_saw_launcher
+	enable = spiderwretch_20_tarantula_artillery
+	enable = snotfinger_20_synthetic_damestear_explosives
+	enable = railskulker_20_subterranean_railway_gun
+	enable = mountainshark_20_troll_mining_team
+	enable = greedy_grin_20_kartel_siege_crew
+22
+	enable = chaingrasper_22_war_mage_batallion
+	enable = undead_chaingrasper_22_war_mage_batallion
+	enable = truedagger_22_clanboss_elite_assassin
+	enable = thieving_arrow_22_chained_feybeast
+	enable = spiderwretch_22_madness_bombard
+	enable = snotfinger_22_hallucinogen_grenadier
+	enable = railskulker_22_dwarovrod_railtank
+	enable = mountainshark_22_driller_squad
+	enable = greedy_grin_22_coinvault_defense_battery
+25
+	enable = chaingrasper_25_techno_necromancer
+	enable = undead_chaingrasper_25_techno_necromancer
+	enable = truedagger_25_shadowblade
+	enable = thieving_arrow_25_feyfuel_mech
+	enable = spiderwretch_25_spawn_of_yidab
+	enable = snotfinger_25_narcotic_gas_machine
+	enable = railskulker_25_bulletstorm_train
+	enable = mountainshark_25_granite_grinder
+	enable = greedy_grin_25_tax_collector_tank
+29
+	enable = chaingrasper_29_hand_of_dak
+	enable = undead_chaingrasper_29_hand_of_dak
+	enable = truedagger_29_truedagger_deathmaster
+	enable = thieving_arrow_29_modded_jabberwocky
+	enable = spiderwretch_29_spawnfortress
+	enable = snotfinger_29_drug_dispersal_mech
+	enable = railskulker_29_rail_juggernaut
+	enable = mountainshark_29_mithril_war_excavator
+	enable = greedy_grin_29_mobile_vault_fortress

@@ -1,0 +1,194 @@
+# GENERE par docs/generer_holds.py : domaine Holds (import d'Amldihr corrige)
+# Active : Under the Mountain + un vassal nain tenant un hold, ou 3 holds lies (Bind a Hold)
+
+utm_estate_holds = {
+	icon = 35
+
+	# If true, country will get estate
+	trigger = {
+		NOT = { has_government_attribute = disables_estate_holds }
+		NOT = { has_country_flag = disables_estate_holds_flag }NOT = { has_government_attribute = disables_regular_estates } #anbennar
+		NOT = { government = native }
+		NOT = { has_government_attribute = is_peasants_republic }
+		NOT = { has_reform = pentapandemonium_reform }
+		is_nomad = no
+		is_colonial_nation = no
+		is_monstrous_horde = no
+		OR = {
+			has_government_attribute = enables_estate_holds
+			has_country_flag = enables_estate_holds_flag
+			AND = {
+				has_country_flag = utm_under_mountain
+				OR = {
+					any_subject_country = {
+						culture_group = dwarven
+						capital_scope = { utm_is_clan_hall = yes }
+					}
+					num_of_owned_provinces_with = { value = 2 utm_is_clan_hall = yes }
+					has_country_flag = utm_oath_sworn
+				}
+			}
+		}
+	}
+
+	country_modifier_happy = {
+		vassal_income = 0.2
+		utm_holds_dev_savings = 0.1
+		reduced_liberty_desire = 10
+	}
+	country_modifier_neutral = {
+		vassal_income = 0.2
+	}	
+	country_modifier_angry = {
+		vassal_income = -0.1
+		utm_holds_dev_savings = -0.1
+		reduced_liberty_desire = -10
+		global_unrest = 2
+	}
+	land_ownership_modifier = {
+		holds_loyalty_modifier = 0.2
+	}
+
+	province_independence_weight = {
+		factor = 1
+		modifier = {
+			factor = 1.5
+			culture_group = owner
+			religion_group = owner
+		}
+		modifier = {
+			factor = 1.5
+			base_manpower = 5
+		}
+		modifier = {
+			factor = 0.75
+			development = 20
+		}
+		modifier = {
+			factor = 0.5
+			NOT = { is_state_core = owner }
+		}
+	}
+
+	# Influence modifiers
+	base_influence = 10
+	influence_modifier = {
+		desc = EST_VAMPIRIC_LORD
+		trigger = {
+			has_estate_privilege = estate_vampires_organization_vampires_lord
+		}	
+		influence = -10
+	}
+	influence_modifier = {
+		desc = EST_VAL_OTHER_ESTATE_IN_POWER
+		trigger = {
+			has_any_estate_disaster_active = yes
+			has_not_own_estate_disaster_active = { estate = utm_estate_holds }
+		}	
+		influence = -40
+	}
+	
+	loyalty_modifier = {
+		desc = EST_VAL_OTHER_ESTATE_IN_POWER_LOY
+		trigger = {
+			has_any_estate_disaster_active = yes
+			has_not_own_estate_disaster_active = { estate = utm_estate_holds }
+		}
+		loyalty = -20
+	}
+	
+	loyalty_modifier = {
+		desc = EST_VAL_HOLDS_KIN_CONTENT
+		trigger = { any_subject_country = { OR = { is_subject_of_type = utm_amlharaz_independent_hold is_subject_of_type = utm_amlharaz_loyal_hold is_subject_of_type = utm_dwarven_vassal } } NOT = { any_subject_country = { OR = { is_subject_of_type = utm_amlharaz_independent_hold is_subject_of_type = utm_amlharaz_loyal_hold is_subject_of_type = utm_dwarven_vassal } liberty_desire = 25 } } }
+		loyalty = 10
+	}
+	loyalty_modifier = {
+		desc = EST_VAL_HOLDS_KIN_RESTLESS
+		trigger = { any_subject_country = { OR = { is_subject_of_type = utm_amlharaz_independent_hold is_subject_of_type = utm_amlharaz_loyal_hold is_subject_of_type = utm_dwarven_vassal } liberty_desire = 50 } }
+		loyalty = -10
+	}
+	loyalty_modifier = {
+		desc = EST_VAL_HOLDS_GRUMBLE
+		trigger = { NOT = { has_country_flag = utm_oath_throne } check_variable = { which = utm_holds_neglect value = 1 } NOT = { check_variable = { which = utm_holds_neglect value = 2 } } }
+		loyalty = -10
+	}
+	loyalty_modifier = {
+		desc = EST_VAL_HOLDS_GRUMBLE
+		trigger = { has_country_flag = utm_oath_throne check_variable = { which = utm_holds_neglect value = 1 } NOT = { check_variable = { which = utm_holds_neglect value = 2 } } }
+		loyalty = -5
+	}
+	loyalty_modifier = {
+		desc = EST_VAL_HOLDS_FORSAKEN
+		trigger = { NOT = { has_country_flag = utm_oath_throne } check_variable = { which = utm_holds_neglect value = 2 } NOT = { check_variable = { which = utm_holds_neglect value = 3 } } }
+		loyalty = -15
+	}
+	loyalty_modifier = {
+		desc = EST_VAL_HOLDS_FORSAKEN
+		trigger = { has_country_flag = utm_oath_throne check_variable = { which = utm_holds_neglect value = 2 } NOT = { check_variable = { which = utm_holds_neglect value = 3 } } }
+		loyalty = -10
+	}
+	loyalty_modifier = {
+		desc = EST_VAL_HOLDS_STARVE
+		trigger = { NOT = { has_country_flag = utm_oath_throne } check_variable = { which = utm_holds_neglect value = 3 } }
+		loyalty = -20
+	}
+	loyalty_modifier = {
+		desc = EST_VAL_HOLDS_STARVE
+		trigger = { has_country_flag = utm_oath_throne check_variable = { which = utm_holds_neglect value = 3 } }
+		loyalty = -15
+	}
+
+	color = { 50 255 50 }
+	
+	privileges = {
+		utm_estate_holds_land_rights
+		utm_estate_holds_right_of_counsel
+		utm_estate_holds_enlarge_representation 
+		utm_estate_holds_statutory_rights
+		utm_estate_holds_better_integration
+		utm_estate_holds_development_of_holds
+		utm_estate_holds_statesman_servitude
+		utm_estate_holds_diet_right
+		utm_estate_holds_protected_rights
+		utm_estate_holds_promote_local_administration
+		utm_estate_holds_enlarge_administation
+		utm_estate_holds_many_capitals
+		utm_estate_holds_local_taxation
+		utm_estate_holds_racial_diversity
+		utm_estate_holds_racial_homogeny
+		utm_estate_holds_holds_primacy
+	}
+
+	agendas = {
+		utm_estate_holds_develop_x
+		utm_estate_holds_build_army_building_in_y
+		utm_estate_holds_build_fort_building_in_y
+		utm_estate_holds_build_university_in_y
+		utm_estate_holds_build_manufactory_in_y
+		utm_estate_holds_get_allies
+		utm_estate_holds_befriend_rival_of_rival
+		utm_estate_holds_restore_legitimacy
+		utm_estate_holds_relations_with_X
+		utm_estate_holds_break_coalition
+		utm_estate_holds_condottieri_rivals
+		utm_estate_holds_support_independence
+		utm_estate_holds_retake_core
+		utm_estate_holds_crush_revolts
+		utm_estate_holds_regain_liberty
+		utm_estate_holds_convert_province_culture
+		utm_estate_holds_protect_our_culture
+		utm_estate_holds_vassalise_vulnerable_country
+		utm_estate_holds_expand_into_x
+		utm_estate_holds_complete_conquest_of_x
+		utm_estate_holds_annex_subject
+		utm_estate_holds_build_an_army
+		utm_estate_holds_bigger_army_than_rival
+		utm_estate_holds_build_up_manpower_reserves
+		utm_estate_holds_recover_abysmal_prestige
+		utm_estate_holds_improve_prestige
+		utm_estate_holds_hire_advisor
+		utm_estate_holds_fire_advisor
+	}
+	
+	influence_from_dev_modifier = 1.0
+}

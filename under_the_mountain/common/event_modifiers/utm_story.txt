@@ -1,0 +1,88 @@
+# GENERE par docs/generer_histoires.py : histoires uniques
+utm_renewed_oath = {
+	global_unrest = -1
+	reform_progress_growth = 0.1
+}
+utm_ironvein_seat = {
+	local_defensiveness = 0.2
+	local_manpower = 2
+	min_local_autonomy = 25
+}
+utm_ironvein_wardens = {
+	local_defensiveness = 0.2
+	local_unrest = -2
+}
+utm_lit_platform = {
+	local_friendly_movement_speed = 0.25
+	province_trade_power_modifier = 0.1
+}
+utm_lantern_scouts = {
+	prestige = 0.1
+}
+utm_lantern_register = {
+	prestige = 0.5
+}
+utm_story_a_tunnel = {
+	local_defensiveness = -0.1
+}
+utm_sunward_road = {
+	province_trade_power_modifier = 0.15
+	supply_limit_modifier = 0.25
+}
+utm_dwarf_baron = {
+	local_defensiveness = 0.15
+	local_manpower_modifier = 0.1
+}
+utm_baron_trade = {
+	trade_efficiency = 0.05
+}
+utm_eleventh_seat = {
+	local_unrest = -2
+	local_missionary_strength = 0.02
+}
+utm_honest_coin = {
+	inflation_reduction = 0.05
+	trade_efficiency = 0.05
+}
+utm_works_on_line = {
+	build_cost = 0.05
+}
+utm_last_train = {
+	local_friendly_movement_speed = 0.25
+	province_trade_power_modifier = 0.1
+}
+utm_neutral_ground = {
+	province_trade_power_modifier = 0.5
+}
+utm_rest_garrison = {
+	fort_level = 1
+	province_trade_power_modifier = -0.1
+}
+utm_rest_regie = {
+	province_trade_power_modifier = -0.25
+}
+utm_zokkorna_span = {
+	local_friendly_movement_speed = 0.25
+	supply_limit = 2
+}
+utm_chasm_sealed = {
+	local_unrest = 1
+}
+utm_bell_tolls = {
+	local_unrest = -1
+}
+utm_steamsource_works = {
+	trade_goods_size = 2
+	local_build_cost = -0.15
+}
+utm_steamsource_baths = {
+	global_unrest = -1
+	prestige = 0.5
+}
+utm_bath_treaty = {
+	trade_efficiency = 0.1
+}
+utm_hermit_regret = {
+	local_build_cost = -0.25
+	local_unrest = -1
+}

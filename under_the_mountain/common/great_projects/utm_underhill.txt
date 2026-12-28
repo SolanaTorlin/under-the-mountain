@@ -1,0 +1,200 @@
+# GENERE par docs/generer_underhill.py : Underhill, mission II des Missions of the King (monument repris du mod Hold of Amldihr)
+utm_underhill_district = {
+	date = 1890.06.20
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 10
+	starting_tier = 1
+	type = monument
+	build_trigger = { 
+		has_province_flag = utm_underhill_opened
+	}
+	on_built = {}
+	on_destroyed = {}
+	can_use_modifiers_trigger = {}
+	can_upgrade_trigger = {}
+	keep_trigger = {}
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {}
+		area_modifier = {}
+		country_modifiers = {}
+		on_upgraded = {}
+	}
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.05}
+		country_modifiers = {global_supply_limit_modifier = 0.05 }
+		on_upgraded = {}
+	}
+	tier_2 = {
+		upgrade_time = { months = 120 }
+		cost_to_upgrade = { factor = 1000 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.1}
+		country_modifiers = {global_supply_limit_modifier = 0.10 advisor_pool = 1}
+		on_upgraded = {}
+	}
+	tier_3 = {
+		upgrade_time = { months = 240 }
+		cost_to_upgrade = { factor = 2500 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.2}
+		country_modifiers = {global_supply_limit_modifier = 0.2 advisor_pool = 1 free_adm_policy = 1}
+		on_upgraded = {}
+	}
+}
+
+utm_underhill_district_h76 = {
+	date = 1890.06.20
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 10
+	starting_tier = 1
+	type = monument
+	build_trigger = { 
+		has_province_flag = utm_underhill_opened
+	}
+	on_built = {}
+	on_destroyed = {}
+	can_use_modifiers_trigger = {}
+	can_upgrade_trigger = {}
+	keep_trigger = {}
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {}
+		area_modifier = {}
+		country_modifiers = {}
+		on_upgraded = {}
+	}
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.05}
+		country_modifiers = {global_supply_limit_modifier = 0.05 }
+		on_upgraded = {}
+	}
+	tier_2 = {
+		upgrade_time = { months = 120 }
+		cost_to_upgrade = { factor = 1000 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.1}
+		country_modifiers = {global_supply_limit_modifier = 0.10 advisor_pool = 1}
+		on_upgraded = { 2942 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_2 duration = -1 } } 4238 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_2 duration = -1 } } 4100 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_2 duration = -1 } } }
+	}
+	tier_3 = {
+		upgrade_time = { months = 240 }
+		cost_to_upgrade = { factor = 2500 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.2}
+		country_modifiers = {global_supply_limit_modifier = 0.2 advisor_pool = 1 free_adm_policy = 1}
+		on_upgraded = { 2942 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_2 add_province_modifier = { name = utm_underhill_linked_3 duration = -1 } } 4238 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_2 add_province_modifier = { name = utm_underhill_linked_3 duration = -1 } } 4100 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_2 add_province_modifier = { name = utm_underhill_linked_3 duration = -1 } } }
+	}
+}
+
+utm_underhill_district_h78 = {
+	date = 1890.06.20
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 10
+	starting_tier = 1
+	type = monument
+	build_trigger = { 
+		has_province_flag = utm_underhill_opened
+	}
+	on_built = {}
+	on_destroyed = {}
+	can_use_modifiers_trigger = {}
+	can_upgrade_trigger = {}
+	keep_trigger = {}
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {}
+		area_modifier = {}
+		country_modifiers = {}
+		on_upgraded = {}
+	}
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.05}
+		country_modifiers = {global_supply_limit_modifier = 0.05 }
+		on_upgraded = {}
+	}
+	tier_2 = {
+		upgrade_time = { months = 120 }
+		cost_to_upgrade = { factor = 1000 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.1}
+		country_modifiers = {global_supply_limit_modifier = 0.10 advisor_pool = 1}
+		on_upgraded = { 4078 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_2 duration = -1 } } 2914 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_2 duration = -1 } } 4217 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_2 duration = -1 } } }
+	}
+	tier_3 = {
+		upgrade_time = { months = 240 }
+		cost_to_upgrade = { factor = 2500 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.2}
+		country_modifiers = {global_supply_limit_modifier = 0.2 advisor_pool = 1 free_adm_policy = 1}
+		on_upgraded = { 4078 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_2 add_province_modifier = { name = utm_underhill_linked_3 duration = -1 } } 2914 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_2 add_province_modifier = { name = utm_underhill_linked_3 duration = -1 } } 4217 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_2 add_province_modifier = { name = utm_underhill_linked_3 duration = -1 } } }
+	}
+}
+
+utm_underhill_district_i22 = {
+	date = 1890.06.20
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 10
+	starting_tier = 1
+	type = monument
+	build_trigger = { 
+		has_province_flag = utm_underhill_opened
+	}
+	on_built = {}
+	on_destroyed = {}
+	can_use_modifiers_trigger = {}
+	can_upgrade_trigger = {}
+	keep_trigger = {}
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {}
+		area_modifier = {}
+		country_modifiers = {}
+		on_upgraded = {}
+	}
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.05}
+		country_modifiers = {global_supply_limit_modifier = 0.05 }
+		on_upgraded = {}
+	}
+	tier_2 = {
+		upgrade_time = { months = 120 }
+		cost_to_upgrade = { factor = 1000 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.1}
+		country_modifiers = {global_supply_limit_modifier = 0.10 advisor_pool = 1}
+		on_upgraded = { 4313 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_2 duration = -1 } } 4350 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_2 duration = -1 } } 4323 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_2 duration = -1 } } }
+	}
+	tier_3 = {
+		upgrade_time = { months = 240 }
+		cost_to_upgrade = { factor = 2500 }
+		province_modifiers = {}
+		area_modifier = {local_development_cost = -0.2}
+		country_modifiers = {global_supply_limit_modifier = 0.2 advisor_pool = 1 free_adm_policy = 1}
+		on_upgraded = { 4313 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_2 add_province_modifier = { name = utm_underhill_linked_3 duration = -1 } } 4350 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_2 add_province_modifier = { name = utm_underhill_linked_3 duration = -1 } } 4323 = { remove_province_modifier = utm_underhill_linked_1 remove_province_modifier = utm_underhill_linked_2 add_province_modifier = { name = utm_underhill_linked_3 duration = -1 } } }
+	}
+}

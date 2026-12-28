@@ -1,0 +1,563 @@
+# GENERE par docs/generer_desastre.py : The Broken Oaths
+namespace = utm_oath
+
+# The Cold Forges
+country_event = {
+	id = utm_oath.20
+	title = utm_oath.20.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.20.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.20.d.throne }
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_oath_sworn has_estate = utm_estate_holds
+		NOT = { has_country_flag = utm_oaths_resolved }
+		NOT = { has_disaster = utm_broken_oaths }
+		is_year = 1520
+		NOT = { has_country_flag = utm_promise_offered }
+		check_variable = { which = utm_holds_neglect value = 1 }
+		num_of_owned_provinces_with = { value = 1 utm_is_living_hall = yes NOT = { development = 20 } }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = utm_promise_offered
+			utm_pick_halls = yes
+		}
+	}
+	option = {
+		name = utm_oath.20.a.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 60 }
+		custom_tooltip = utm_promise_tt
+		event_target:utm_poorest_hall = { set_province_flag = utm_promised_hall }
+		set_country_flag = utm_promise_made
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 15 }
+	}
+	option = {
+		name = utm_oath.20.a.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 60 }
+		custom_tooltip = utm_promise_tt
+		event_target:utm_poorest_hall = { set_province_flag = utm_promised_hall }
+		set_country_flag = utm_promise_made
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+	option = {
+		name = utm_oath.20.b.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 40 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 }
+		utm_holds_add_grief = yes
+	}
+	option = {
+		name = utm_oath.20.b.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 40 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+		utm_holds_add_grief = yes
+	}
+}
+
+# A Word Is Weighed
+country_event = {
+	id = utm_oath.21
+	title = utm_oath.21.t
+	desc = { trigger = { OR = { any_owned_province = { has_province_flag = utm_promised_hall development = 20 } NOT = { check_variable = { which = utm_holds_neglect value = 1 } } } } desc = utm_oath.21.d.kept }
+	desc = { trigger = { has_country_flag = utm_oath_anvil NOT = { OR = { any_owned_province = { has_province_flag = utm_promised_hall development = 20 } NOT = { check_variable = { which = utm_holds_neglect value = 1 } } } } } desc = utm_oath.21.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne NOT = { OR = { any_owned_province = { has_province_flag = utm_promised_hall development = 20 } NOT = { check_variable = { which = utm_holds_neglect value = 1 } } } } } desc = utm_oath.21.d.throne }
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_oath_sworn has_estate = utm_estate_holds
+		NOT = { has_country_flag = utm_oaths_resolved }
+		NOT = { has_disaster = utm_broken_oaths }
+		had_country_flag = { flag = utm_promise_made days = 3650 }
+	}
+	option = {
+		name = utm_oath.21.a
+		trigger = { OR = { any_owned_province = { has_province_flag = utm_promised_hall development = 20 } NOT = { check_variable = { which = utm_holds_neglect value = 1 } } } }
+		ai_chance = { factor = 100 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 20 }
+		utm_holds_heal_grief = yes
+		add_prestige = 10
+		hidden_effect = { clr_country_flag = utm_promise_made every_province = { limit = { has_province_flag = utm_promised_hall } clr_province_flag = utm_promised_hall } }
+	}
+	option = {
+		name = utm_oath.21.b.anvil
+		trigger = { has_country_flag = utm_oath_anvil NOT = { OR = { any_owned_province = { has_province_flag = utm_promised_hall development = 20 } NOT = { check_variable = { which = utm_holds_neglect value = 1 } } } } }
+		ai_chance = { factor = 50 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -20 }
+		utm_holds_add_grief = yes
+		hidden_effect = { clr_country_flag = utm_promise_made every_province = { limit = { has_province_flag = utm_promised_hall } clr_province_flag = utm_promised_hall } }
+	}
+	option = {
+		name = utm_oath.21.b.throne
+		trigger = { has_country_flag = utm_oath_throne NOT = { OR = { any_owned_province = { has_province_flag = utm_promised_hall development = 20 } NOT = { check_variable = { which = utm_holds_neglect value = 1 } } } } }
+		ai_chance = { factor = 50 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+		utm_holds_add_grief = yes
+		hidden_effect = { clr_country_flag = utm_promise_made every_province = { limit = { has_province_flag = utm_promised_hall } clr_province_flag = utm_promised_hall } }
+	}
+	option = {
+		name = utm_oath.21.c
+		trigger = { NOT = { OR = { any_owned_province = { has_province_flag = utm_promised_hall development = 20 } NOT = { check_variable = { which = utm_holds_neglect value = 1 } } } } years_of_income = 0.5 }
+		ai_chance = { factor = 50 }
+		add_years_of_income = -0.5
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+		hidden_effect = { clr_country_flag = utm_promise_made every_province = { limit = { has_province_flag = utm_promised_hall } clr_province_flag = utm_promised_hall } }
+	}
+}
+
+# The Last Council
+country_event = {
+	id = utm_oath.22
+	title = utm_oath.22.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.22.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.22.d.throne }
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_oath_sworn has_estate = utm_estate_holds
+		NOT = { has_country_flag = utm_oaths_resolved }
+		NOT = { has_disaster = utm_broken_oaths }
+		is_year = 1590
+		ai = no
+		NOT = { has_country_flag = utm_last_council }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = utm_last_council
+		}
+	}
+	option = {
+		name = utm_oath.22.a
+		trigger = { years_of_income = 0.5 }
+		ai_chance = { factor = 60 }
+		add_years_of_income = -0.5
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 15 }
+		utm_holds_heal_grief = yes
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = -10 } }
+	}
+	option = {
+		name = utm_oath.22.b
+		ai_chance = { factor = 30 }
+		custom_tooltip = utm_1600_tt
+	}
+	option = {
+		name = utm_oath.22.c
+		ai_chance = { factor = 10 }
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = 15 } }
+		add_prestige = 10
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 }
+		utm_holds_add_grief = yes
+	}
+}
+
+# The Gates Close
+country_event = {
+	id = utm_oath.30
+	title = utm_oath.30.t
+	desc = { trigger = { has_country_flag = utm_absolute_claim has_country_flag = utm_oath_anvil } desc = utm_oath.30.d.claim.anvil }
+	desc = { trigger = { has_country_flag = utm_absolute_claim has_country_flag = utm_oath_throne } desc = utm_oath.30.d.claim.throne }
+	desc = { trigger = { utm_oaths_forced = yes NOT = { has_country_flag = utm_absolute_claim } has_country_flag = utm_oath_anvil } desc = utm_oath.30.d.crown.anvil }
+	desc = { trigger = { utm_oaths_forced = yes NOT = { has_country_flag = utm_absolute_claim } has_country_flag = utm_oath_throne } desc = utm_oath.30.d.crown.throne }
+	desc = { trigger = { NOT = { utm_oaths_forced = yes } has_country_flag = utm_oath_anvil } desc = utm_oath.30.d.neglect.anvil }
+	desc = { trigger = { NOT = { utm_oaths_forced = yes } has_country_flag = utm_oath_throne } desc = utm_oath.30.d.neglect.throne }
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	major = yes
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = utm_secession_clock
+			set_country_flag = utm_crisis_began
+			if = { limit = { has_country_flag = utm_oath_anvil } remove_country_modifier = utm_oath_anvil_mod }
+			if = {
+				limit = { utm_oaths_prepared = yes }
+				add_country_modifier = { name = utm_shaken_oaths duration = -1 }
+				utm_close_poorest_gate = yes
+			}
+			else_if = {
+				limit = { has_country_flag = utm_oath_anvil }
+				add_country_modifier = { name = utm_broken_anvil duration = -1 }
+				utm_close_poorest_gate = yes
+				every_owned_province = { limit = { utm_is_living_hall = yes NOT = { development = 30 } NOT = { has_province_modifier = utm_closed_gates } } add_province_modifier = { name = utm_closed_gates duration = -1 } }
+			}
+			else = {
+				add_country_modifier = { name = utm_broken_throne duration = -1 }
+				utm_close_poorest_gate = yes
+			}
+		}
+	}
+	option = {
+		name = utm_oath.30.a.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 50 }
+		add_stability = -1
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -20 }
+		custom_tooltip = utm_crisis_tt
+	}
+	option = {
+		name = utm_oath.30.a.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 50 }
+		add_stability = -1
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+		custom_tooltip = utm_crisis_tt
+	}
+}
+
+# The Clans Call for Axes
+country_event = {
+	id = utm_oath.31
+	title = utm_oath.31.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.31.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.31.d.throne }
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_disaster = utm_broken_oaths
+		NOT = { has_country_flag = utm_war_on_holds }
+		NOT = { has_country_flag = utm_axes_heard }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = utm_axes_heard
+		}
+	}
+	option = {
+		name = utm_oath.31.a
+		ai_chance = { factor = 30 }
+		add_years_of_income = 0.5
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = 15 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 }
+		utm_holds_add_grief = yes
+	}
+	option = {
+		name = utm_oath.31.b.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 70 }
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = -15 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 15 }
+	}
+	option = {
+		name = utm_oath.31.b.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 70 }
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = -15 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+	}
+}
+
+# The Hold That Stayed
+country_event = {
+	id = utm_oath.32
+	goto = utm_loyal_hall   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_oath.32.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.32.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.32.d.throne }
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_disaster = utm_broken_oaths
+		NOT = { has_country_flag = utm_stayed_seen }
+		any_owned_province = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = utm_stayed_seen
+			random_owned_province = { limit = { utm_is_living_hall = yes NOT = { has_province_modifier = utm_closed_gates } } save_event_target_as = utm_loyal_hall }
+		}
+	}
+	option = {
+		name = utm_oath.32.a
+		trigger = { years_of_income = 0.25 }
+		ai_chance = { factor = 50 }
+		add_years_of_income = -0.25
+		event_target:utm_loyal_hall = { add_base_tax = 1 add_base_production = 1 add_base_manpower = 1 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_oath.32.b
+		ai_chance = { factor = 35 }
+		add_dip_power = -50
+		random_owned_province = { limit = { has_province_modifier = utm_closed_gates } remove_province_modifier = utm_closed_gates add_province_modifier = { name = utm_reopened_gates duration = 7300 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+	option = {
+		name = utm_oath.32.c
+		ai_chance = { factor = 15 }
+		add_yearly_manpower = 1
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 }
+		utm_holds_add_grief = yes
+	}
+}
+
+# Goblins at the Gate
+country_event = {
+	id = utm_oath.33
+	goto = utm_closed_hall   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_oath.33.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.33.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.33.d.throne }
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_disaster = utm_broken_oaths
+		any_owned_province = { has_province_modifier = utm_closed_gates }
+		NOT = { has_country_flag = utm_goblins_came }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = utm_goblins_came
+			random_owned_province = { limit = { has_province_modifier = utm_closed_gates } save_event_target_as = utm_closed_hall }
+		}
+	}
+	option = {
+		name = utm_oath.33.a.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 65 }
+		add_yearly_manpower = -1
+		event_target:utm_closed_hall = { remove_province_modifier = utm_closed_gates add_province_modifier = { name = utm_reopened_gates duration = 7300 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 20 }
+		utm_holds_heal_grief = yes
+		add_army_tradition = 5
+	}
+	option = {
+		name = utm_oath.33.a.throne
+		trigger = { has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 65 }
+		add_yearly_manpower = -1
+		event_target:utm_closed_hall = { remove_province_modifier = utm_closed_gates add_province_modifier = { name = utm_reopened_gates duration = 7300 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 15 }
+		utm_holds_heal_grief = yes
+		add_army_tradition = 5
+	}
+	option = {
+		name = utm_oath.33.b
+		ai_chance = { factor = 35 }
+		event_target:utm_closed_hall = { add_base_production = -1 add_base_manpower = -1 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -20 }
+		utm_holds_add_grief = yes
+	}
+}
+
+# Kin Against Kin
+country_event = {
+	id = utm_oath.34
+	title = utm_oath.34.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.34.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.34.d.throne }
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_disaster = utm_broken_oaths
+		has_country_flag = utm_war_on_holds
+		NOT = { has_country_flag = utm_kin_refused }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = utm_kin_refused
+		}
+	}
+	option = {
+		name = utm_oath.34.a
+		ai_chance = { factor = 40 }
+		add_army_tradition = -5
+		add_country_modifier = { name = utm_iron_discipline duration = 1825 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+	}
+	option = {
+		name = utm_oath.34.b
+		ai_chance = { factor = 60 }
+		add_years_of_income = -0.25
+		add_yearly_manpower = -0.5
+	}
+}
+
+# The Old Banner
+country_event = {
+	id = utm_oath.35
+	goto = utm_closed_hall   # bouton Go to province (docs/ajouter_goto.py)
+	title = utm_oath.35.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil any_owned_province = { has_province_modifier = utm_closed_gates } } desc = utm_oath.35.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne any_owned_province = { has_province_modifier = utm_closed_gates } } desc = utm_oath.35.d.throne }
+	desc = { trigger = { NOT = { any_owned_province = { has_province_modifier = utm_closed_gates } } } desc = utm_oath.35.d.kin }
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_disaster = utm_broken_oaths
+		NOT = { has_country_flag = utm_war_on_holds }
+		NOT = { has_country_flag = utm_oaths_settled }
+		OR = { AND = { has_country_flag = utm_oath_anvil had_country_flag = { flag = utm_secession_clock days = 1095 } } had_country_flag = { flag = utm_secession_clock days = 2190 } }
+		OR = { any_owned_province = { has_province_modifier = utm_closed_gates } any_subject_country = { OR = { is_subject_of_type = utm_amlharaz_independent_hold is_subject_of_type = utm_amlharaz_loyal_hold is_subject_of_type = utm_dwarven_vassal } } }
+	}
+	immediate = {
+		hidden_effect = {
+			random_owned_province = { limit = { has_province_modifier = utm_closed_gates } save_event_target_as = utm_closed_hall }
+		}
+	}
+	option = {
+		name = utm_oath.35.a
+		trigger = { any_owned_province = { has_province_modifier = utm_closed_gates } }
+		ai_chance = { factor = 40 }
+		custom_tooltip = utm_secession_tt
+		hidden_effect = { event_target:utm_closed_hall = { set_province_flag = utm_seceding } utm_hold_secedes = yes utm_close_poorest_gate = yes }
+		add_prestige = -15
+		hidden_effect = { clr_country_flag = utm_secession_clock set_country_flag = utm_secession_clock }
+	}
+	option = {
+		name = utm_oath.35.b.throne
+		trigger = { has_country_flag = utm_oath_throne any_owned_province = { has_province_modifier = utm_closed_gates } years_of_income = 0.5 }
+		ai_chance = { factor = 60 }
+		add_years_of_income = -0.5
+		event_target:utm_closed_hall = { remove_province_modifier = utm_closed_gates add_province_modifier = { name = utm_reopened_gates duration = 7300 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+		hidden_effect = { utm_close_poorest_gate = yes }
+		hidden_effect = { clr_country_flag = utm_secession_clock set_country_flag = utm_secession_clock }
+	}
+	option = {
+		name = utm_oath.35.c
+		trigger = { NOT = { any_owned_province = { has_province_modifier = utm_closed_gates } } }
+		ai_chance = { factor = 50 }
+		every_subject_country = { limit = { OR = { is_subject_of_type = utm_amlharaz_independent_hold is_subject_of_type = utm_amlharaz_loyal_hold is_subject_of_type = utm_dwarven_vassal } } add_liberty_desire = 15 }
+		hidden_effect = { clr_country_flag = utm_secession_clock set_country_flag = utm_secession_clock }
+	}
+}
+
+# The Stones Settle
+country_event = {
+	id = utm_oath.39
+	title = utm_oath.39.t
+	desc = { trigger = { has_country_flag = utm_oaths_renewed has_country_flag = utm_oath_anvil } desc = utm_oath.39.d.renew.anvil }
+	desc = { trigger = { has_country_flag = utm_oaths_renewed has_country_flag = utm_oath_throne } desc = utm_oath.39.d.renew.throne }
+	desc = { trigger = { has_country_flag = utm_war_on_holds has_country_flag = utm_oath_anvil } desc = utm_oath.39.d.war.anvil }
+	desc = { trigger = { has_country_flag = utm_war_on_holds has_country_flag = utm_oath_throne } desc = utm_oath.39.d.war.throne }
+	desc = { trigger = { has_country_flag = utm_oaths_judged } desc = utm_oath.39.d.judge }
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	major = yes
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			remove_country_modifier = utm_broken_anvil
+			remove_country_modifier = utm_broken_throne
+			remove_country_modifier = utm_shaken_oaths
+			utm_open_all_gates = yes
+			clr_country_flag = utm_secession_clock
+			clr_country_flag = utm_crisis_began
+			clr_country_flag = utm_oaths_settled
+			clr_country_flag = utm_absolute_claim
+			clr_country_flag = utm_axes_heard
+			clr_country_flag = utm_stayed_seen
+			clr_country_flag = utm_goblins_came
+			clr_country_flag = utm_kin_refused
+			set_country_flag = utm_oaths_resolved
+			set_variable = { which = utm_holds_griefs value = 0 }
+			country_event = { id = utm_oath.40 days = 3650 }
+		}
+	}
+	option = {
+		name = utm_oath.39.a
+		trigger = { has_country_flag = utm_oaths_renewed has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 100 }
+		add_country_modifier = { name = utm_renewed_anvil duration = -1 }
+		if = { limit = { has_country_flag = utm_oath_anvil } add_country_modifier = { name = utm_oath_anvil_mod duration = -1 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 20 }
+		add_stability = 1
+	}
+	option = {
+		name = utm_oath.39.b
+		trigger = { has_country_flag = utm_oaths_renewed has_country_flag = utm_oath_throne }
+		ai_chance = { factor = 100 }
+		add_country_modifier = { name = utm_renewed_throne duration = -1 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 20 }
+		add_stability = 1
+	}
+	option = {
+		name = utm_oath.39.c
+		trigger = { has_country_flag = utm_war_on_holds }
+		ai_chance = { factor = 100 }
+		add_country_modifier = { name = utm_crown_unbound duration = -1 }
+		if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = 10 } }
+		add_stability = 1
+	}
+	option = {
+		name = utm_oath.39.d
+		trigger = { has_country_flag = utm_oaths_judged }
+		ai_chance = { factor = 100 }
+		add_country_modifier = { name = utm_judged_oaths duration = -1 }
+		if = { limit = { has_country_flag = utm_oath_anvil } add_country_modifier = { name = utm_oath_anvil_mod duration = -1 } }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+		add_stability = 1
+	}
+}
+
+# What the Stones Remember
+country_event = {
+	id = utm_oath.40
+	title = utm_oath.40.t
+	desc = { trigger = { has_country_flag = utm_oaths_renewed } desc = utm_oath.40.d.renew }
+	desc = { trigger = { has_country_flag = utm_war_on_holds } desc = utm_oath.40.d.war }
+	desc = { trigger = { has_country_flag = utm_oaths_judged } desc = utm_oath.40.d.judge }
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_oaths_resolved has_estate = utm_estate_holds
+	}
+	option = {
+		name = utm_oath.40.a
+		trigger = { has_country_flag = utm_oaths_renewed }
+		ai_chance = { factor = 100 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+		add_prestige = 10
+		add_stability_or_adm_power = yes
+	}
+	option = {
+		name = utm_oath.40.b
+		trigger = { has_country_flag = utm_war_on_holds }
+		ai_chance = { factor = 50 }
+		add_mil_power = 100
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+	}
+	option = {
+		name = utm_oath.40.c
+		trigger = { has_country_flag = utm_war_on_holds }
+		ai_chance = { factor = 50 }
+		add_mil_power = -50
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 15 }
+	}
+	option = {
+		name = utm_oath.40.d
+		trigger = { has_country_flag = utm_oaths_judged }
+		ai_chance = { factor = 100 }
+		add_dip_power = 100
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 }
+	}
+}
+
+# A Banner Lowered
+country_event = {
+	id = utm_oath.4
+	title = utm_oath.4.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_oath.4.d.anvil }
+	desc = { trigger = { has_country_flag = utm_oath_throne } desc = utm_oath.4.d.throne }
+	picture = NOBLE_ESTATE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = utm_oath_sworn has_estate = utm_estate_holds
+		NOT = { has_country_flag = utm_oaths_resolved }
+		FROM = { culture_group = dwarven }
+	}
+	option = {
+		name = utm_oath.4.a
+		ai_chance = { factor = 60 }
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+		utm_holds_add_grief = yes
+	}
+	option = {
+		name = utm_oath.4.b
+		trigger = { years_of_income = 0.25 }
+		ai_chance = { factor = 40 }
+		add_years_of_income = -0.25
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 }
+	}
+}

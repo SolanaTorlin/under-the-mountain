@@ -1,0 +1,176 @@
+# GENERE par docs/generer_couronne.py : vertus gravées dans le Hall of the Ancestors (bandeau gauche)
+defined_text = {
+	name = GetUtmVirtue_architectural_visionary
+	text = { localisation_key = utm_anc_v_architectural_visionary trigger = { has_country_flag = utm_recorded_architectural_visionary } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_benevolent
+	text = { localisation_key = utm_anc_v_benevolent trigger = { has_country_flag = utm_recorded_benevolent } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_bold_fighter
+	text = { localisation_key = utm_anc_v_bold_fighter trigger = { has_country_flag = utm_recorded_bold_fighter } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_calm
+	text = { localisation_key = utm_anc_v_calm trigger = { has_country_flag = utm_recorded_calm } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_careful
+	text = { localisation_key = utm_anc_v_careful trigger = { has_country_flag = utm_recorded_careful } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_charismatic_negotiator
+	text = { localisation_key = utm_anc_v_charismatic_negotiator trigger = { has_country_flag = utm_recorded_charismatic_negotiator } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_conqueror
+	text = { localisation_key = utm_anc_v_conqueror trigger = { has_country_flag = utm_recorded_conqueror } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_entrepreneur
+	text = { localisation_key = utm_anc_v_entrepreneur trigger = { has_country_flag = utm_recorded_entrepreneur } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_expansionist
+	text = { localisation_key = utm_anc_v_expansionist trigger = { has_country_flag = utm_recorded_expansionist } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_fierce_negotiator
+	text = { localisation_key = utm_anc_v_fierce_negotiator trigger = { has_country_flag = utm_recorded_fierce_negotiator } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_free_thinker
+	text = { localisation_key = utm_anc_v_free_thinker trigger = { has_country_flag = utm_recorded_free_thinker } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_humane
+	text = { localisation_key = utm_anc_v_humane trigger = { has_country_flag = utm_recorded_humane } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_incorruptible
+	text = { localisation_key = utm_anc_v_incorruptible trigger = { has_country_flag = utm_recorded_incorruptible } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_industrious
+	text = { localisation_key = utm_anc_v_industrious trigger = { has_country_flag = utm_recorded_industrious } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_inspiring_leader
+	text = { localisation_key = utm_anc_v_inspiring_leader trigger = { has_country_flag = utm_recorded_inspiring_leader } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_intricate_web_weaver
+	text = { localisation_key = utm_anc_v_intricate_web_weaver trigger = { has_country_flag = utm_recorded_intricate_web_weaver } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_just
+	text = { localisation_key = utm_anc_v_just trigger = { has_country_flag = utm_recorded_just } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_kind_hearted
+	text = { localisation_key = utm_anc_v_kind_hearted trigger = { has_country_flag = utm_recorded_kind_hearted } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_lawgiver
+	text = { localisation_key = utm_anc_v_lawgiver trigger = { has_country_flag = utm_recorded_lawgiver } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_martial_educator
+	text = { localisation_key = utm_anc_v_martial_educator trigger = { has_country_flag = utm_recorded_martial_educator } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_midas_touched
+	text = { localisation_key = utm_anc_v_midas_touched trigger = { has_country_flag = utm_recorded_midas_touched } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_navigator
+	text = { localisation_key = utm_anc_v_navigator trigger = { has_country_flag = utm_recorded_navigator } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_patron_of_arts
+	text = { localisation_key = utm_anc_v_patron_of_arts trigger = { has_country_flag = utm_recorded_patron_of_arts } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_pious
+	text = { localisation_key = utm_anc_v_pious trigger = { has_country_flag = utm_recorded_pious } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_reformist
+	text = { localisation_key = utm_anc_v_reformist trigger = { has_country_flag = utm_recorded_reformist } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_renowned_adventurer
+	text = { localisation_key = utm_anc_v_renowned_adventurer trigger = { has_country_flag = utm_recorded_renowned_adventurer } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_righteous
+	text = { localisation_key = utm_anc_v_righteous trigger = { has_country_flag = utm_recorded_righteous } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_scholar
+	text = { localisation_key = utm_anc_v_scholar trigger = { has_country_flag = utm_recorded_scholar } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_secretive
+	text = { localisation_key = utm_anc_v_secretive trigger = { has_country_flag = utm_recorded_secretive } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_silver_tongue
+	text = { localisation_key = utm_anc_v_silver_tongue trigger = { has_country_flag = utm_recorded_silver_tongue } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_strict
+	text = { localisation_key = utm_anc_v_strict trigger = { has_country_flag = utm_recorded_strict } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_tactical_genius
+	text = { localisation_key = utm_anc_v_tactical_genius trigger = { has_country_flag = utm_recorded_tactical_genius } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_well_advised
+	text = { localisation_key = utm_anc_v_well_advised trigger = { has_country_flag = utm_recorded_well_advised } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_well_connected
+	text = { localisation_key = utm_anc_v_well_connected trigger = { has_country_flag = utm_recorded_well_connected } }
+	text = { localisation_key = utm_anc_v_empty }
+}
+defined_text = {
+	name = GetUtmVirtue_zealot
+	text = { localisation_key = utm_anc_v_zealot trigger = { has_country_flag = utm_recorded_zealot } }
+	text = { localisation_key = utm_anc_v_empty }
+}

@@ -1,0 +1,32 @@
+# Griffon Dive Bomber
+# This focuses on dealing morale damage and on fire defense
+
+type = artillery
+unit_type = 
+
+maneuver = 2
+offensive_morale = 3
+defensive_morale = 3
+offensive_fire = 3
+defensive_fire = 4
+offensive_shock = 1
+defensive_shock = 2
+
+trigger = {
+	NOT = {
+	religion = infernal_court
+	}
+	OR = { 
+		unit_type = tech_cannorian
+		unit_type = tech_elven
+		unit_type = tech_west_dwarven
+		unit_type = tech_halfling
+		unit_type = tech_gnomish
+		unit_type = tech_goblin
+		unit_type = tech_orcish
+			}
+	OR = {
+	tag = B02
+	was_tag = B02
+	}
+}

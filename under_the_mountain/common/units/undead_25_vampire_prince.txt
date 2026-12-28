@@ -1,0 +1,17 @@
+# Royal Mortar
+# This focuses on dealing morale damage and on fire defense
+
+type = artillery
+unit_type = tech_undead
+
+maneuver = 2
+offensive_morale = 3
+defensive_morale = 3
+offensive_fire = 3
+defensive_fire = 4
+offensive_shock = 1
+defensive_shock = 2
+
+trigger = {	
+	has_country_flag = has_vampires_estate
+	}

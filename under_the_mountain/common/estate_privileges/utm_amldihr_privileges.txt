@@ -1,0 +1,62 @@
+# GENERE par docs/generer_lot4.py : CB et privileges repris du mod Hold of Amldihr (renommes en utm_)
+
+utm_estate_adventurer_cavern_exploration = {
+	icon = privilege_dev_cost_mountain
+	max_absolutism = -5
+	conditional_modifier = { trigger = { has_absolutism_reduction_for_estate_privileges = yes } modifier = { max_absolutism = 1 } }
+	influence = 0.05
+	loyalty = 0.05
+	is_valid = {
+		has_country_flag = utm_under_mountain
+	}
+	can_select = {
+		any_owned_province = {
+			OR = {
+				has_terrain = cavern
+			}
+		}
+	}
+	on_granted = {
+		custom_tooltip = utm_estate_adventurer_cavern_exploration_gt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_terrain = cavern
+				}
+				add_province_modifier = {
+					name = utm_estate_adventurer_cavern_exploration_mod
+					duration = -1
+				}
+			}
+		}
+	}
+	on_revoked = {
+		custom_tooltip = utm_estate_adventurer_cavern_exploration_rt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_province_modifier = utm_estate_adventurer_cavern_exploration_mod
+				}
+				remove_province_modifier = utm_estate_adventurer_cavern_exploration_mod
+			}
+		}
+	}
+	penalties = {
+	}
+	benefits = {
+	}
+	ai_will_do = {
+		factor = 100
+		modifier = {
+			factor = 2
+			num_of_owned_provinces_with = {
+					has_terrain = cavern
+				value = 8
+			}
+		}
+		modifier = {
+			factor = 0
+			is_absolutism_active = yes
+		}
+	}
+}

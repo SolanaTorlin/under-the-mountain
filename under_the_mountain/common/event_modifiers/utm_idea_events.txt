@@ -1,0 +1,79 @@
+# GENERE par docs/generer_evenements_idees.py
+utm_reclaiming_fervour = {
+	global_colonial_growth = 15
+}
+
+utm_ancestral_halls = {
+	local_development_cost = -0.1
+}
+
+utm_blocked_road = {
+	movement_speed = -0.1
+}
+
+utm_engineers_grant = {
+	movement_speed = 0.05
+	land_attrition = -0.05
+}
+
+utm_sealed_gates = {
+	garrison_size = 0.15
+}
+
+utm_flooded_shafts = {
+	land_attrition = 0.1
+}
+
+utm_sapper_methods = {
+	siege_ability = 0.1
+}
+
+utm_paid_wardens = {
+	garrison_size = 0.2
+}
+
+utm_unpaid_wardens = {
+	global_unrest = 1
+}
+
+utm_detour = {
+	movement_speed = -0.05
+}
+
+utm_marching_song = {
+	land_morale = 0.05
+}
+
+utm_kinship_tablets = {
+	diplomatic_annexation_cost = -0.1
+}
+
+utm_ruined_forge = {
+	local_production_efficiency = -0.25
+}
+
+utm_hold_census = {
+	governing_capacity_modifier = 0.05
+}
+
+utm_renewed_runes = {
+	global_tax_modifier = 0.05
+}
+
+utm_iron_order = {
+	global_unrest = -1
+}
+
+utm_alehall_feud = {
+	global_unrest = 1
+}
+
+utm_ancestral_ledger = {
+	advisor_cost = -0.1
+}
+
+utm_foul_air = {
+	local_production_efficiency = -0.1
+	local_tax_modifier = -0.1
+}
+

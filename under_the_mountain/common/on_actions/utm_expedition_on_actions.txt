@@ -1,0 +1,7 @@
+# GENERE par docs/generer_expeditions.py : Deep Surveyors (EU4 fusionne les on_actions des mods)
+on_colony_finished = {
+	events = { utm.6 }
+}
+on_startup = {
+	events = { utm.7 }
+}

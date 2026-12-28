@@ -1,0 +1,32 @@
+# GENERE par docs/generer_gemmes.py : pieces du Dwarovkron
+
+# Appele au debut de transfer_dwarovkron_fragments (portee : le pays annexe, ROOT : l'annexeur).
+# Deux chemins (v0.66) : sujet integre par annexion diplomatique -> utm_gem.11 (pacifique, sans hostilite des nains) ;
+# sinon (reprise d'un hold par la guerre) -> utm_gem.10 (conquete, -50 d'opinion chez tous les nains).
+utm_gem_torn_away = {
+	if = {
+		limit = { culture_group = dwarven utm_holds_crown_piece = yes }
+		hidden_effect = {
+			save_event_target_as = utm_gem_loser
+			ROOT = {
+				every_owned_province = {
+					limit = { culture = event_target:utm_gem_loser }
+					set_province_flag = utm_heirloom_land
+				}
+			}
+			if = {
+				limit = { is_subject_of = ROOT }
+				ROOT = { country_event = { id = utm_gem.11 } }
+			}
+			else = {
+				ROOT = {
+					every_known_country = {
+						limit = { culture_group = dwarven }
+						add_opinion = { who = ROOT modifier = utm_tore_a_gem_away }
+					}
+					country_event = { id = utm_gem.10 }
+				}
+			}
+		}
+	}
+}

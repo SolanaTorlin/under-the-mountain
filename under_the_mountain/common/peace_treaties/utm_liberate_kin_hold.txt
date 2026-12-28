@@ -1,0 +1,423 @@
+# GENERE par docs/generer_cb.py : liberation du hold vise, mis en union personnelle avec nous
+po_utm_liberate_kin_hold = {
+	category = 6
+	power_projection = humiliated_rival
+	power_cost_base = 0
+	prestige_base = 0.15
+	ae_base = 0.2
+	warscore_cost = {
+		all_provinces = 10.0
+		no_provinces = 0.0
+		owner_keeps = 0.0
+		conquered = 0.0
+		returned_core = 0.0
+		released_nation = 0.0
+		cancelled_subject = 0.0
+		concede_colonial_region = 0.0
+	}
+	warscore_cap = 100
+	requires_demand_independence = no
+	is_make_subject = no
+	requires_is_allowed = yes
+
+	is_visible = {
+		is_in_war = { casus_belli = cb_utm_shield_of_kin }
+		FROM = { OR = { owns = 2863 owns = 4247 owns = 4266 owns = 4039 owns = 4124 owns = 4238 owns = 2931 owns = 4093 owns = 4350 owns = 4100 owns = 2973 owns = 2914 owns = 4284 owns = 4311 owns = 4119 owns = 2963 owns = 4323 owns = 2942 owns = 4236 owns = 4056 owns = 4265 owns = 2868 owns = 4078 owns = 4208 owns = 4147 owns = 4020 owns = 4217 owns = 4218 owns = 4097 } }
+	}
+	is_allowed = {
+		always = yes
+	}
+	effect = {
+		if = {
+			limit = {
+				FROM = { owns = 2863 }
+				is_in_war = { war_goal_province = 2863 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 2863
+					released_tag = I07
+					culture = agate_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4247 }
+				is_in_war = { war_goal_province = 4247 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4247
+					released_tag = H79
+					culture = amber_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4266 }
+				is_in_war = { war_goal_province = 4266 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4266
+					released_tag = I20
+					culture = amethyst_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4039 }
+				is_in_war = { war_goal_province = 4039 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4039
+					released_tag = I16
+					culture = basalt_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4124 }
+				is_in_war = { war_goal_province = 4124 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4124
+					released_tag = H78
+					culture = citrine_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4238 }
+				is_in_war = { war_goal_province = 4238 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4238
+					released_tag = I12
+					culture = cobalt_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 2931 }
+				is_in_war = { war_goal_province = 2931 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 2931
+					released_tag = I06
+					culture = dagrite_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4093 }
+				is_in_war = { war_goal_province = 4093 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4093
+					released_tag = H76
+					culture = diamond_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4350 }
+				is_in_war = { war_goal_province = 4350 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4350
+					released_tag = I21
+					culture = emerald_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4100 }
+				is_in_war = { war_goal_province = 4100 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4100
+					released_tag = I13
+					culture = flint_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 2973 }
+				is_in_war = { war_goal_province = 2973 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 2973
+					released_tag = H77
+					culture = garnet_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 2914 }
+				is_in_war = { war_goal_province = 2914 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 2914
+					released_tag = F47
+					culture = gold_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4284 }
+				is_in_war = { war_goal_province = 4284 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4284
+					released_tag = I19
+					culture = granite_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4311 }
+				is_in_war = { war_goal_province = 4311 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4311
+					released_tag = I22
+					culture = jade_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4119 }
+				is_in_war = { war_goal_province = 4119 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4119
+					released_tag = I01
+					culture = kronium_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 2963 }
+				is_in_war = { war_goal_province = 2963 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 2963
+					released_tag = I10
+					culture = lead_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4323 }
+				is_in_war = { war_goal_province = 4323 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4323
+					released_tag = I25
+					culture = malachite_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 2942 }
+				is_in_war = { war_goal_province = 2942 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 2942
+					released_tag = I11
+					culture = marble_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4236 }
+				is_in_war = { war_goal_province = 4236 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4236
+					released_tag = I05
+					culture = mithril_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4056 }
+				is_in_war = { war_goal_province = 4056 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4056
+					released_tag = I09
+					culture = opal_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4265 }
+				is_in_war = { war_goal_province = 4265 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4265
+					released_tag = I18
+					culture = peridot_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 2868 }
+				is_in_war = { war_goal_province = 2868 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 2868
+					released_tag = I08
+					culture = platinum_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4078 }
+				is_in_war = { war_goal_province = 4078 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4078
+					released_tag = I15
+					culture = pyrite_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4208 }
+				is_in_war = { war_goal_province = 4208 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4208
+					released_tag = I02
+					culture = quartz_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4147 }
+				is_in_war = { war_goal_province = 4147 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4147
+					released_tag = I04
+					culture = ramsteel_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4020 }
+				is_in_war = { war_goal_province = 4020 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4020
+					released_tag = I03
+					culture = sapphire_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4217 }
+				is_in_war = { war_goal_province = 4217 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4217
+					released_tag = I14
+					culture = titanium_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4218 }
+				is_in_war = { war_goal_province = 4218 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4218
+					released_tag = I17
+					culture = topaz_dwarf
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = { owns = 4097 }
+				is_in_war = { war_goal_province = 4097 }
+			}
+			FROM = {
+				gor_vazumbrog_restore_hold = {
+					hold_province = 4097
+					released_tag = B36
+					culture = ruby_dwarf
+				}
+			}
+		}
+
+		custom_tooltip = cb_reclaim_hold_tooltip
+	}
+	ai_weight = {
+		export_to_variable = {
+			variable_name = ai_value
+			value = trigger_value:always
+		}
+		set_variable = {
+			ai_value = 5000
+		}
+		limit = {
+			always = yes
+		}
+	}
+}

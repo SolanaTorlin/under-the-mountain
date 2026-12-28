@@ -1,0 +1,33 @@
+# GENERE par docs/generer_underhill.py : Underhill, mission II des Missions of the King
+utm_underhill_ready = {
+	OR = {
+		AND = {
+			capital_scope = { OR = { region = west_dwarovar_region region = serpents_vale_region } }
+			4119 = { owned_by = ROOT }
+			4122 = { country_or_subject_holds = ROOT }
+			4128 = { country_or_subject_holds = ROOT }
+			4149 = { country_or_subject_holds = ROOT }
+		}
+		AND = {
+			capital_scope = { OR = { region = serpentreach_region } }
+			4093 = { owned_by = ROOT }
+			2942 = { country_or_subject_holds = ROOT }
+			4238 = { country_or_subject_holds = ROOT }
+			4100 = { country_or_subject_holds = ROOT }
+		}
+		AND = {
+			capital_scope = { OR = { region = middle_dwarovar_region } }
+			4124 = { owned_by = ROOT }
+			4078 = { country_or_subject_holds = ROOT }
+			2914 = { country_or_subject_holds = ROOT }
+			4217 = { country_or_subject_holds = ROOT }
+		}
+		AND = {
+			capital_scope = { OR = { region = tree_of_stone_region region = jade_mines_region } }
+			4311 = { owned_by = ROOT }
+			4313 = { country_or_subject_holds = ROOT }
+			4350 = { country_or_subject_holds = ROOT }
+			4323 = { country_or_subject_holds = ROOT }
+		}
+	}
+}

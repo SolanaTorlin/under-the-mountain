@@ -1,0 +1,43 @@
+# Cave Troll Gunnery Crew
+# Simply more firepower than chambered demi cannon
+
+type = artillery
+unit_type = tech_elven
+
+maneuver = 2
+offensive_morale = 1
+defensive_morale = 1
+offensive_fire = 3
+defensive_fire = 2
+offensive_shock = 1
+defensive_shock = 2
+
+trigger = {
+	NOT = {
+	religion = infernal_court
+	}
+		NOT = {
+			tag_was = H52
+			tag = H52
+			tag_was = H53
+			tag = H53
+				}
+		NOT = {
+			tag_was = Z43
+			tag = Z43
+			tag_was = Z44
+			tag = Z44
+				}
+		NOT = {
+			tag_was = Z97
+			tag = Z97
+				}
+		NOT = {
+			tag_was = B02
+			tag = B02
+				}
+		NOT = {
+			tag_was = B58
+			tag = B58
+				}
+}

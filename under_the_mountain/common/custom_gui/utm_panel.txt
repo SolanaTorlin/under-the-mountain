@@ -1,0 +1,325 @@
+# GENERE par docs/generer_savoirs.py : ne pas modifier a la main.
+# Panneau compact sur la colonne des navires ; clic = fenetre detaillee (parchemin) sur les tables
+
+custom_button = { name = utm_side_bg potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } } tooltip = utm_side_click_tt effect = { set_country_flag = utm_detail_open country_event = { id = utm.4 days = 1 } } }
+custom_icon = { name = utm_side_banner potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } } tooltip = utm_side_title_tt }
+custom_text_box = { name = utm_side_title potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } } tooltip = utm_side_title_tt }
+custom_icon = { name = utm_cur_frame potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } } tooltip = utm_side_cur_tt }
+custom_text_box = { name = utm_side_cur potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } } tooltip = utm_side_cur_tt }
+custom_icon = {
+	name = utm_cur_icon
+	potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } }
+	tooltip = utm_side_cur_tt
+	frame = { number = 33 trigger = { dip_tech = 32 } }
+	frame = { number = 32 trigger = { dip_tech = 31 } }
+	frame = { number = 31 trigger = { dip_tech = 30 } }
+	frame = { number = 30 trigger = { dip_tech = 29 } }
+	frame = { number = 29 trigger = { dip_tech = 28 } }
+	frame = { number = 28 trigger = { dip_tech = 27 } }
+	frame = { number = 27 trigger = { dip_tech = 26 } }
+	frame = { number = 26 trigger = { dip_tech = 25 } }
+	frame = { number = 25 trigger = { dip_tech = 24 } }
+	frame = { number = 24 trigger = { dip_tech = 23 } }
+	frame = { number = 23 trigger = { dip_tech = 22 } }
+	frame = { number = 22 trigger = { dip_tech = 21 } }
+	frame = { number = 21 trigger = { dip_tech = 20 } }
+	frame = { number = 20 trigger = { dip_tech = 19 } }
+	frame = { number = 19 trigger = { dip_tech = 18 } }
+	frame = { number = 18 trigger = { dip_tech = 17 } }
+	frame = { number = 17 trigger = { dip_tech = 16 } }
+	frame = { number = 16 trigger = { dip_tech = 15 } }
+	frame = { number = 15 trigger = { dip_tech = 14 } }
+	frame = { number = 14 trigger = { dip_tech = 13 } }
+	frame = { number = 13 trigger = { dip_tech = 12 } }
+	frame = { number = 12 trigger = { dip_tech = 11 } }
+	frame = { number = 11 trigger = { dip_tech = 10 } }
+	frame = { number = 10 trigger = { dip_tech = 9 } }
+	frame = { number = 9 trigger = { dip_tech = 8 } }
+	frame = { number = 8 trigger = { dip_tech = 7 } }
+	frame = { number = 7 trigger = { dip_tech = 6 } }
+	frame = { number = 6 trigger = { dip_tech = 5 } }
+	frame = { number = 5 trigger = { dip_tech = 4 } }
+	frame = { number = 4 trigger = { dip_tech = 3 } }
+	frame = { number = 3 trigger = { dip_tech = 2 } }
+	frame = { number = 2 trigger = { dip_tech = 1 } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_side_v1_1 potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { NOT = { dip_tech = 1 } AND = { dip_tech = 1 NOT = { dip_tech = 2 } } AND = { dip_tech = 3 NOT = { dip_tech = 4 } } AND = { dip_tech = 4 NOT = { dip_tech = 5 } } AND = { dip_tech = 8 NOT = { dip_tech = 9 } } AND = { dip_tech = 10 NOT = { dip_tech = 11 } } AND = { dip_tech = 14 NOT = { dip_tech = 15 } } AND = { dip_tech = 16 NOT = { dip_tech = 17 } } AND = { dip_tech = 17 NOT = { dip_tech = 18 } } AND = { dip_tech = 20 NOT = { dip_tech = 21 } } AND = { dip_tech = 22 NOT = { dip_tech = 23 } } AND = { dip_tech = 23 NOT = { dip_tech = 24 } } AND = { dip_tech = 24 NOT = { dip_tech = 25 } } AND = { dip_tech = 26 NOT = { dip_tech = 27 } } AND = { dip_tech = 28 NOT = { dip_tech = 29 } } AND = { dip_tech = 30 NOT = { dip_tech = 31 } } AND = { dip_tech = 31 NOT = { dip_tech = 32 } } AND = { dip_tech = 32 NOT = { dip_tech = 33 } } } } tooltip = utm_side_bonus_1_tt }
+custom_icon = {
+	name = utm_side_b1_1
+	potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { NOT = { dip_tech = 1 } AND = { dip_tech = 1 NOT = { dip_tech = 2 } } AND = { dip_tech = 3 NOT = { dip_tech = 4 } } AND = { dip_tech = 4 NOT = { dip_tech = 5 } } AND = { dip_tech = 8 NOT = { dip_tech = 9 } } AND = { dip_tech = 10 NOT = { dip_tech = 11 } } AND = { dip_tech = 14 NOT = { dip_tech = 15 } } AND = { dip_tech = 16 NOT = { dip_tech = 17 } } AND = { dip_tech = 17 NOT = { dip_tech = 18 } } AND = { dip_tech = 20 NOT = { dip_tech = 21 } } AND = { dip_tech = 22 NOT = { dip_tech = 23 } } AND = { dip_tech = 23 NOT = { dip_tech = 24 } } AND = { dip_tech = 24 NOT = { dip_tech = 25 } } AND = { dip_tech = 26 NOT = { dip_tech = 27 } } AND = { dip_tech = 28 NOT = { dip_tech = 29 } } AND = { dip_tech = 30 NOT = { dip_tech = 31 } } AND = { dip_tech = 31 NOT = { dip_tech = 32 } } AND = { dip_tech = 32 NOT = { dip_tech = 33 } } } }
+	tooltip = utm_side_bonus_1_tt
+	frame = { number = 7 trigger = { dip_tech = 32 } }
+	frame = { number = 11 trigger = { dip_tech = 31 } }
+	frame = { number = 29 trigger = { dip_tech = 30 } }
+	frame = { number = 28 trigger = { dip_tech = 29 } }
+	frame = { number = 27 trigger = { dip_tech = 28 } }
+	frame = { number = 4 trigger = { dip_tech = 27 } }
+	frame = { number = 26 trigger = { dip_tech = 26 } }
+	frame = { number = 25 trigger = { dip_tech = 25 } }
+	frame = { number = 17 trigger = { dip_tech = 24 } }
+	frame = { number = 24 trigger = { dip_tech = 23 } }
+	frame = { number = 23 trigger = { dip_tech = 22 } }
+	frame = { number = 22 trigger = { dip_tech = 21 } }
+	frame = { number = 21 trigger = { dip_tech = 20 } }
+	frame = { number = 20 trigger = { dip_tech = 19 } }
+	frame = { number = 19 trigger = { dip_tech = 18 } }
+	frame = { number = 3 trigger = { dip_tech = 17 } }
+	frame = { number = 18 trigger = { dip_tech = 16 } }
+	frame = { number = 17 trigger = { dip_tech = 15 } }
+	frame = { number = 16 trigger = { dip_tech = 14 } }
+	frame = { number = 15 trigger = { dip_tech = 13 } }
+	frame = { number = 14 trigger = { dip_tech = 12 } }
+	frame = { number = 4 trigger = { dip_tech = 11 } }
+	frame = { number = 13 trigger = { dip_tech = 10 } }
+	frame = { number = 12 trigger = { dip_tech = 9 } }
+	frame = { number = 11 trigger = { dip_tech = 8 } }
+	frame = { number = 10 trigger = { dip_tech = 7 } }
+	frame = { number = 9 trigger = { dip_tech = 6 } }
+	frame = { number = 8 trigger = { dip_tech = 5 } }
+	frame = { number = 7 trigger = { dip_tech = 4 } }
+	frame = { number = 6 trigger = { dip_tech = 3 } }
+	frame = { number = 4 trigger = { dip_tech = 2 } }
+	frame = { number = 3 trigger = { dip_tech = 1 } }
+	frame = { number = 2 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_side_v2_1 potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { AND = { dip_tech = 2 NOT = { dip_tech = 3 } } AND = { dip_tech = 5 NOT = { dip_tech = 6 } } AND = { dip_tech = 9 NOT = { dip_tech = 10 } } AND = { dip_tech = 12 NOT = { dip_tech = 13 } } AND = { dip_tech = 13 NOT = { dip_tech = 14 } } AND = { dip_tech = 15 NOT = { dip_tech = 16 } } AND = { dip_tech = 18 NOT = { dip_tech = 19 } } AND = { dip_tech = 21 NOT = { dip_tech = 22 } } AND = { dip_tech = 25 NOT = { dip_tech = 26 } } AND = { dip_tech = 27 NOT = { dip_tech = 28 } } } } tooltip = utm_side_bonus_1_tt }
+custom_icon = {
+	name = utm_side_b2_1
+	potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { AND = { dip_tech = 2 NOT = { dip_tech = 3 } } AND = { dip_tech = 5 NOT = { dip_tech = 6 } } AND = { dip_tech = 9 NOT = { dip_tech = 10 } } AND = { dip_tech = 12 NOT = { dip_tech = 13 } } AND = { dip_tech = 13 NOT = { dip_tech = 14 } } AND = { dip_tech = 15 NOT = { dip_tech = 16 } } AND = { dip_tech = 18 NOT = { dip_tech = 19 } } AND = { dip_tech = 21 NOT = { dip_tech = 22 } } AND = { dip_tech = 25 NOT = { dip_tech = 26 } } AND = { dip_tech = 27 NOT = { dip_tech = 28 } } } }
+	tooltip = utm_side_bonus_1_tt
+	frame = { number = 7 trigger = { dip_tech = 32 } }
+	frame = { number = 11 trigger = { dip_tech = 31 } }
+	frame = { number = 29 trigger = { dip_tech = 30 } }
+	frame = { number = 28 trigger = { dip_tech = 29 } }
+	frame = { number = 27 trigger = { dip_tech = 28 } }
+	frame = { number = 4 trigger = { dip_tech = 27 } }
+	frame = { number = 26 trigger = { dip_tech = 26 } }
+	frame = { number = 25 trigger = { dip_tech = 25 } }
+	frame = { number = 17 trigger = { dip_tech = 24 } }
+	frame = { number = 24 trigger = { dip_tech = 23 } }
+	frame = { number = 23 trigger = { dip_tech = 22 } }
+	frame = { number = 22 trigger = { dip_tech = 21 } }
+	frame = { number = 21 trigger = { dip_tech = 20 } }
+	frame = { number = 20 trigger = { dip_tech = 19 } }
+	frame = { number = 19 trigger = { dip_tech = 18 } }
+	frame = { number = 3 trigger = { dip_tech = 17 } }
+	frame = { number = 18 trigger = { dip_tech = 16 } }
+	frame = { number = 17 trigger = { dip_tech = 15 } }
+	frame = { number = 16 trigger = { dip_tech = 14 } }
+	frame = { number = 15 trigger = { dip_tech = 13 } }
+	frame = { number = 14 trigger = { dip_tech = 12 } }
+	frame = { number = 4 trigger = { dip_tech = 11 } }
+	frame = { number = 13 trigger = { dip_tech = 10 } }
+	frame = { number = 12 trigger = { dip_tech = 9 } }
+	frame = { number = 11 trigger = { dip_tech = 8 } }
+	frame = { number = 10 trigger = { dip_tech = 7 } }
+	frame = { number = 9 trigger = { dip_tech = 6 } }
+	frame = { number = 8 trigger = { dip_tech = 5 } }
+	frame = { number = 7 trigger = { dip_tech = 4 } }
+	frame = { number = 6 trigger = { dip_tech = 3 } }
+	frame = { number = 4 trigger = { dip_tech = 2 } }
+	frame = { number = 3 trigger = { dip_tech = 1 } }
+	frame = { number = 2 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_side_v2_2 potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { AND = { dip_tech = 2 NOT = { dip_tech = 3 } } AND = { dip_tech = 5 NOT = { dip_tech = 6 } } AND = { dip_tech = 9 NOT = { dip_tech = 10 } } AND = { dip_tech = 12 NOT = { dip_tech = 13 } } AND = { dip_tech = 13 NOT = { dip_tech = 14 } } AND = { dip_tech = 15 NOT = { dip_tech = 16 } } AND = { dip_tech = 18 NOT = { dip_tech = 19 } } AND = { dip_tech = 21 NOT = { dip_tech = 22 } } AND = { dip_tech = 25 NOT = { dip_tech = 26 } } AND = { dip_tech = 27 NOT = { dip_tech = 28 } } } } tooltip = utm_side_bonus_2_tt }
+custom_icon = {
+	name = utm_side_b2_2
+	potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { AND = { dip_tech = 2 NOT = { dip_tech = 3 } } AND = { dip_tech = 5 NOT = { dip_tech = 6 } } AND = { dip_tech = 9 NOT = { dip_tech = 10 } } AND = { dip_tech = 12 NOT = { dip_tech = 13 } } AND = { dip_tech = 13 NOT = { dip_tech = 14 } } AND = { dip_tech = 15 NOT = { dip_tech = 16 } } AND = { dip_tech = 18 NOT = { dip_tech = 19 } } AND = { dip_tech = 21 NOT = { dip_tech = 22 } } AND = { dip_tech = 25 NOT = { dip_tech = 26 } } AND = { dip_tech = 27 NOT = { dip_tech = 28 } } } }
+	tooltip = utm_side_bonus_2_tt
+	frame = { number = 1 trigger = { dip_tech = 32 } }
+	frame = { number = 1 trigger = { dip_tech = 31 } }
+	frame = { number = 1 trigger = { dip_tech = 30 } }
+	frame = { number = 30 trigger = { dip_tech = 29 } }
+	frame = { number = 1 trigger = { dip_tech = 28 } }
+	frame = { number = 36 trigger = { dip_tech = 27 } }
+	frame = { number = 1 trigger = { dip_tech = 26 } }
+	frame = { number = 35 trigger = { dip_tech = 25 } }
+	frame = { number = 1 trigger = { dip_tech = 24 } }
+	frame = { number = 1 trigger = { dip_tech = 23 } }
+	frame = { number = 1 trigger = { dip_tech = 22 } }
+	frame = { number = 36 trigger = { dip_tech = 21 } }
+	frame = { number = 1 trigger = { dip_tech = 20 } }
+	frame = { number = 31 trigger = { dip_tech = 19 } }
+	frame = { number = 30 trigger = { dip_tech = 18 } }
+	frame = { number = 1 trigger = { dip_tech = 17 } }
+	frame = { number = 1 trigger = { dip_tech = 16 } }
+	frame = { number = 36 trigger = { dip_tech = 15 } }
+	frame = { number = 1 trigger = { dip_tech = 14 } }
+	frame = { number = 35 trigger = { dip_tech = 13 } }
+	frame = { number = 30 trigger = { dip_tech = 12 } }
+	frame = { number = 5 trigger = { dip_tech = 11 } }
+	frame = { number = 1 trigger = { dip_tech = 10 } }
+	frame = { number = 35 trigger = { dip_tech = 9 } }
+	frame = { number = 1 trigger = { dip_tech = 8 } }
+	frame = { number = 2 trigger = { dip_tech = 7 } }
+	frame = { number = 33 trigger = { dip_tech = 6 } }
+	frame = { number = 35 trigger = { dip_tech = 5 } }
+	frame = { number = 1 trigger = { dip_tech = 4 } }
+	frame = { number = 1 trigger = { dip_tech = 3 } }
+	frame = { number = 5 trigger = { dip_tech = 2 } }
+	frame = { number = 1 trigger = { dip_tech = 1 } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_side_v3_1 potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { AND = { dip_tech = 6 NOT = { dip_tech = 7 } } AND = { dip_tech = 7 NOT = { dip_tech = 8 } } AND = { dip_tech = 11 NOT = { dip_tech = 12 } } AND = { dip_tech = 19 NOT = { dip_tech = 20 } } AND = { dip_tech = 29 NOT = { dip_tech = 30 } } } } tooltip = utm_side_bonus_1_tt }
+custom_icon = {
+	name = utm_side_b3_1
+	potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { AND = { dip_tech = 6 NOT = { dip_tech = 7 } } AND = { dip_tech = 7 NOT = { dip_tech = 8 } } AND = { dip_tech = 11 NOT = { dip_tech = 12 } } AND = { dip_tech = 19 NOT = { dip_tech = 20 } } AND = { dip_tech = 29 NOT = { dip_tech = 30 } } } }
+	tooltip = utm_side_bonus_1_tt
+	frame = { number = 7 trigger = { dip_tech = 32 } }
+	frame = { number = 11 trigger = { dip_tech = 31 } }
+	frame = { number = 29 trigger = { dip_tech = 30 } }
+	frame = { number = 28 trigger = { dip_tech = 29 } }
+	frame = { number = 27 trigger = { dip_tech = 28 } }
+	frame = { number = 4 trigger = { dip_tech = 27 } }
+	frame = { number = 26 trigger = { dip_tech = 26 } }
+	frame = { number = 25 trigger = { dip_tech = 25 } }
+	frame = { number = 17 trigger = { dip_tech = 24 } }
+	frame = { number = 24 trigger = { dip_tech = 23 } }
+	frame = { number = 23 trigger = { dip_tech = 22 } }
+	frame = { number = 22 trigger = { dip_tech = 21 } }
+	frame = { number = 21 trigger = { dip_tech = 20 } }
+	frame = { number = 20 trigger = { dip_tech = 19 } }
+	frame = { number = 19 trigger = { dip_tech = 18 } }
+	frame = { number = 3 trigger = { dip_tech = 17 } }
+	frame = { number = 18 trigger = { dip_tech = 16 } }
+	frame = { number = 17 trigger = { dip_tech = 15 } }
+	frame = { number = 16 trigger = { dip_tech = 14 } }
+	frame = { number = 15 trigger = { dip_tech = 13 } }
+	frame = { number = 14 trigger = { dip_tech = 12 } }
+	frame = { number = 4 trigger = { dip_tech = 11 } }
+	frame = { number = 13 trigger = { dip_tech = 10 } }
+	frame = { number = 12 trigger = { dip_tech = 9 } }
+	frame = { number = 11 trigger = { dip_tech = 8 } }
+	frame = { number = 10 trigger = { dip_tech = 7 } }
+	frame = { number = 9 trigger = { dip_tech = 6 } }
+	frame = { number = 8 trigger = { dip_tech = 5 } }
+	frame = { number = 7 trigger = { dip_tech = 4 } }
+	frame = { number = 6 trigger = { dip_tech = 3 } }
+	frame = { number = 4 trigger = { dip_tech = 2 } }
+	frame = { number = 3 trigger = { dip_tech = 1 } }
+	frame = { number = 2 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_side_v3_2 potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { AND = { dip_tech = 6 NOT = { dip_tech = 7 } } AND = { dip_tech = 7 NOT = { dip_tech = 8 } } AND = { dip_tech = 11 NOT = { dip_tech = 12 } } AND = { dip_tech = 19 NOT = { dip_tech = 20 } } AND = { dip_tech = 29 NOT = { dip_tech = 30 } } } } tooltip = utm_side_bonus_2_tt }
+custom_icon = {
+	name = utm_side_b3_2
+	potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { AND = { dip_tech = 6 NOT = { dip_tech = 7 } } AND = { dip_tech = 7 NOT = { dip_tech = 8 } } AND = { dip_tech = 11 NOT = { dip_tech = 12 } } AND = { dip_tech = 19 NOT = { dip_tech = 20 } } AND = { dip_tech = 29 NOT = { dip_tech = 30 } } } }
+	tooltip = utm_side_bonus_2_tt
+	frame = { number = 1 trigger = { dip_tech = 32 } }
+	frame = { number = 1 trigger = { dip_tech = 31 } }
+	frame = { number = 1 trigger = { dip_tech = 30 } }
+	frame = { number = 30 trigger = { dip_tech = 29 } }
+	frame = { number = 1 trigger = { dip_tech = 28 } }
+	frame = { number = 36 trigger = { dip_tech = 27 } }
+	frame = { number = 1 trigger = { dip_tech = 26 } }
+	frame = { number = 35 trigger = { dip_tech = 25 } }
+	frame = { number = 1 trigger = { dip_tech = 24 } }
+	frame = { number = 1 trigger = { dip_tech = 23 } }
+	frame = { number = 1 trigger = { dip_tech = 22 } }
+	frame = { number = 36 trigger = { dip_tech = 21 } }
+	frame = { number = 1 trigger = { dip_tech = 20 } }
+	frame = { number = 31 trigger = { dip_tech = 19 } }
+	frame = { number = 30 trigger = { dip_tech = 18 } }
+	frame = { number = 1 trigger = { dip_tech = 17 } }
+	frame = { number = 1 trigger = { dip_tech = 16 } }
+	frame = { number = 36 trigger = { dip_tech = 15 } }
+	frame = { number = 1 trigger = { dip_tech = 14 } }
+	frame = { number = 35 trigger = { dip_tech = 13 } }
+	frame = { number = 30 trigger = { dip_tech = 12 } }
+	frame = { number = 5 trigger = { dip_tech = 11 } }
+	frame = { number = 1 trigger = { dip_tech = 10 } }
+	frame = { number = 35 trigger = { dip_tech = 9 } }
+	frame = { number = 1 trigger = { dip_tech = 8 } }
+	frame = { number = 2 trigger = { dip_tech = 7 } }
+	frame = { number = 33 trigger = { dip_tech = 6 } }
+	frame = { number = 35 trigger = { dip_tech = 5 } }
+	frame = { number = 1 trigger = { dip_tech = 4 } }
+	frame = { number = 1 trigger = { dip_tech = 3 } }
+	frame = { number = 5 trigger = { dip_tech = 2 } }
+	frame = { number = 1 trigger = { dip_tech = 1 } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = utm_side_v3_3 potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { AND = { dip_tech = 6 NOT = { dip_tech = 7 } } AND = { dip_tech = 7 NOT = { dip_tech = 8 } } AND = { dip_tech = 11 NOT = { dip_tech = 12 } } AND = { dip_tech = 19 NOT = { dip_tech = 20 } } AND = { dip_tech = 29 NOT = { dip_tech = 30 } } } } tooltip = utm_side_bonus_3_tt }
+custom_icon = {
+	name = utm_side_b3_3
+	potential = { has_country_flag = utm_under_mountain NOT = { has_country_flag = utm_detail_open } OR = { AND = { dip_tech = 6 NOT = { dip_tech = 7 } } AND = { dip_tech = 7 NOT = { dip_tech = 8 } } AND = { dip_tech = 11 NOT = { dip_tech = 12 } } AND = { dip_tech = 19 NOT = { dip_tech = 20 } } AND = { dip_tech = 29 NOT = { dip_tech = 30 } } } }
+	tooltip = utm_side_bonus_3_tt
+	frame = { number = 1 trigger = { dip_tech = 32 } }
+	frame = { number = 1 trigger = { dip_tech = 31 } }
+	frame = { number = 1 trigger = { dip_tech = 30 } }
+	frame = { number = 32 trigger = { dip_tech = 29 } }
+	frame = { number = 1 trigger = { dip_tech = 28 } }
+	frame = { number = 1 trigger = { dip_tech = 27 } }
+	frame = { number = 1 trigger = { dip_tech = 26 } }
+	frame = { number = 1 trigger = { dip_tech = 25 } }
+	frame = { number = 1 trigger = { dip_tech = 24 } }
+	frame = { number = 1 trigger = { dip_tech = 23 } }
+	frame = { number = 1 trigger = { dip_tech = 22 } }
+	frame = { number = 1 trigger = { dip_tech = 21 } }
+	frame = { number = 1 trigger = { dip_tech = 20 } }
+	frame = { number = 35 trigger = { dip_tech = 19 } }
+	frame = { number = 1 trigger = { dip_tech = 18 } }
+	frame = { number = 1 trigger = { dip_tech = 17 } }
+	frame = { number = 1 trigger = { dip_tech = 16 } }
+	frame = { number = 1 trigger = { dip_tech = 15 } }
+	frame = { number = 1 trigger = { dip_tech = 14 } }
+	frame = { number = 1 trigger = { dip_tech = 13 } }
+	frame = { number = 1 trigger = { dip_tech = 12 } }
+	frame = { number = 35 trigger = { dip_tech = 11 } }
+	frame = { number = 1 trigger = { dip_tech = 10 } }
+	frame = { number = 1 trigger = { dip_tech = 9 } }
+	frame = { number = 1 trigger = { dip_tech = 8 } }
+	frame = { number = 36 trigger = { dip_tech = 7 } }
+	frame = { number = 34 trigger = { dip_tech = 6 } }
+	frame = { number = 1 trigger = { dip_tech = 5 } }
+	frame = { number = 1 trigger = { dip_tech = 4 } }
+	frame = { number = 1 trigger = { dip_tech = 3 } }
+	frame = { number = 1 trigger = { dip_tech = 2 } }
+	frame = { number = 1 trigger = { dip_tech = 1 } }
+	frame = { number = 1 trigger = { always = yes } }
+}
+
+# Fenetre detaillee : le fond (bouton muet) intercepte les clics, la croix referme
+custom_button = { name = utm_det_bg potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_det_bg_tt effect = { clr_country_flag = utm_detail_open } }
+custom_button = { name = utm_det_close potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_det_close_tt effect = { clr_country_flag = utm_detail_open } }
+custom_text_box = { name = utm_det_title potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_side_title_tt }
+custom_text_box = { name = utm_det_sub potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } }
+custom_text_box = { name = utm_det_t_next potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } }
+custom_text_box = { name = utm_det_t_mil potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } }
+custom_text_box = { name = utm_det_t_def potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } }
+custom_text_box = { name = utm_det_t_log potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } }
+custom_text_box = { name = utm_det_t_sta potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } }
+custom_text_box = { name = utm_det_t_eco potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } }
+custom_text_box = { name = utm_det_list_0 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_0_tt }
+custom_text_box = { name = utm_det_list_1 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_1_tt }
+custom_text_box = { name = utm_det_list_2 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_2_tt }
+custom_text_box = { name = utm_det_list_3 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_3_tt }
+custom_text_box = { name = utm_det_list_4 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_4_tt }
+custom_text_box = { name = utm_det_list_5 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_5_tt }
+custom_text_box = { name = utm_det_list_6 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_6_tt }
+custom_text_box = { name = utm_det_list_7 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_7_tt }
+custom_text_box = { name = utm_det_list_8 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_8_tt }
+custom_text_box = { name = utm_det_list_9 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_9_tt }
+custom_text_box = { name = utm_det_list_10 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_10_tt }
+custom_text_box = { name = utm_det_list_11 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_11_tt }
+custom_text_box = { name = utm_det_list_12 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_12_tt }
+custom_text_box = { name = utm_det_list_13 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_13_tt }
+custom_text_box = { name = utm_det_list_14 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_14_tt }
+custom_text_box = { name = utm_det_list_15 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_15_tt }
+custom_text_box = { name = utm_det_list_16 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_16_tt }
+custom_text_box = { name = utm_det_list_17 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_17_tt }
+custom_text_box = { name = utm_det_list_18 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_18_tt }
+custom_text_box = { name = utm_det_list_19 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_19_tt }
+custom_text_box = { name = utm_det_list_20 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_20_tt }
+custom_text_box = { name = utm_det_list_21 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_21_tt }
+custom_text_box = { name = utm_det_list_22 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_22_tt }
+custom_text_box = { name = utm_det_list_23 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_23_tt }
+custom_text_box = { name = utm_det_list_24 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_24_tt }
+custom_text_box = { name = utm_det_list_25 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_25_tt }
+custom_text_box = { name = utm_det_list_26 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_26_tt }
+custom_text_box = { name = utm_det_list_27 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_27_tt }
+custom_text_box = { name = utm_det_list_28 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_28_tt }
+custom_text_box = { name = utm_det_list_29 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_29_tt }
+custom_text_box = { name = utm_det_list_30 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_30_tt }
+custom_text_box = { name = utm_det_list_31 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_31_tt }
+custom_text_box = { name = utm_det_list_32 potential = { has_country_flag = utm_under_mountain has_country_flag = utm_detail_open } tooltip = utm_dip_tech_32_tt }

@@ -1,0 +1,21 @@
+# Pristine Dwarovar Cannon
+# Simply more firepower than chambered demi cannon
+
+type = artillery
+unit_type = 
+
+maneuver = 2
+offensive_morale = 1
+defensive_morale = 1
+offensive_fire = 3
+defensive_fire = 2
+offensive_shock = 1
+defensive_shock = 2
+
+trigger = {
+	religion = infernal_court
+	OR = {
+		has_personal_deity = forsara
+		has_personal_deity = forsara_upgrade
+		}
+}

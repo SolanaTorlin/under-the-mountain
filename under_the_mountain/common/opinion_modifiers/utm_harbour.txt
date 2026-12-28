@@ -1,0 +1,37 @@
+# GENERE par docs/generer_saga_harbour.py : saga The Copper Harbour (Ovdal Tungr devient notre Fleet Harbour)
+utm_harbour_heard = {
+	opinion = 20
+	yearly_decay = 1
+}
+utm_harbour_debts_paid = {
+	opinion = 75
+	yearly_decay = 1
+}
+utm_harbour_charter = {
+	opinion = 40
+	yearly_decay = 1
+}
+utm_harbour_leaned_on = {
+	opinion = -30
+	yearly_decay = 1
+}
+utm_harbour_sworn = {
+	opinion = 50
+	yearly_decay = 1
+}
+utm_harbour_compensated = {
+	opinion = 25
+	yearly_decay = 1
+}
+utm_harbour_league_law = {
+	opinion = -25
+	yearly_decay = 1
+}
+utm_harbour_ignored = {
+	opinion = -75
+	yearly_decay = 1
+}
+utm_harbour_took_it = {
+	opinion = -100
+	yearly_decay = 1
+}

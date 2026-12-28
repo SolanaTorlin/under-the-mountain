@@ -1,0 +1,5 @@
+# Nain sous la Montagne, phase 4 : modificateurs d'affichage (aucun effet chiffre)
+utm_ovdal_contract = {
+}
+utm_ovdal_grace = {
+}

@@ -1,0 +1,26 @@
+# GENERE par docs/generer_histoires.py : histoires uniques
+defined_text = {	# titre de utm_story.61
+	name = GetUtmCt_utm_story_61
+	text = { localisation_key = utm_story.61.t trigger = { NOT = { government = republic } } }
+	text = { localisation_key = utm_story.61.t_rep trigger = { government = republic } }
+}
+
+defined_text = {	# titre de utm_story.2
+	name = GetUtmCt_utm_story_2
+	text = { localisation_key = utm_story.2.t_left trigger = { has_country_flag = utm_story_a_left } }
+	text = { localisation_key = utm_story.2.t_shut trigger = { has_country_flag = utm_story_a_shut } }
+	text = { localisation_key = utm_story.2.t_stayed trigger = { has_country_flag = utm_story_a_stayed } }
+}
+
+defined_text = {	# titre de utm_story.81
+	name = GetUtmCt_utm_story_81
+	text = { localisation_key = utm_story.81.t_charter trigger = { has_country_flag = utm_story_h_charter } }
+	text = { localisation_key = utm_story.81.t_garrison trigger = { has_country_flag = utm_story_h_garrison } }
+	text = { localisation_key = utm_story.81.t_taxed trigger = { has_country_flag = utm_story_h_taxed } }
+}
+
+defined_text = {	# titre de utm_story.96
+	name = GetUtmCt_utm_story_96
+	text = { localisation_key = utm_story.96.t_works trigger = { has_country_flag = utm_story_k_works } }
+	text = { localisation_key = utm_story.96.t_baths trigger = { has_country_flag = utm_story_k_baths } }
+}

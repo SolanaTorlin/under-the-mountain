@@ -1,0 +1,1846 @@
+# Genere par build.py (akt.py), ne pas modifier a la main
+#SCOPE = COUNTRY
+qolx_afford_b_DA_local_market = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_local_market_tt
+		price_var = qolx_b_DA_local_market
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_local_market = {
+	can_build = DA_local_market
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_arcane_appraiser = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_arcane_appraiser_tt
+		price_var = qolx_b_DA_arcane_appraiser
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_arcane_appraiser = {
+	can_build = DA_arcane_appraiser
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_arcane_tech_exchange = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_arcane_tech_exchange_tt
+		price_var = qolx_b_DA_arcane_tech_exchange
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_arcane_tech_exchange = {
+	can_build = DA_arcane_tech_exchange
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_navy_sailors_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_navy_sailors_building_3_tt
+		price_var = qolx_b_DA_navy_sailors_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_navy_sailors_building_3 = {
+	can_build = DA_navy_sailors_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_navy_sailors_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_navy_sailors_building_4_tt
+		price_var = qolx_b_DA_navy_sailors_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_navy_sailors_building_4 = {
+	can_build = DA_navy_sailors_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_navy_forcelimit_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_navy_forcelimit_building_3_tt
+		price_var = qolx_b_DA_navy_forcelimit_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_navy_forcelimit_building_3 = {
+	can_build = DA_navy_forcelimit_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_navy_forcelimit_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_navy_forcelimit_building_4_tt
+		price_var = qolx_b_DA_navy_forcelimit_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_navy_forcelimit_building_4 = {
+	can_build = DA_navy_forcelimit_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_manpower_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_manpower_building_3_tt
+		price_var = qolx_b_DA_manpower_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_manpower_building_3 = {
+	can_build = DA_manpower_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_manpower_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_manpower_building_4_tt
+		price_var = qolx_b_DA_manpower_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_manpower_building_4 = {
+	can_build = DA_manpower_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_forcelimit_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_forcelimit_building_3_tt
+		price_var = qolx_b_DA_forcelimit_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_forcelimit_building_3 = {
+	can_build = DA_forcelimit_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_forcelimit_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_forcelimit_building_4_tt
+		price_var = qolx_b_DA_forcelimit_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_forcelimit_building_4 = {
+	can_build = DA_forcelimit_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_warforged_building_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_warforged_building_1_tt
+		price_var = qolx_b_DA_warforged_building_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_warforged_building_1 = {
+	can_build = DA_warforged_building_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_warforged_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_warforged_building_2_tt
+		price_var = qolx_b_DA_warforged_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_warforged_building_2 = {
+	can_build = DA_warforged_building_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_warforged_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_warforged_building_3_tt
+		price_var = qolx_b_DA_warforged_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_warforged_building_3 = {
+	can_build = DA_warforged_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_warforged_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_warforged_building_4_tt
+		price_var = qolx_b_DA_warforged_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_warforged_building_4 = {
+	can_build = DA_warforged_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_automatory = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_automatory_tt
+		price_var = qolx_b_automatory
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_automatory = {
+	can_build = automatory
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_tax_office_manufactory = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_tax_office_manufactory_tt
+		price_var = qolx_b_DA_tax_office_manufactory
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_tax_office_manufactory = {
+	can_build = DA_tax_office_manufactory
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_government_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_government_building_3_tt
+		price_var = qolx_b_DA_government_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_government_building_3 = {
+	can_build = DA_government_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_government_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_government_building_4_tt
+		price_var = qolx_b_DA_government_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_government_building_4 = {
+	can_build = DA_government_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_steam_workshop = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_steam_workshop_tt
+		price_var = qolx_b_DA_steam_workshop
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_steam_workshop = {
+	can_build = DA_steam_workshop
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_electrical_workshop = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_electrical_workshop_tt
+		price_var = qolx_b_DA_electrical_workshop
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_electrical_workshop = {
+	can_build = DA_electrical_workshop
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_artisan_building_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_artisan_building_1_tt
+		price_var = qolx_b_DA_artisan_building_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_artisan_building_1 = {
+	can_build = DA_artisan_building_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_artisan_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_artisan_building_2_tt
+		price_var = qolx_b_DA_artisan_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_artisan_building_2 = {
+	can_build = DA_artisan_building_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_artisan_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_artisan_building_3_tt
+		price_var = qolx_b_DA_artisan_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_artisan_building_3 = {
+	can_build = DA_artisan_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_assembler_building_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_assembler_building_1_tt
+		price_var = qolx_b_DA_assembler_building_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_assembler_building_1 = {
+	can_build = DA_assembler_building_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_assembler_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_assembler_building_2_tt
+		price_var = qolx_b_DA_assembler_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_assembler_building_2 = {
+	can_build = DA_assembler_building_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_assembler_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_assembler_building_3_tt
+		price_var = qolx_b_DA_assembler_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_assembler_building_3 = {
+	can_build = DA_assembler_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_religious_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_religious_building_3_tt
+		price_var = qolx_b_DA_religious_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_religious_building_3 = {
+	can_build = DA_religious_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_religious_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_religious_building_4_tt
+		price_var = qolx_b_DA_religious_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_religious_building_4 = {
+	can_build = DA_religious_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_tax_building_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_tax_building_1_tt
+		price_var = qolx_b_DA_tax_building_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_tax_building_1 = {
+	can_build = DA_tax_building_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_tax_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_tax_building_2_tt
+		price_var = qolx_b_DA_tax_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_tax_building_2 = {
+	can_build = DA_tax_building_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_tax_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_tax_building_3_tt
+		price_var = qolx_b_DA_tax_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_tax_building_3 = {
+	can_build = DA_tax_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_tax_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_tax_building_4_tt
+		price_var = qolx_b_DA_tax_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_tax_building_4 = {
+	can_build = DA_tax_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_tax_building_5 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_tax_building_5_tt
+		price_var = qolx_b_DA_tax_building_5
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_tax_building_5 = {
+	can_build = DA_tax_building_5
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_road_building_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_road_building_1_tt
+		price_var = qolx_b_DA_road_building_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_road_building_1 = {
+	can_build = DA_road_building_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_road_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_road_building_2_tt
+		price_var = qolx_b_DA_road_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_road_building_2 = {
+	can_build = DA_road_building_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_road_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_road_building_3_tt
+		price_var = qolx_b_DA_road_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_road_building_3 = {
+	can_build = DA_road_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_road_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_road_building_4_tt
+		price_var = qolx_b_DA_road_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_road_building_4 = {
+	can_build = DA_road_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_education_building_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_education_building_1_tt
+		price_var = qolx_b_DA_education_building_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_education_building_1 = {
+	can_build = DA_education_building_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_education_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_education_building_2_tt
+		price_var = qolx_b_DA_education_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_education_building_2 = {
+	can_build = DA_education_building_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_education_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_education_building_3_tt
+		price_var = qolx_b_DA_education_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_education_building_3 = {
+	can_build = DA_education_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_PS_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_PS_1_tt
+		price_var = qolx_b_DA_PS_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_PS_1 = {
+	can_build = DA_PS_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_PS_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_PS_2_tt
+		price_var = qolx_b_DA_PS_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_PS_2 = {
+	can_build = DA_PS_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_PS_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_PS_3_tt
+		price_var = qolx_b_DA_PS_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_PS_3 = {
+	can_build = DA_PS_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_PS_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_PS_4_tt
+		price_var = qolx_b_DA_PS_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_PS_4 = {
+	can_build = DA_PS_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_PS_elemental = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_PS_elemental_tt
+		price_var = qolx_b_DA_PS_elemental
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_PS_elemental = {
+	can_build = DA_PS_elemental
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_PS_conceptual = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_PS_conceptual_tt
+		price_var = qolx_b_DA_PS_conceptual
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_PS_conceptual = {
+	can_build = DA_PS_conceptual
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Alchemy_workshop_0 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Alchemy_workshop_0_tt
+		price_var = qolx_b_DA_Alchemy_workshop_0
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Alchemy_workshop_0 = {
+	can_build = DA_Alchemy_workshop_0
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Alchemy_workshop_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Alchemy_workshop_1_tt
+		price_var = qolx_b_DA_Alchemy_workshop_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Alchemy_workshop_1 = {
+	can_build = DA_Alchemy_workshop_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Alchemy_workshop_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Alchemy_workshop_2_tt
+		price_var = qolx_b_DA_Alchemy_workshop_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Alchemy_workshop_2 = {
+	can_build = DA_Alchemy_workshop_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Alchemy_workshop_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Alchemy_workshop_3_tt
+		price_var = qolx_b_DA_Alchemy_workshop_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Alchemy_workshop_3 = {
+	can_build = DA_Alchemy_workshop_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Factory_0 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Factory_0_tt
+		price_var = qolx_b_DA_Factory_0
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Factory_0 = {
+	can_build = DA_Factory_0
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Factory_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Factory_1_tt
+		price_var = qolx_b_DA_Factory_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Factory_1 = {
+	can_build = DA_Factory_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Factory_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Factory_2_tt
+		price_var = qolx_b_DA_Factory_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Factory_2 = {
+	can_build = DA_Factory_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Factory_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Factory_3_tt
+		price_var = qolx_b_DA_Factory_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Factory_3 = {
+	can_build = DA_Factory_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Runesmiths_branch_0 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Runesmiths_branch_0_tt
+		price_var = qolx_b_DA_Runesmiths_branch_0
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Runesmiths_branch_0 = {
+	can_build = DA_Runesmiths_branch_0
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Runesmiths_branch_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Runesmiths_branch_1_tt
+		price_var = qolx_b_DA_Runesmiths_branch_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Runesmiths_branch_1 = {
+	can_build = DA_Runesmiths_branch_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Runesmiths_branch_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Runesmiths_branch_2_tt
+		price_var = qolx_b_DA_Runesmiths_branch_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Runesmiths_branch_2 = {
+	can_build = DA_Runesmiths_branch_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Runesmiths_branch_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Runesmiths_branch_3_tt
+		price_var = qolx_b_DA_Runesmiths_branch_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Runesmiths_branch_3 = {
+	can_build = DA_Runesmiths_branch_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Hospital_0 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Hospital_0_tt
+		price_var = qolx_b_DA_Hospital_0
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Hospital_0 = {
+	can_build = DA_Hospital_0
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Hospital_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Hospital_1_tt
+		price_var = qolx_b_DA_Hospital_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Hospital_1 = {
+	can_build = DA_Hospital_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Hospital_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Hospital_2_tt
+		price_var = qolx_b_DA_Hospital_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Hospital_2 = {
+	can_build = DA_Hospital_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Hospital_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Hospital_3_tt
+		price_var = qolx_b_DA_Hospital_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Hospital_3 = {
+	can_build = DA_Hospital_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Smelting_Furnace_0 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Smelting_Furnace_0_tt
+		price_var = qolx_b_DA_Smelting_Furnace_0
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Smelting_Furnace_0 = {
+	can_build = DA_Smelting_Furnace_0
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Smelting_Furnace_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Smelting_Furnace_1_tt
+		price_var = qolx_b_DA_Smelting_Furnace_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Smelting_Furnace_1 = {
+	can_build = DA_Smelting_Furnace_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Smelting_Furnace_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Smelting_Furnace_2_tt
+		price_var = qolx_b_DA_Smelting_Furnace_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Smelting_Furnace_2 = {
+	can_build = DA_Smelting_Furnace_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Smelting_Furnace_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Smelting_Furnace_3_tt
+		price_var = qolx_b_DA_Smelting_Furnace_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Smelting_Furnace_3 = {
+	can_build = DA_Smelting_Furnace_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_steam_pipes = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_steam_pipes_tt
+		price_var = qolx_b_DA_steam_pipes
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_steam_pipes = {
+	can_build = DA_steam_pipes
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_electricity_cables = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_electricity_cables_tt
+		price_var = qolx_b_DA_electricity_cables
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_electricity_cables = {
+	can_build = DA_electricity_cables
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_railway_Restoration = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_railway_Restoration_tt
+		price_var = qolx_b_DA_railway_Restoration
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_railway_Restoration = {
+	can_build = DA_railway_Restoration
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_railway_Advancement = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_railway_Advancement_tt
+		price_var = qolx_b_DA_railway_Advancement
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_railway_Advancement = {
+	can_build = DA_railway_Advancement
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_deposit_building_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_deposit_building_1_tt
+		price_var = qolx_b_DA_deposit_building_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_deposit_building_1 = {
+	can_build = DA_deposit_building_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_deposit_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_deposit_building_2_tt
+		price_var = qolx_b_DA_deposit_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_deposit_building_2 = {
+	can_build = DA_deposit_building_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_deposit_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_deposit_building_3_tt
+		price_var = qolx_b_DA_deposit_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_deposit_building_3 = {
+	can_build = DA_deposit_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_deposit_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_deposit_building_4_tt
+		price_var = qolx_b_DA_deposit_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_deposit_building_4 = {
+	can_build = DA_deposit_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Elemental_building_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Elemental_building_1_tt
+		price_var = qolx_b_DA_Elemental_building_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Elemental_building_1 = {
+	can_build = DA_Elemental_building_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Elemental_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Elemental_building_2_tt
+		price_var = qolx_b_DA_Elemental_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Elemental_building_2 = {
+	can_build = DA_Elemental_building_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Elemental_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Elemental_building_3_tt
+		price_var = qolx_b_DA_Elemental_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Elemental_building_3 = {
+	can_build = DA_Elemental_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_Elemental_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_Elemental_building_4_tt
+		price_var = qolx_b_DA_Elemental_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_Elemental_building_4 = {
+	can_build = DA_Elemental_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_conceptual_building_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_conceptual_building_1_tt
+		price_var = qolx_b_DA_conceptual_building_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_conceptual_building_1 = {
+	can_build = DA_conceptual_building_1
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_conceptual_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_conceptual_building_2_tt
+		price_var = qolx_b_DA_conceptual_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_conceptual_building_2 = {
+	can_build = DA_conceptual_building_2
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_conceptual_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_conceptual_building_3_tt
+		price_var = qolx_b_DA_conceptual_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_conceptual_building_3 = {
+	can_build = DA_conceptual_building_3
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_conceptual_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_conceptual_building_4_tt
+		price_var = qolx_b_DA_conceptual_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_conceptual_building_4 = {
+	can_build = DA_conceptual_building_4
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_SB_Alchemy_reagents = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_SB_Alchemy_reagents_tt
+		price_var = qolx_b_DA_SB_Alchemy_reagents
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_SB_Alchemy_reagents = {
+	can_build = DA_SB_Alchemy_reagents
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_SB_Arcane_metal = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_SB_Arcane_metal_tt
+		price_var = qolx_b_DA_SB_Arcane_metal
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_SB_Arcane_metal = {
+	can_build = DA_SB_Arcane_metal
+}
+#SCOPE = COUNTRY
+qolx_afford_b_DA_SB_Building_materials = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_b_DA_SB_Building_materials_tt
+		price_var = qolx_b_DA_SB_Building_materials
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_b_DA_SB_Building_materials = {
+	can_build = DA_SB_Building_materials
+}
+#SCOPE = COUNTRY
+qolx_afford_u_marketplace = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_marketplace_tt
+		price_var = qolx_u_marketplace
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_marketplace = {
+	OR = {
+		has_building = DA_local_market
+	}
+	can_build = marketplace
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_arcane_tech_exchange = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_arcane_tech_exchange_tt
+		price_var = qolx_u_DA_arcane_tech_exchange
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_arcane_tech_exchange = {
+	OR = {
+		has_building = DA_arcane_appraiser
+	}
+	can_build = DA_arcane_tech_exchange
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_navy_sailors_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_navy_sailors_building_3_tt
+		price_var = qolx_u_DA_navy_sailors_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_navy_sailors_building_3 = {
+	OR = {
+		has_building = drydock
+		has_building = dock
+	}
+	can_build = DA_navy_sailors_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_navy_sailors_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_navy_sailors_building_4_tt
+		price_var = qolx_u_DA_navy_sailors_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_navy_sailors_building_4 = {
+	OR = {
+		has_building = DA_navy_sailors_building_3
+		has_building = drydock
+		has_building = dock
+	}
+	can_build = DA_navy_sailors_building_4
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_navy_forcelimit_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_navy_forcelimit_building_3_tt
+		price_var = qolx_u_DA_navy_forcelimit_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_navy_forcelimit_building_3 = {
+	OR = {
+		has_building = grand_shipyard
+		has_building = shipyard
+	}
+	can_build = DA_navy_forcelimit_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_navy_forcelimit_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_navy_forcelimit_building_4_tt
+		price_var = qolx_u_DA_navy_forcelimit_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_navy_forcelimit_building_4 = {
+	OR = {
+		has_building = DA_navy_forcelimit_building_3
+		has_building = grand_shipyard
+		has_building = shipyard
+	}
+	can_build = DA_navy_forcelimit_building_4
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_manpower_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_manpower_building_3_tt
+		price_var = qolx_u_DA_manpower_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_manpower_building_3 = {
+	OR = {
+		has_building = training_fields
+		has_building = barracks
+	}
+	can_build = DA_manpower_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_manpower_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_manpower_building_4_tt
+		price_var = qolx_u_DA_manpower_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_manpower_building_4 = {
+	OR = {
+		has_building = DA_manpower_building_3
+		has_building = training_fields
+		has_building = barracks
+	}
+	can_build = DA_manpower_building_4
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_forcelimit_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_forcelimit_building_3_tt
+		price_var = qolx_u_DA_forcelimit_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_forcelimit_building_3 = {
+	OR = {
+		has_building = conscription_center
+		has_building = regimental_camp
+	}
+	can_build = DA_forcelimit_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_forcelimit_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_forcelimit_building_4_tt
+		price_var = qolx_u_DA_forcelimit_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_forcelimit_building_4 = {
+	OR = {
+		has_building = DA_forcelimit_building_3
+		has_building = conscription_center
+		has_building = regimental_camp
+	}
+	can_build = DA_forcelimit_building_4
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_warforged_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_warforged_building_2_tt
+		price_var = qolx_u_DA_warforged_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_warforged_building_2 = {
+	OR = {
+		has_building = DA_warforged_building_1
+	}
+	can_build = DA_warforged_building_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_warforged_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_warforged_building_3_tt
+		price_var = qolx_u_DA_warforged_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_warforged_building_3 = {
+	OR = {
+		has_building = DA_warforged_building_2
+		has_building = DA_warforged_building_1
+	}
+	can_build = DA_warforged_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_warforged_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_warforged_building_4_tt
+		price_var = qolx_u_DA_warforged_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_warforged_building_4 = {
+	OR = {
+		has_building = DA_warforged_building_3
+		has_building = DA_warforged_building_2
+		has_building = DA_warforged_building_1
+	}
+	can_build = DA_warforged_building_4
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_government_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_government_building_3_tt
+		price_var = qolx_u_DA_government_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_government_building_3 = {
+	OR = {
+		has_building = town_hall
+		has_building = courthouse
+	}
+	can_build = DA_government_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_government_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_government_building_4_tt
+		price_var = qolx_u_DA_government_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_government_building_4 = {
+	OR = {
+		has_building = DA_government_building_3
+		has_building = town_hall
+		has_building = courthouse
+	}
+	can_build = DA_government_building_4
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_steam_workshop = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_steam_workshop_tt
+		price_var = qolx_u_DA_steam_workshop
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_steam_workshop = {
+	OR = {
+		has_building = counting_house
+		has_building = workshop
+	}
+	can_build = DA_steam_workshop
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_electrical_workshop = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_electrical_workshop_tt
+		price_var = qolx_u_DA_electrical_workshop
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_electrical_workshop = {
+	OR = {
+		has_building = DA_steam_workshop
+		has_building = counting_house
+		has_building = workshop
+	}
+	can_build = DA_electrical_workshop
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_artisan_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_artisan_building_2_tt
+		price_var = qolx_u_DA_artisan_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_artisan_building_2 = {
+	OR = {
+		has_building = DA_artisan_building_1
+	}
+	can_build = DA_artisan_building_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_artisan_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_artisan_building_3_tt
+		price_var = qolx_u_DA_artisan_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_artisan_building_3 = {
+	OR = {
+		has_building = DA_artisan_building_2
+		has_building = DA_artisan_building_1
+	}
+	can_build = DA_artisan_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_assembler_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_assembler_building_2_tt
+		price_var = qolx_u_DA_assembler_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_assembler_building_2 = {
+	OR = {
+		has_building = DA_assembler_building_1
+	}
+	can_build = DA_assembler_building_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_assembler_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_assembler_building_3_tt
+		price_var = qolx_u_DA_assembler_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_assembler_building_3 = {
+	OR = {
+		has_building = DA_assembler_building_2
+		has_building = DA_assembler_building_1
+	}
+	can_build = DA_assembler_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_religious_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_religious_building_3_tt
+		price_var = qolx_u_DA_religious_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_religious_building_3 = {
+	OR = {
+		has_building = cathedral
+		has_building = temple
+	}
+	can_build = DA_religious_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_religious_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_religious_building_4_tt
+		price_var = qolx_u_DA_religious_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_religious_building_4 = {
+	OR = {
+		has_building = DA_religious_building_3
+		has_building = cathedral
+		has_building = temple
+	}
+	can_build = DA_religious_building_4
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_tax_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_tax_building_2_tt
+		price_var = qolx_u_DA_tax_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_tax_building_2 = {
+	OR = {
+		has_building = DA_tax_building_1
+	}
+	can_build = DA_tax_building_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_tax_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_tax_building_3_tt
+		price_var = qolx_u_DA_tax_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_tax_building_3 = {
+	OR = {
+		has_building = DA_tax_building_2
+		has_building = DA_tax_building_1
+	}
+	can_build = DA_tax_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_tax_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_tax_building_4_tt
+		price_var = qolx_u_DA_tax_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_tax_building_4 = {
+	OR = {
+		has_building = DA_tax_building_3
+		has_building = DA_tax_building_2
+		has_building = DA_tax_building_1
+	}
+	can_build = DA_tax_building_4
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_tax_building_5 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_tax_building_5_tt
+		price_var = qolx_u_DA_tax_building_5
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_tax_building_5 = {
+	OR = {
+		has_building = DA_tax_building_4
+		has_building = DA_tax_building_3
+		has_building = DA_tax_building_2
+		has_building = DA_tax_building_1
+	}
+	can_build = DA_tax_building_5
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_road_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_road_building_2_tt
+		price_var = qolx_u_DA_road_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_road_building_2 = {
+	OR = {
+		has_building = DA_road_building_1
+	}
+	can_build = DA_road_building_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_road_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_road_building_3_tt
+		price_var = qolx_u_DA_road_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_road_building_3 = {
+	OR = {
+		has_building = DA_road_building_2
+		has_building = DA_road_building_1
+	}
+	can_build = DA_road_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_road_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_road_building_4_tt
+		price_var = qolx_u_DA_road_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_road_building_4 = {
+	OR = {
+		has_building = DA_road_building_3
+		has_building = DA_road_building_2
+		has_building = DA_road_building_1
+	}
+	can_build = DA_road_building_4
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_education_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_education_building_2_tt
+		price_var = qolx_u_DA_education_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_education_building_2 = {
+	OR = {
+		has_building = DA_education_building_1
+	}
+	can_build = DA_education_building_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_education_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_education_building_3_tt
+		price_var = qolx_u_DA_education_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_education_building_3 = {
+	OR = {
+		has_building = DA_education_building_2
+		has_building = DA_education_building_1
+	}
+	can_build = DA_education_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_university = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_university_tt
+		price_var = qolx_u_university
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_university = {
+	OR = {
+		has_building = DA_education_building_3
+		has_building = DA_education_building_2
+		has_building = DA_education_building_1
+	}
+	can_build = university
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_PS_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_PS_2_tt
+		price_var = qolx_u_DA_PS_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_PS_2 = {
+	OR = {
+		has_building = DA_PS_1
+	}
+	can_build = DA_PS_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_PS_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_PS_3_tt
+		price_var = qolx_u_DA_PS_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_PS_3 = {
+	OR = {
+		has_building = DA_PS_2
+		has_building = DA_PS_1
+	}
+	can_build = DA_PS_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_PS_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_PS_4_tt
+		price_var = qolx_u_DA_PS_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_PS_4 = {
+	OR = {
+		has_building = DA_PS_3
+		has_building = DA_PS_2
+		has_building = DA_PS_1
+	}
+	can_build = DA_PS_4
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_PS_conceptual = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_PS_conceptual_tt
+		price_var = qolx_u_DA_PS_conceptual
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_PS_conceptual = {
+	OR = {
+		has_building = DA_PS_elemental
+	}
+	can_build = DA_PS_conceptual
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Alchemy_workshop_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Alchemy_workshop_1_tt
+		price_var = qolx_u_DA_Alchemy_workshop_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Alchemy_workshop_1 = {
+	OR = {
+		has_building = DA_Alchemy_workshop_0
+	}
+	can_build = DA_Alchemy_workshop_1
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Alchemy_workshop_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Alchemy_workshop_2_tt
+		price_var = qolx_u_DA_Alchemy_workshop_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Alchemy_workshop_2 = {
+	OR = {
+		has_building = DA_Alchemy_workshop_1
+		has_building = DA_Alchemy_workshop_0
+	}
+	can_build = DA_Alchemy_workshop_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Alchemy_workshop_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Alchemy_workshop_3_tt
+		price_var = qolx_u_DA_Alchemy_workshop_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Alchemy_workshop_3 = {
+	OR = {
+		has_building = DA_Alchemy_workshop_2
+		has_building = DA_Alchemy_workshop_1
+		has_building = DA_Alchemy_workshop_0
+	}
+	can_build = DA_Alchemy_workshop_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Factory_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Factory_1_tt
+		price_var = qolx_u_DA_Factory_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Factory_1 = {
+	OR = {
+		has_building = DA_Factory_0
+	}
+	can_build = DA_Factory_1
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Factory_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Factory_2_tt
+		price_var = qolx_u_DA_Factory_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Factory_2 = {
+	OR = {
+		has_building = DA_Factory_1
+		has_building = DA_Factory_0
+	}
+	can_build = DA_Factory_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Factory_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Factory_3_tt
+		price_var = qolx_u_DA_Factory_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Factory_3 = {
+	OR = {
+		has_building = DA_Factory_2
+		has_building = DA_Factory_1
+		has_building = DA_Factory_0
+	}
+	can_build = DA_Factory_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Runesmiths_branch_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Runesmiths_branch_1_tt
+		price_var = qolx_u_DA_Runesmiths_branch_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Runesmiths_branch_1 = {
+	OR = {
+		has_building = DA_Runesmiths_branch_0
+	}
+	can_build = DA_Runesmiths_branch_1
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Runesmiths_branch_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Runesmiths_branch_2_tt
+		price_var = qolx_u_DA_Runesmiths_branch_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Runesmiths_branch_2 = {
+	OR = {
+		has_building = DA_Runesmiths_branch_1
+		has_building = DA_Runesmiths_branch_0
+	}
+	can_build = DA_Runesmiths_branch_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Runesmiths_branch_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Runesmiths_branch_3_tt
+		price_var = qolx_u_DA_Runesmiths_branch_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Runesmiths_branch_3 = {
+	OR = {
+		has_building = DA_Runesmiths_branch_2
+		has_building = DA_Runesmiths_branch_1
+		has_building = DA_Runesmiths_branch_0
+	}
+	can_build = DA_Runesmiths_branch_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Hospital_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Hospital_1_tt
+		price_var = qolx_u_DA_Hospital_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Hospital_1 = {
+	OR = {
+		has_building = DA_Hospital_0
+	}
+	can_build = DA_Hospital_1
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Hospital_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Hospital_2_tt
+		price_var = qolx_u_DA_Hospital_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Hospital_2 = {
+	OR = {
+		has_building = DA_Hospital_1
+		has_building = DA_Hospital_0
+	}
+	can_build = DA_Hospital_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Hospital_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Hospital_3_tt
+		price_var = qolx_u_DA_Hospital_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Hospital_3 = {
+	OR = {
+		has_building = DA_Hospital_2
+		has_building = DA_Hospital_1
+		has_building = DA_Hospital_0
+	}
+	can_build = DA_Hospital_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Smelting_Furnace_1 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Smelting_Furnace_1_tt
+		price_var = qolx_u_DA_Smelting_Furnace_1
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Smelting_Furnace_1 = {
+	OR = {
+		has_building = DA_Smelting_Furnace_0
+	}
+	can_build = DA_Smelting_Furnace_1
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Smelting_Furnace_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Smelting_Furnace_2_tt
+		price_var = qolx_u_DA_Smelting_Furnace_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Smelting_Furnace_2 = {
+	OR = {
+		has_building = DA_Smelting_Furnace_1
+		has_building = DA_Smelting_Furnace_0
+	}
+	can_build = DA_Smelting_Furnace_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_Smelting_Furnace_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_Smelting_Furnace_3_tt
+		price_var = qolx_u_DA_Smelting_Furnace_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_Smelting_Furnace_3 = {
+	OR = {
+		has_building = DA_Smelting_Furnace_2
+		has_building = DA_Smelting_Furnace_1
+		has_building = DA_Smelting_Furnace_0
+	}
+	can_build = DA_Smelting_Furnace_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_electricity_cables = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_electricity_cables_tt
+		price_var = qolx_u_DA_electricity_cables
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_electricity_cables = {
+	OR = {
+		has_building = DA_steam_pipes
+	}
+	can_build = DA_electricity_cables
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_deposit_building_2 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_deposit_building_2_tt
+		price_var = qolx_u_DA_deposit_building_2
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_deposit_building_2 = {
+	OR = {
+		has_building = DA_deposit_building_1
+	}
+	can_build = DA_deposit_building_2
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_deposit_building_3 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_deposit_building_3_tt
+		price_var = qolx_u_DA_deposit_building_3
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_deposit_building_3 = {
+	OR = {
+		has_building = DA_deposit_building_2
+		has_building = DA_deposit_building_1
+	}
+	can_build = DA_deposit_building_3
+	NOT = { has_construction = any }
+}
+#SCOPE = COUNTRY
+qolx_afford_u_DA_deposit_building_4 = {
+	can_afford_build_action = {
+		tooltip = qolx_afford_u_DA_deposit_building_4_tt
+		price_var = qolx_u_DA_deposit_building_4
+	}
+}
+#SCOPE = PROVINCE
+qolx_ok_u_DA_deposit_building_4 = {
+	OR = {
+		has_building = DA_deposit_building_3
+		has_building = DA_deposit_building_2
+		has_building = DA_deposit_building_1
+	}
+	can_build = DA_deposit_building_4
+	NOT = { has_construction = any }
+}

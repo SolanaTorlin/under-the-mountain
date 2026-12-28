@@ -1,0 +1,6 @@
+# GENERE par docs/generer_evenements_idees.py
+utm_kin_honoured = {
+	opinion = 25
+	max = 50
+	yearly_decay = 1
+}

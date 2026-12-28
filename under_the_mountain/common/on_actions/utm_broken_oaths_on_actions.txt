@@ -1,0 +1,4 @@
+# GENERE par docs/generer_desastre.py : The Broken Oaths
+on_diplomatic_annex = {
+	events = { utm_oath.4 }
+}

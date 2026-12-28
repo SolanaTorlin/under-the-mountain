@@ -1,0 +1,9 @@
+# GENERE par docs/generer_histoires.py : histoires uniques
+utm_story_baron = {
+	opinion = 50
+	yearly_decay = 1
+}
+utm_story_bath = {
+	opinion = 50
+	yearly_decay = 1
+}

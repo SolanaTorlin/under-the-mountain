@@ -1,0 +1,24 @@
+# GENERE par docs/generer_agendas.py : un palier de batiment de commerce d'AKT de plus est constructible (portee province)
+utm_trade_building_upgradable = {
+	NOT = { has_building = stock_exchange }
+	OR = {
+		AND = {
+			NOT = { has_building = DA_local_market }
+			NOT = { has_building = marketplace }
+			NOT = { has_building = trade_depot }
+			num_free_building_slots = 1
+		}
+		AND = {
+			has_building = DA_local_market
+			owner = { dip_tech = 7 }
+		}
+		AND = {
+			has_building = marketplace
+			owner = { dip_tech = 15 }
+		}
+		AND = {
+			has_building = trade_depot
+			owner = { dip_tech = 21 }
+		}
+	}
+}

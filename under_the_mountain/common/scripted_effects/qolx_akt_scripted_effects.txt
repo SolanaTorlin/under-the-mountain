@@ -1,0 +1,1287 @@
+# Genere par build.py (akt.py), ne pas modifier a la main
+#SCOPE = COUNTRY
+qolx_costs_b = {
+	export_to_variable = {
+		which = country_build_cost
+		value = modifier:build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 80
+		var_name = qolx_b_DA_local_market
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_b_DA_arcane_appraiser
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 350
+		var_name = qolx_b_DA_arcane_tech_exchange
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 400
+		var_name = qolx_b_DA_navy_sailors_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 550
+		var_name = qolx_b_DA_navy_sailors_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 400
+		var_name = qolx_b_DA_navy_forcelimit_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 550
+		var_name = qolx_b_DA_navy_forcelimit_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 400
+		var_name = qolx_b_DA_manpower_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 550
+		var_name = qolx_b_DA_manpower_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 400
+		var_name = qolx_b_DA_forcelimit_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 550
+		var_name = qolx_b_DA_forcelimit_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_b_DA_warforged_building_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 200
+		var_name = qolx_b_DA_warforged_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 350
+		var_name = qolx_b_DA_warforged_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 600
+		var_name = qolx_b_DA_warforged_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 1000
+		var_name = qolx_b_automatory
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 1000
+		var_name = qolx_b_DA_tax_office_manufactory
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 300
+		var_name = qolx_b_DA_government_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 600
+		var_name = qolx_b_DA_government_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 350
+		var_name = qolx_b_DA_steam_workshop
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 500
+		var_name = qolx_b_DA_electrical_workshop
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_b_DA_artisan_building_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 200
+		var_name = qolx_b_DA_artisan_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 300
+		var_name = qolx_b_DA_artisan_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_b_DA_assembler_building_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 300
+		var_name = qolx_b_DA_assembler_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 500
+		var_name = qolx_b_DA_assembler_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 300
+		var_name = qolx_b_DA_religious_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 450
+		var_name = qolx_b_DA_religious_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 75
+		var_name = qolx_b_DA_tax_building_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_b_DA_tax_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_b_DA_tax_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 450
+		var_name = qolx_b_DA_tax_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 700
+		var_name = qolx_b_DA_tax_building_5
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 25
+		var_name = qolx_b_DA_road_building_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 50
+		var_name = qolx_b_DA_road_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_b_DA_road_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 200
+		var_name = qolx_b_DA_road_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_b_DA_education_building_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 200
+		var_name = qolx_b_DA_education_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 350
+		var_name = qolx_b_DA_education_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 300
+		var_name = qolx_b_DA_PS_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 400
+		var_name = qolx_b_DA_PS_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 500
+		var_name = qolx_b_DA_PS_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 750
+		var_name = qolx_b_DA_PS_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_b_DA_PS_elemental
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 800
+		var_name = qolx_b_DA_PS_conceptual
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_b_DA_Alchemy_workshop_0
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 300
+		var_name = qolx_b_DA_Alchemy_workshop_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 700
+		var_name = qolx_b_DA_Alchemy_workshop_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 1400
+		var_name = qolx_b_DA_Alchemy_workshop_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_b_DA_Factory_0
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 300
+		var_name = qolx_b_DA_Factory_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 700
+		var_name = qolx_b_DA_Factory_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 1400
+		var_name = qolx_b_DA_Factory_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_b_DA_Runesmiths_branch_0
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 500
+		var_name = qolx_b_DA_Runesmiths_branch_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 1000
+		var_name = qolx_b_DA_Runesmiths_branch_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 2000
+		var_name = qolx_b_DA_Runesmiths_branch_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_b_DA_Hospital_0
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 300
+		var_name = qolx_b_DA_Hospital_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 700
+		var_name = qolx_b_DA_Hospital_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 1400
+		var_name = qolx_b_DA_Hospital_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_b_DA_Smelting_Furnace_0
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 300
+		var_name = qolx_b_DA_Smelting_Furnace_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 700
+		var_name = qolx_b_DA_Smelting_Furnace_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 1400
+		var_name = qolx_b_DA_Smelting_Furnace_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 40
+		var_name = qolx_b_DA_steam_pipes
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 80
+		var_name = qolx_b_DA_electricity_cables
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 15
+		var_name = qolx_b_DA_railway_Restoration
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 30
+		var_name = qolx_b_DA_railway_Advancement
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 50
+		var_name = qolx_b_DA_deposit_building_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_b_DA_deposit_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 200
+		var_name = qolx_b_DA_deposit_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 400
+		var_name = qolx_b_DA_deposit_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_b_DA_Elemental_building_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_b_DA_Elemental_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_b_DA_Elemental_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_b_DA_Elemental_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 750
+		var_name = qolx_b_DA_conceptual_building_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 750
+		var_name = qolx_b_DA_conceptual_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 750
+		var_name = qolx_b_DA_conceptual_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 750
+		var_name = qolx_b_DA_conceptual_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 500
+		var_name = qolx_b_DA_SB_Alchemy_reagents
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 500
+		var_name = qolx_b_DA_SB_Arcane_metal
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 500
+		var_name = qolx_b_DA_SB_Building_materials
+		build_cost_var = country_build_cost
+	}
+}
+#SCOPE = COUNTRY
+qolx_costs_u = {
+	export_to_variable = {
+		which = country_build_cost
+		value = modifier:build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 60
+		var_name = qolx_u_marketplace
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 200
+		var_name = qolx_u_DA_arcane_tech_exchange
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_navy_sailors_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_navy_sailors_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_navy_forcelimit_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_navy_forcelimit_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_manpower_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_manpower_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_forcelimit_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_forcelimit_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_u_DA_warforged_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_warforged_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_u_DA_warforged_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_government_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 300
+		var_name = qolx_u_DA_government_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_steam_workshop
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_electrical_workshop
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_u_DA_artisan_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_u_DA_artisan_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_assembler_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 200
+		var_name = qolx_u_DA_assembler_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_religious_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_religious_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 75
+		var_name = qolx_u_DA_tax_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_u_DA_tax_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 200
+		var_name = qolx_u_DA_tax_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_u_DA_tax_building_5
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 25
+		var_name = qolx_u_DA_road_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 50
+		var_name = qolx_u_DA_road_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_u_DA_road_building_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_u_DA_education_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_education_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_university
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_u_DA_PS_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_u_DA_PS_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_u_DA_PS_4
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 550
+		var_name = qolx_u_DA_PS_conceptual
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_Alchemy_workshop_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 400
+		var_name = qolx_u_DA_Alchemy_workshop_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 700
+		var_name = qolx_u_DA_Alchemy_workshop_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_Factory_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 400
+		var_name = qolx_u_DA_Factory_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 700
+		var_name = qolx_u_DA_Factory_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 250
+		var_name = qolx_u_DA_Runesmiths_branch_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 500
+		var_name = qolx_u_DA_Runesmiths_branch_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 1000
+		var_name = qolx_u_DA_Runesmiths_branch_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_Hospital_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 400
+		var_name = qolx_u_DA_Hospital_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 700
+		var_name = qolx_u_DA_Hospital_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 150
+		var_name = qolx_u_DA_Smelting_Furnace_1
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 400
+		var_name = qolx_u_DA_Smelting_Furnace_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 700
+		var_name = qolx_u_DA_Smelting_Furnace_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 40
+		var_name = qolx_u_DA_electricity_cables
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 50
+		var_name = qolx_u_DA_deposit_building_2
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 100
+		var_name = qolx_u_DA_deposit_building_3
+		build_cost_var = country_build_cost
+	}
+	calculate_building_action_cost = {
+		base_cost = 200
+		var_name = qolx_u_DA_deposit_building_4
+		build_cost_var = country_build_cost
+	}
+}
+#SCOPE = COUNTRY (copie de la strategie QoL, critere d'eligibilite en parametre)
+qolx_pick_trade = {
+	every_owned_province = {
+		limit = {
+			$eligible$ = yes
+		}
+		export_to_variable = {
+			which = local_trade_power
+			value = province_trade_power
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_saved_global_event_target = highest_trade_power_province
+				}
+			}
+			save_global_event_target_as = highest_trade_power_province
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = {
+						which = local_trade_power
+						which = event_target:highest_trade_power_province
+					}
+				}
+				save_global_event_target_as = highest_trade_power_province
+			}
+		}
+	}
+	event_target:highest_trade_power_province = {
+		add_building_construction = {
+			building = $building$
+		}
+	}
+	clear_global_event_target = highest_trade_power_province
+}
+#SCOPE = COUNTRY (copie de la strategie QoL, critere d'eligibilite en parametre)
+qolx_pick_governing = {
+	every_owned_province = {
+		limit = {
+			$eligible$ = yes
+		}
+		export_to_variable = {
+			which = dev
+			value = development
+		}
+		set_variable = {
+			which = local_governing_cost
+			which = dev
+		}
+		set_variable = {
+			which = local_governing_cost_modifier
+			value = 1
+		}
+		export_to_variable = {
+			which = local_governing_cost_modifier_raw
+			value = modifier:local_governing_cost
+		}
+		change_variable = {
+			which = local_governing_cost_modifier
+			which = local_governing_cost_modifier_raw
+		}
+		multiply_variable = {
+			which = local_governing_cost
+			which = local_governing_cost_modifier
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_saved_global_event_target = highest_gov_cost_province
+				}
+			}
+			save_global_event_target_as = highest_gov_cost_province
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = {
+						which = local_governing_cost
+						which = event_target:highest_gov_cost_province
+					}
+				}
+				save_global_event_target_as = highest_gov_cost_province
+			}
+		}
+	}
+	event_target:highest_gov_cost_province = {
+		add_building_construction = {
+			building = $building$
+		}
+	}
+	clear_global_event_target = highest_gov_cost_province
+}
+#SCOPE = COUNTRY (copie de la strategie QoL, critere d'eligibilite en parametre)
+qolx_pick_sailors = {
+	every_owned_province = {
+		limit = {
+			$eligible$ = yes
+		}
+		#Province gains a base +60 dev per point of development, so naturally the province with the most development has the most base sailors.
+		export_to_variable = {
+			which = sailors_total
+			value = development
+		}
+		export_to_variable = {
+			which = sailors_mod
+			value = modifier:local_sailors_modifier
+		}
+		multiply_variable = {
+			which = sailors_total
+			which = sailors_mod
+		}
+		export_to_variable = {
+			which = curr_autonomy
+			value = local_autonomy
+		}
+		set_variable = {
+			which = autonomy_to_multiply
+			value = 100
+		}
+		subtract_variable = {
+			which = autonomy_to_multiply
+			which = curr_autonomy
+		}
+		divide_variable = {
+			which = autonomy_to_multiply
+			value = 100
+		}
+		multiply_variable = {
+			which = sailors_total
+			which = autonomy_to_multiply
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_saved_global_event_target = highest_sailor_province
+				}
+			}
+			save_global_event_target_as = highest_sailor_province
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = {
+						which = sailors_total
+						which = event_target:highest_sailor_province
+					}
+				}
+				save_global_event_target_as = highest_sailor_province
+			}
+		}
+	}
+	event_target:highest_sailor_province = {
+		add_building_construction = {
+			building = $building$
+		}
+	}
+	clear_global_event_target = highest_sailor_province
+}
+#SCOPE = COUNTRY (copie de la strategie QoL, critere d'eligibilite en parametre)
+qolx_pick_production = {
+	every_owned_province = {
+		limit = {
+			$eligible$ = yes
+		}
+		export_to_variable = {
+			which = local_trade_goods_size
+			value = modifier:trade_goods_size
+		}
+		set_variable = {
+			which = local_production_score
+			which = local_trade_goods_size
+		}
+		export_to_variable = {
+			which = base_prod
+			value = trigger_value:base_production
+		}
+		multiply_variable = {
+			which = local_production_score
+			which = base_prod
+		}
+		export_to_variable = {
+			which = curr_autonomy
+			value = local_autonomy
+		}
+		if = {
+			limit = {
+				NOT = {
+					check_variable = {
+						which = curr_autonomy
+						which = 0.001
+					}
+				}
+			}
+			#Prevent dividing by 0
+			set_variable = {
+				which = curr_autonomy
+				value = 0.001
+			}
+		}
+		divide_variable = {
+			which = local_production_score
+			which = curr_autonomy
+		}
+		export_to_variable = {
+			which = local_trade_goods_size_modifier
+			value = modifier:trade_goods_size_modifier
+		}
+		change_variable = {
+			which = local_trade_goods_size_modifier
+			value = 1
+		}
+		multiply_variable = {
+			which = local_production_score
+			which = local_trade_goods_size_modifier
+		}
+		export_to_variable = {
+			which = local_production_mod
+			value = modifier:local_production_efficiency
+		}
+		change_variable = {
+			which = local_production_mod
+			value = 1
+		}
+		multiply_variable = {
+			which = local_production_score
+			which = local_production_mod
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_saved_global_event_target = highest_production_province
+				}
+			}
+			save_global_event_target_as = highest_production_province
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = {
+						which = local_production_score
+						which = event_target:highest_production_province
+					}
+				}
+				save_global_event_target_as = highest_production_province
+			}
+		}
+	}
+	event_target:highest_production_province = {
+		add_building_construction = {
+			building = $building$
+		}
+	}
+	clear_global_event_target = highest_production_province
+}
+#SCOPE = COUNTRY (copie de la strategie QoL, critere d'eligibilite en parametre)
+qolx_pick_manpower = {
+	every_owned_province = {
+		limit = {
+			$eligible$ = yes
+		}
+		set_variable = {
+			which = manpower_total
+			value = 0
+		}
+		export_to_variable = {
+			which = manpower_base
+			value = trigger_value:base_manpower
+			who = this
+		}
+		set_variable = {
+			which = manpower_total
+			value = 250
+		}
+		multiply_variable = {
+			which = manpower_total
+			which = manpower_base
+		}
+		export_to_variable = {
+			which = manpower_mod
+			value = modifier:local_manpower_modifier
+		}
+		multiply_variable = {
+			which = manpower_total
+			which = manpower_mod
+		}
+		export_to_variable = {
+			which = curr_autonomy
+			value = local_autonomy
+		}
+		set_variable = {
+			which = autonomy_to_multiply
+			value = 100
+		}
+		subtract_variable = {
+			which = autonomy_to_multiply
+			which = curr_autonomy
+		}
+		divide_variable = {
+			which = autonomy_to_multiply
+			value = 100
+		}
+		multiply_variable = {
+			which = manpower_total
+			which = autonomy_to_multiply
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_saved_global_event_target = highest_manpower_province
+				}
+			}
+			save_global_event_target_as = highest_manpower_province
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = {
+						which = manpower_total
+						which = event_target:highest_manpower_province
+					}
+				}
+				save_global_event_target_as = highest_manpower_province
+			}
+		}
+	}
+	event_target:highest_manpower_province = {
+		add_building_construction = {
+			building = $building$
+		}
+	}
+	clear_global_event_target = highest_manpower_province
+}
+#SCOPE = COUNTRY (copie de la strategie QoL, critere d'eligibilite en parametre)
+qolx_pick_tax = {
+	every_owned_province = {
+		limit = {
+			$eligible$ = yes
+		}
+		export_to_variable = {
+			which = local_yearly_tax_income
+			value = modifier:tax_income
+		}
+		export_to_variable = {
+			which = local_base_tax
+			value = trigger_value:base_tax
+		}
+		set_variable = {
+			which = local_monthly_tax_income
+			which = local_yearly_tax_income
+		}
+		change_variable = {
+			which = local_monthly_tax_income
+			which = local_base_tax
+		}
+		divide_variable = {
+			which = local_monthly_tax_income
+			value = 12
+		}
+		export_to_variable = {
+			which = local_tax_mod
+			value = modifier:local_tax_modifier
+		}
+		export_to_variable = {
+			which = global_tax_mod
+			value = modifier:global_tax_modifier
+			who = ROOT
+		}
+		set_variable = {
+			which = tax_modifier
+			which = global_tax_mod
+		}
+		change_variable = {
+			which = tax_modifier
+			which = local_tax_mod
+		}
+		multiply_variable = {
+			which = local_monthly_tax_income
+			which = tax_modifier
+		}
+		export_to_variable = {
+			which = local_autonomy_raw
+			value = local_autonomy
+		}
+		set_variable = {
+			which = local_autonomy
+			value = 100
+		}
+		subtract_variable = {
+			which = local_autonomy
+			which = local_autonomy_raw
+		}
+		divide_variable = {
+			which = local_autonomy
+			value = 100
+		}
+		multiply_variable = {
+			which = local_monthly_tax_income
+			which = local_autonomy
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_saved_global_event_target = highest_tax_province
+				}
+			}
+			save_global_event_target_as = highest_tax_province
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = {
+						which = local_monthly_tax_income
+						which = event_target:highest_tax_province
+					}
+				}
+				save_global_event_target_as = highest_tax_province
+			}
+		}
+	}
+	event_target:highest_tax_province = {
+		add_building_construction = {
+			building = $building$
+		}
+	}
+	clear_global_event_target = highest_tax_province
+}
+#SCOPE = COUNTRY (copie de la strategie QoL, critere d'eligibilite en parametre)
+qolx_pick_dev = {
+	every_owned_province = {
+		limit = {
+			$eligible$ = yes
+		}
+		export_to_variable = {
+			which = qolx_dev
+			value = development
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_saved_global_event_target = qolx_highest_dev
+				}
+			}
+			save_global_event_target_as = qolx_highest_dev
+		}
+		else = {
+			if = {
+				limit = {
+					check_variable = {
+						which = qolx_dev
+						which = event_target:qolx_highest_dev
+					}
+				}
+				save_global_event_target_as = qolx_highest_dev
+			}
+		}
+	}
+	event_target:qolx_highest_dev = {
+		add_building_construction = {
+			building = $building$
+		}
+	}
+	clear_global_event_target = qolx_highest_dev
+}
+#SCOPE = COUNTRY
+qolx_pick_any = {
+	random_owned_province = {
+		limit = { $eligible$ = yes }
+		add_building_construction = { building = $building$ }
+	}
+}
+#SCOPE = COUNTRY
+# qolx_guard : arret de securite apres 500 chantiers
+qolx_build = {
+	hidden_effect = {
+		qolx_costs_b = yes
+		set_variable = { which = iteration_counter which = build_building_quantity }
+		set_variable = { which = qolx_guard value = 500 }
+		while = {
+			limit = {
+				check_variable = { which = qolx_guard value = 1 }
+				$afford$ = yes
+				any_owned_province = { $eligible$ = yes }
+				if = {
+					limit = { check_variable = { which = build_building_quantity value = 0 } }
+					check_variable = { which = iteration_counter value = 1 }
+				}
+			}
+			if = {
+				limit = { has_country_flag = enable_smart_build_building_macro }
+				$strategy$ = { eligible = $eligible$ building = $building$ }
+			}
+			else = {
+				qolx_pick_any = { eligible = $eligible$ building = $building$ }
+			}
+			if = {
+				limit = { check_variable = { which = build_building_quantity value = 0 } }
+				subtract_variable = { which = iteration_counter value = 1 }
+			}
+			subtract_variable = { which = qolx_guard value = 1 }
+		}
+	}
+}
+#SCOPE = COUNTRY
+# qolx_guard : arret de securite apres 500 chantiers
+qolx_upgrade = {
+	hidden_effect = {
+		qolx_costs_u = yes
+		set_variable = { which = iteration_counter which = upgrade_building_quantity }
+		set_variable = { which = qolx_guard value = 500 }
+		while = {
+			limit = {
+				check_variable = { which = qolx_guard value = 1 }
+				$afford$ = yes
+				any_owned_province = { $eligible$ = yes }
+				if = {
+					limit = { check_variable = { which = upgrade_building_quantity value = 0 } }
+					check_variable = { which = iteration_counter value = 1 }
+				}
+			}
+			if = {
+				limit = { has_country_flag = enable_smart_upgrade_building_macro }
+				$strategy$ = { eligible = $eligible$ building = $building$ }
+			}
+			else = {
+				qolx_pick_any = { eligible = $eligible$ building = $building$ }
+			}
+			if = {
+				limit = { check_variable = { which = upgrade_building_quantity value = 0 } }
+				subtract_variable = { which = iteration_counter value = 1 }
+			}
+			subtract_variable = { which = qolx_guard value = 1 }
+		}
+	}
+}
+#SCOPE = COUNTRY : un seul chantier par clic
+qolx_build_one = {
+	hidden_effect = {
+		qolx_costs_b = yes
+		if = {
+			limit = {
+				$afford$ = yes
+				any_owned_province = { $eligible$ = yes }
+			}
+			$strategy$ = { eligible = $eligible$ building = $building$ }
+		}
+	}
+}
+#SCOPE = COUNTRY : un seul chantier par clic
+qolx_upgrade_one = {
+	hidden_effect = {
+		qolx_costs_u = yes
+		if = {
+			limit = {
+				$afford$ = yes
+				any_owned_province = { $eligible$ = yes }
+			}
+			$strategy$ = { eligible = $eligible$ building = $building$ }
+		}
+	}
+}

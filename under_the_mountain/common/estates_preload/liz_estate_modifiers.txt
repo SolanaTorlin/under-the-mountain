@@ -1,0 +1,61 @@
+estate_anb_special = {
+	trigger = {
+		always = no
+	}
+	modifier_definition = {
+		type = loyalty #X.X%
+		key = abjuration_discount
+		trigger = {
+			# always = yes
+		}
+	}
+	modifier_definition = {
+		type = loyalty #X.X%
+		key = conjuration_discount
+		trigger = {
+			# always = yes
+		}
+	}
+	modifier_definition = {
+		type = loyalty #X.X%
+		key = divination_discount
+		trigger = {
+			# always = yes
+		}
+	}
+	modifier_definition = {
+		type = loyalty #X.X%
+		key = enchantment_discount
+		trigger = {
+			# always = yes
+		}
+	}
+	modifier_definition = {
+		type = loyalty #X.X%
+		key = evocation_discount
+		trigger = {
+			# always = yes
+		}
+	}
+	modifier_definition = {
+		type = loyalty #X.X%
+		key = illusion_discount
+		trigger = {
+			# always = yes
+		}
+	}
+	modifier_definition = {
+		type = loyalty #X.X%
+		key = necromancy_discount
+		trigger = {
+			# always = yes
+		}
+	}
+	modifier_definition = {
+		type = loyalty #X.X%
+		key = transmutation_discount
+		trigger = {
+			# always = yes
+		}
+	}
+}

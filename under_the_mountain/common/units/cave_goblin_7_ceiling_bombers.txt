@@ -1,0 +1,36 @@
+# Ceiling Bombers
+# Focuses on morale damage
+
+type = artillery
+unit_type = tech_cave_goblin
+
+maneuver = 2
+offensive_morale = 2
+defensive_morale = 0
+offensive_fire = 0
+defensive_fire = 0
+offensive_shock = 0
+defensive_shock = 0
+
+trigger = {
+NOT = {
+	OR = {
+		tag = H82
+		was_tag = H82
+		tag = H84
+		was_tag = H84
+		tag = H75
+		was_tag = H75
+		tag = H89
+		was_tag = H89
+		tag = H90
+		was_tag = H90
+		tag = H87
+		was_tag = H87
+		tag = H85
+		was_tag = H85
+		tag = H74
+		was_tag = H74
+		}
+}
+}

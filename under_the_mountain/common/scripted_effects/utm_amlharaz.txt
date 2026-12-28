@@ -1,0 +1,38 @@
+# GENERE par docs/generer_amlharaz.py (effets) : repris du mod Hold of Amldihr, renomme en utm_
+utm_change_high_king_auhority_effect = {
+	every_country = {
+		limit = {has_country_flag = utm_amlharaz_leader}
+		change_variable = {
+			which = utm_high_king_authority
+			value = $number$
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = {
+						which = utm_high_king_authority
+						value = 100
+					}
+				}
+				set_variable = {
+					which = utm_high_king_authority
+					value = 100
+				}
+			}
+			if = {
+				limit = {
+					not = {
+						check_variable = {
+							which = utm_high_king_authority
+							value = 0
+						}
+					}
+				}
+				set_variable = {
+					which = utm_high_king_authority
+					value = 0
+				}
+			}
+		}
+	}
+}

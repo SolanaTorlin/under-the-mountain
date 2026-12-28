@@ -1,0 +1,74 @@
+# GENERE par docs/generer_couronne.py : fenetre du Dwarovkron
+spriteTypes = {
+	spriteType = {
+		name = "GFX_utm_crown_button"
+		texturefile = "gfx//interface//utm//utm_crown_button.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		clicksound = click
+	}
+	spriteType = { name = "GFX_utm_crown_bg" texturefile = "gfx//interface//utm//crown//utm_crown_scene.dds" }
+	spriteType = { name = "GFX_utm_crown_aura" texturefile = "gfx//interface//utm//crown//utm_crown_aura.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_amethyst" texturefile = "gfx//interface//utm//crown//utm_gem_amethyst.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_amethyst_halo" texturefile = "gfx//interface//utm//crown//utm_gem_amethyst_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_amethyst_socle" texturefile = "gfx//interface//utm//crown//utm_gem_amethyst_socle.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_amethyst_socle_halo" texturefile = "gfx//interface//utm//crown//utm_gem_amethyst_socle_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_agate" texturefile = "gfx//interface//utm//crown//utm_gem_agate.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_agate_halo" texturefile = "gfx//interface//utm//crown//utm_gem_agate_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_agate_socle" texturefile = "gfx//interface//utm//crown//utm_gem_agate_socle.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_agate_socle_halo" texturefile = "gfx//interface//utm//crown//utm_gem_agate_socle_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_ruby" texturefile = "gfx//interface//utm//crown//utm_gem_ruby.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_ruby_halo" texturefile = "gfx//interface//utm//crown//utm_gem_ruby_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_ruby_socle" texturefile = "gfx//interface//utm//crown//utm_gem_ruby_socle.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_ruby_socle_halo" texturefile = "gfx//interface//utm//crown//utm_gem_ruby_socle_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_diamond" texturefile = "gfx//interface//utm//crown//utm_gem_diamond.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_diamond_halo" texturefile = "gfx//interface//utm//crown//utm_gem_diamond_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_diamond_socle" texturefile = "gfx//interface//utm//crown//utm_gem_diamond_socle.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_diamond_socle_halo" texturefile = "gfx//interface//utm//crown//utm_gem_diamond_socle_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_sapphire" texturefile = "gfx//interface//utm//crown//utm_gem_sapphire.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_sapphire_halo" texturefile = "gfx//interface//utm//crown//utm_gem_sapphire_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_sapphire_socle" texturefile = "gfx//interface//utm//crown//utm_gem_sapphire_socle.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_sapphire_socle_halo" texturefile = "gfx//interface//utm//crown//utm_gem_sapphire_socle_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_jade" texturefile = "gfx//interface//utm//crown//utm_gem_jade.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_jade_halo" texturefile = "gfx//interface//utm//crown//utm_gem_jade_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_jade_socle" texturefile = "gfx//interface//utm//crown//utm_gem_jade_socle.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_jade_socle_halo" texturefile = "gfx//interface//utm//crown//utm_gem_jade_socle_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_citrine" texturefile = "gfx//interface//utm//crown//utm_gem_citrine.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_citrine_halo" texturefile = "gfx//interface//utm//crown//utm_gem_citrine_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_gem_citrine_socle" texturefile = "gfx//interface//utm//crown//utm_gem_citrine_socle.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_gem_citrine_socle_halo" texturefile = "gfx//interface//utm//crown//utm_gem_citrine_socle_halo.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_seal_mediation" texturefile = "gfx//interface//utm//crown//utm_seal_mediation.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_seal_union" texturefile = "gfx//interface//utm//crown//utm_seal_union.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_seal_prerogative" texturefile = "gfx//interface//utm//crown//utm_seal_prerogative.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_seal_expansion" texturefile = "gfx//interface//utm//crown//utm_seal_expansion.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_seal_host" texturefile = "gfx//interface//utm//crown//utm_seal_host.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_seal_tribute" texturefile = "gfx//interface//utm//crown//utm_seal_tribute.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_seal_absolute" texturefile = "gfx//interface//utm//crown//utm_seal_absolute.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_utm_authority_bar" texturefile = "gfx//interface//utm//crown//utm_authority_bar.dds" noOfFrames = 21 }
+	spriteType = { name = "GFX_utm_oath_emblem" texturefile = "gfx//interface//utm//crown//utm_oath_emblem.dds" noOfFrames = 4 }
+	spriteType = { name = "GFX_utm_holds_mood" texturefile = "gfx//interface//utm//crown//utm_holds_mood.dds" noOfFrames = 4 }
+	spriteType = { name = "GFX_utm_holds_griefs" texturefile = "gfx//interface//utm//crown//utm_holds_griefs.dds" noOfFrames = 7 }
+	spriteType = { name = "GFX_utm_button" texturefile = "gfx//interface//utm//crown//utm_button.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_button_mid" texturefile = "gfx//interface//utm//crown//utm_button_mid.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_button_small" texturefile = "gfx//interface//utm//crown//utm_button_small.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_button_none" texturefile = "gfx//interface//utm//crown//utm_button_none.dds" clicksound = click }
+	spriteType = { name = "GFX_utm_anc_record" texturefile = "gfx//interface//utm//crown//utm_anc_record.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_anc_blessing" texturefile = "gfx//interface//utm//crown//utm_anc_blessing.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_anc_emulate" texturefile = "gfx//interface//utm//crown//utm_anc_emulate.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_panel_aml" texturefile = "gfx//interface//utm//crown//utm_panel_aml.dds" }
+	spriteType = { name = "GFX_utm_panel_anc" texturefile = "gfx//interface//utm//crown//utm_panel_anc.dds" }
+	spriteType = { name = "GFX_utm_panel_holds" texturefile = "gfx//interface//utm//crown//utm_panel_holds.dds" }
+	spriteType = { name = "GFX_utm_panel_mis" texturefile = "gfx//interface//utm//crown//utm_panel_mis.dds" }
+	spriteType = { name = "GFX_utm_scroll" texturefile = "gfx//interface//utm//crown//utm_scroll.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_scroll_red" texturefile = "gfx//interface//utm//crown//utm_scroll_red.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_scroll_300" texturefile = "gfx//interface//utm//crown//utm_scroll_300.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_tab_hit" texturefile = "gfx//interface//utm//crown//utm_tab_hit.dds" clicksound = click }
+	spriteType = { name = "GFX_utm_flip" texturefile = "gfx//interface//utm//crown//utm_flip.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_button_red" texturefile = "gfx//interface//utm//crown//utm_button_red.dds" effectFile = "gfx/FX/buttonstate.lua" clicksound = click }
+	spriteType = { name = "GFX_utm_crown_circlet" texturefile = "gfx//interface//utm//crown//utm_crown_circlet.dds" }
+	spriteType = { name = "GFX_utm_crown_runes" texturefile = "gfx//interface//utm//crown//utm_crown_runes.dds" }
+	spriteType = { name = "GFX_utm_crown_engraving" texturefile = "gfx//interface//utm//crown//utm_crown_engraving.dds" }
+	spriteType = { name = "GFX_utm_stage_1" texturefile = "gfx//interface//utm//crown//utm_stage_1.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_stage_2" texturefile = "gfx//interface//utm//crown//utm_stage_2.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_stage_3" texturefile = "gfx//interface//utm//crown//utm_stage_3.dds" noOfFrames = 3 }
+	spriteType = { name = "GFX_utm_stage_4" texturefile = "gfx//interface//utm//crown//utm_stage_4.dds" noOfFrames = 3 }
+}

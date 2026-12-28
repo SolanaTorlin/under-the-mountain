@@ -1,0 +1,59 @@
+# GENERE par docs/generer_underhill.py : Underhill, mission II des Missions of the King
+namespace = utm_underhill
+
+# Underhill rouverte : déclenché par le bouton de la mission II (bandeau Missions of the King)
+country_event = {
+	id = utm_underhill.1
+	title = utm_underhill.1.t
+	desc = { trigger = { capital_scope = { OR = { region = west_dwarovar_region region = serpents_vale_region } } } desc = utm_underhill.1.d }
+	desc = { trigger = { capital_scope = { OR = { region = serpentreach_region } } } desc = utm_underhill.1.d_h76 }
+	desc = { trigger = { capital_scope = { OR = { region = middle_dwarovar_region } } } desc = utm_underhill.1.d_h78 }
+	desc = { trigger = { capital_scope = { OR = { region = tree_of_stone_region region = jade_mines_region } } } desc = utm_underhill.1.d_i22 }
+	picture = CITY_VIEW_eventPicture
+	is_triggered_only = yes
+
+	trigger = { utm_underhill_ready = yes }
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { capital_scope = { OR = { region = west_dwarovar_region region = serpents_vale_region } } }
+				4119 = { set_province_flag = utm_underhill_opened add_great_project = { type = utm_underhill_district instant = yes } }
+			}
+			else_if = {
+				limit = { capital_scope = { OR = { region = serpentreach_region } } }
+				4093 = { set_province_flag = utm_underhill_opened add_great_project = { type = utm_underhill_district_h76 instant = yes } }
+				2942 = { remove_province_modifier = utm_underhill_linked_2 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_1 duration = -1 } } 4238 = { remove_province_modifier = utm_underhill_linked_2 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_1 duration = -1 } } 4100 = { remove_province_modifier = utm_underhill_linked_2 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_1 duration = -1 } }
+			}
+			else_if = {
+				limit = { capital_scope = { OR = { region = middle_dwarovar_region } } }
+				4124 = { set_province_flag = utm_underhill_opened add_great_project = { type = utm_underhill_district_h78 instant = yes } }
+				4078 = { remove_province_modifier = utm_underhill_linked_2 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_1 duration = -1 } } 2914 = { remove_province_modifier = utm_underhill_linked_2 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_1 duration = -1 } } 4217 = { remove_province_modifier = utm_underhill_linked_2 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_1 duration = -1 } }
+			}
+			else_if = {
+				limit = { capital_scope = { OR = { region = tree_of_stone_region region = jade_mines_region } } }
+				4311 = { set_province_flag = utm_underhill_opened add_great_project = { type = utm_underhill_district_i22 instant = yes } }
+				4313 = { remove_province_modifier = utm_underhill_linked_2 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_1 duration = -1 } } 4350 = { remove_province_modifier = utm_underhill_linked_2 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_1 duration = -1 } } 4323 = { remove_province_modifier = utm_underhill_linked_2 remove_province_modifier = utm_underhill_linked_3 add_province_modifier = { name = utm_underhill_linked_1 duration = -1 } }
+			}
+			set_country_flag = utm_underhill_opened
+		}
+	}
+
+	option = {
+		name = utm_underhill.1.a
+		trigger = { years_of_income = 0.5 }
+		ai_chance = { factor = 70 }
+		custom_tooltip = utm_underhill.gp_tt
+		add_years_of_income = -0.5
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 }
+		add_country_modifier = { name = utm_underhill_open_streets duration = 9125 }
+	}
+	option = {
+		name = utm_underhill.1.b
+		ai_chance = { factor = 30 }
+		custom_tooltip = utm_underhill.gp_tt
+		add_years_of_income = 1.5
+		add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 }
+		add_country_modifier = { name = utm_underhill_crown_tolls duration = 9125 }
+	}
+}

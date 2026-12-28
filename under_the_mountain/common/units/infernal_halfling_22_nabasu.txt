@@ -1,0 +1,21 @@
+# Triple-Barrelled Cannon Cave Troll
+# This focuses on dealing morale damage and on fire defense
+
+type = artillery
+unit_type = 
+
+maneuver = 2
+offensive_morale = 4
+defensive_morale = 2
+offensive_fire = 3
+defensive_fire = 3
+offensive_shock = 1
+defensive_shock = 1
+
+trigger = {
+	religion = infernal_court
+	OR = {
+		has_personal_deity = ibberal
+		has_personal_deity = ibberal_upgrade
+		}
+}

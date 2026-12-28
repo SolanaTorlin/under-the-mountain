@@ -1,0 +1,31 @@
+# GENERE par docs/generer_saga_griffon.py : saga The Griffon and the Hammer
+# C2 Ânumdihr : les humains partent ou se révoltent
+utm_anumdihr_unrest = {
+	local_unrest = 5
+}
+# A2 : les plans de Balgar
+utm_balgar_plans = {
+	development_cost = -0.1
+}
+utm_balgar_builders = {
+	build_cost = -0.15
+}
+# D2 : les dettes payées en droits de commerce, le temple des Balgarsmiths
+utm_saga_trade_rights = {
+	trade_efficiency = -0.1
+}
+utm_balgarsmith_temple = {
+	tolerance_own = 1
+}
+# B1 : la part de la mine
+utm_saga_mine_share = {
+	global_tax_modifier = 0.05
+}
+# E1 : intégrer nous-mêmes, à moitié prix
+utm_saga_crown_annex = {
+	diplomatic_annexation_cost = -0.5
+}
+# Épilogue
+utm_surface_road = {
+	global_trade_power = 0.1
+}

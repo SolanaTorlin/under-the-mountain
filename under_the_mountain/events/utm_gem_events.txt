@@ -1,0 +1,321 @@
+# GENERE par docs/generer_gemmes.py : pieces du Dwarovkron
+namespace = utm_gem
+
+# The Keepers of the Crown
+country_event = {
+	id = utm_gem.1
+	title = utm_gem.1.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_gem.1.d.anvil }
+	desc = { trigger = { NOT = { has_country_flag = utm_oath_anvil } } desc = utm_gem.1.d.throne }
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		any_subject_country = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes }
+	}
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_saved_event_target = utm_gem_keeper } } random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes } save_event_target_as = utm_gem_keeper } } } }
+	option = {
+		hidden_effect = { clr_country_flag = utm_keepers_visited set_country_flag = utm_keepers_visited }
+		name = utm_gem.1.give.anvil
+		trigger = { has_country_flag = utm_oath_anvil years_of_income = 2 }
+		ai_chance = { factor = 70 }
+		add_years_of_income = -2
+		event_target:utm_gem_keeper = { add_years_of_income = 2 }
+		custom_tooltip = utm_gem_given_tt
+		hidden_effect = { event_target:utm_gem_keeper = { set_country_flag = utm_gem_given } }
+		country_event = { id = utm_gem.14 }
+	}
+	option = {
+		hidden_effect = { clr_country_flag = utm_keepers_visited set_country_flag = utm_keepers_visited }
+		name = utm_gem.1.give.throne
+		trigger = { NOT = { has_country_flag = utm_oath_anvil } years_of_income = 3 }
+		ai_chance = { factor = 70 }
+		add_years_of_income = -3
+		event_target:utm_gem_keeper = { add_years_of_income = 3 }
+		custom_tooltip = utm_gem_given_tt
+		hidden_effect = { event_target:utm_gem_keeper = { set_country_flag = utm_gem_given } }
+		country_event = { id = utm_gem.14 }
+	}
+	option = {
+		hidden_effect = { clr_country_flag = utm_keepers_visited set_country_flag = utm_keepers_visited }
+		name = utm_gem.1.d
+		ai_chance = { factor = 20 }
+		event_target:utm_gem_keeper = { add_liberty_desire = -10 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 5 } }
+	}
+	option = {
+		name = utm_gem.1.e
+		ai_chance = { factor = 0 }
+	}
+}
+
+# Which Keepers Shall We Visit?
+country_event = {
+	id = utm_gem.13
+	title = utm_gem.13.t
+	desc = { trigger = { always = yes } desc = utm_gem.13.d.all }
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+	immediate = { hidden_effect = { every_subject_country = { limit = { has_country_flag = utm_keeper_listed } clr_country_flag = utm_keeper_listed } random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes NOT = { has_country_flag = utm_keeper_listed } has_country_modifier = dwarovkron_crown } save_event_target_as = utm_keeper_crown set_country_flag = utm_keeper_listed } random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes NOT = { has_country_flag = utm_keeper_listed } OR = { has_country_modifier = dwarovkron_diamond has_country_modifier = dwarovkron_diamond_fragment } } save_event_target_as = utm_keeper_diamond set_country_flag = utm_keeper_listed } random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes NOT = { has_country_flag = utm_keeper_listed } OR = { has_country_modifier = dwarovkron_ruby has_country_modifier = dwarovkron_ruby_fragment } } save_event_target_as = utm_keeper_ruby set_country_flag = utm_keeper_listed } random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes NOT = { has_country_flag = utm_keeper_listed } has_country_modifier = dwarovkron_sapphire } save_event_target_as = utm_keeper_sapphire set_country_flag = utm_keeper_listed } random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes NOT = { has_country_flag = utm_keeper_listed } has_country_modifier = dwarovkron_jade } save_event_target_as = utm_keeper_jade set_country_flag = utm_keeper_listed } random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes NOT = { has_country_flag = utm_keeper_listed } OR = { has_country_modifier = dwarovkron_citrine has_country_modifier = dwarovkron_citrine_fragment } } save_event_target_as = utm_keeper_citrine set_country_flag = utm_keeper_listed } random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes NOT = { has_country_flag = utm_keeper_listed } OR = { has_country_modifier = dwarovkron_amethyst has_country_modifier = dwarovkron_amethyst_fragment } } save_event_target_as = utm_keeper_amethyst set_country_flag = utm_keeper_listed } random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes NOT = { has_country_flag = utm_keeper_listed } has_country_modifier = dwarovkron_agate } save_event_target_as = utm_keeper_agate set_country_flag = utm_keeper_listed } } }
+	option = {
+		name = utm_gem.13.crown
+		trigger = { has_saved_event_target = utm_keeper_crown }
+		ai_chance = { factor = 10 }
+		event_target:utm_keeper_crown = { save_event_target_as = utm_gem_keeper }
+		country_event = { id = utm_gem.1 }
+	}
+	option = {
+		name = utm_gem.13.diamond
+		trigger = { has_saved_event_target = utm_keeper_diamond }
+		ai_chance = { factor = 10 }
+		event_target:utm_keeper_diamond = { save_event_target_as = utm_gem_keeper }
+		country_event = { id = utm_gem.1 }
+	}
+	option = {
+		name = utm_gem.13.ruby
+		trigger = { has_saved_event_target = utm_keeper_ruby }
+		ai_chance = { factor = 10 }
+		event_target:utm_keeper_ruby = { save_event_target_as = utm_gem_keeper }
+		country_event = { id = utm_gem.1 }
+	}
+	option = {
+		name = utm_gem.13.sapphire
+		trigger = { has_saved_event_target = utm_keeper_sapphire }
+		ai_chance = { factor = 10 }
+		event_target:utm_keeper_sapphire = { save_event_target_as = utm_gem_keeper }
+		country_event = { id = utm_gem.1 }
+	}
+	option = {
+		name = utm_gem.13.jade
+		trigger = { has_saved_event_target = utm_keeper_jade }
+		ai_chance = { factor = 10 }
+		event_target:utm_keeper_jade = { save_event_target_as = utm_gem_keeper }
+		country_event = { id = utm_gem.1 }
+	}
+	option = {
+		name = utm_gem.13.citrine
+		trigger = { has_saved_event_target = utm_keeper_citrine }
+		ai_chance = { factor = 10 }
+		event_target:utm_keeper_citrine = { save_event_target_as = utm_gem_keeper }
+		country_event = { id = utm_gem.1 }
+	}
+	option = {
+		name = utm_gem.13.amethyst
+		trigger = { has_saved_event_target = utm_keeper_amethyst }
+		ai_chance = { factor = 10 }
+		event_target:utm_keeper_amethyst = { save_event_target_as = utm_gem_keeper }
+		country_event = { id = utm_gem.1 }
+	}
+	option = {
+		name = utm_gem.13.agate
+		trigger = { has_saved_event_target = utm_keeper_agate }
+		ai_chance = { factor = 10 }
+		event_target:utm_keeper_agate = { save_event_target_as = utm_gem_keeper }
+		country_event = { id = utm_gem.1 }
+	}
+	option = {
+		name = utm_gem.13.z
+		ai_chance = { factor = 0 }
+	}
+}
+
+# A Gift Freely Given
+country_event = {
+	id = utm_gem.2
+	title = utm_gem.2.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_gem.2.d.anvil }
+	desc = { trigger = { NOT = { has_country_flag = utm_oath_anvil } } desc = utm_gem.2.d.throne }
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		any_subject_country = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes NOT = { liberty_desire = 15 } }
+		estate_loyalty = { estate = utm_estate_holds loyalty = 75 }
+	}
+	immediate = { hidden_effect = { random_subject_country = { limit = { is_subject = yes utm_gem_is_guarded = yes utm_holds_crown_piece = yes NOT = { liberty_desire = 15 } } save_event_target_as = utm_gem_keeper } } }
+	option = {
+		name = utm_gem.2.a
+		ai_chance = { factor = 90 }
+		custom_tooltip = utm_gem_given_tt
+		hidden_effect = { event_target:utm_gem_keeper = { set_country_flag = utm_gem_given } }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 } }
+		add_prestige = 10
+		event_target:utm_gem_keeper = { add_opinion = { who = ROOT modifier = utm_honoured_the_keepers } }
+	}
+	option = {
+		name = utm_gem.2.b
+		ai_chance = { factor = 10 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 20 } }
+		event_target:utm_gem_keeper = { add_liberty_desire = -20 }
+	}
+}
+
+# An Heirloom Torn Away
+country_event = {
+	id = utm_gem.10
+	title = utm_gem.10.t
+	desc = { trigger = { culture_group = dwarven } desc = utm_gem.10.d.dwarf }
+	desc = { trigger = { NOT = { culture_group = dwarven } } desc = utm_gem.10.d.other }
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_gem.10.a
+		trigger = { years_of_income = 0.5 }
+		ai_chance = { factor = 40 }
+		add_years_of_income = -0.5
+		every_owned_province = { limit = { has_province_flag = utm_heirloom_land } add_province_modifier = { name = utm_stolen_heirloom duration = 2920 } }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 } }
+		every_known_country = { limit = { culture_group = dwarven } add_opinion = { who = ROOT modifier = utm_honoured_in_victory } }
+		hidden_effect = { every_owned_province = { limit = { has_province_flag = utm_heirloom_land } clr_province_flag = utm_heirloom_land } }
+	}
+	option = {
+		name = utm_gem.10.b
+		ai_chance = { factor = 60 }
+		add_years_of_income = 1
+		add_prestige = 25
+		add_army_tradition = 15
+		every_owned_province = { limit = { has_province_flag = utm_heirloom_land } add_province_modifier = { name = utm_stolen_heirloom duration = 9125 } }
+		add_country_modifier = { name = utm_heirloom_taken duration = 9125 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 } }
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+		hidden_effect = { every_owned_province = { limit = { has_province_flag = utm_heirloom_land } clr_province_flag = utm_heirloom_land } }
+	}
+}
+
+# The Watch Is Ended
+country_event = {
+	id = utm_gem.11
+	title = utm_gem.11.t
+	desc = { trigger = { culture_group = dwarven } desc = utm_gem.11.d.dwarf }
+	desc = { trigger = { NOT = { culture_group = dwarven } } desc = utm_gem.11.d.other }
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_gem.11.a
+		trigger = { years_of_income = 0.25 }
+		ai_chance = { factor = 50 }
+		add_years_of_income = -0.25
+		every_owned_province = { limit = { has_province_flag = utm_heirloom_land } add_province_modifier = { name = utm_keepers_pride duration = 7300 } }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 } }
+		hidden_effect = { every_owned_province = { limit = { has_province_flag = utm_heirloom_land } clr_province_flag = utm_heirloom_land } }
+	}
+	option = {
+		name = utm_gem.11.b
+		ai_chance = { factor = 50 }
+		add_stability = 1
+		add_prestige = 15
+		if = { limit = { government = republic } add_republican_tradition = 10 } else = { add_legitimacy = 15 }
+		every_owned_province = { limit = { has_province_flag = utm_heirloom_land } add_province_modifier = { name = utm_watch_ended duration = 3650 } }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 } }
+		every_subject_country = { limit = { culture_group = dwarven } add_liberty_desire = 5 }
+		hidden_effect = { every_owned_province = { limit = { has_province_flag = utm_heirloom_land } clr_province_flag = utm_heirloom_land } }
+	}
+}
+
+# The Watch Is Ended
+country_event = {
+	id = utm_gem.14
+	title = utm_gem.14.t
+	desc = { trigger = { culture_group = dwarven } desc = utm_gem.14.d.dwarf }
+	desc = { trigger = { NOT = { culture_group = dwarven } } desc = utm_gem.14.d.other }
+	picture = ARTWORK_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = utm_gem.14.a
+		trigger = { years_of_income = 0.25 }
+		ai_chance = { factor = 50 }
+		add_years_of_income = -0.25
+		event_target:utm_gem_keeper = { every_owned_province = { limit = { culture_group = dwarven } add_province_modifier = { name = utm_keepers_pride duration = 7300 } } }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 } }
+	}
+	option = {
+		name = utm_gem.14.b
+		ai_chance = { factor = 50 }
+		add_stability = 1
+		add_prestige = 15
+		if = { limit = { government = republic } add_republican_tradition = 10 } else = { add_legitimacy = 15 }
+		event_target:utm_gem_keeper = { every_owned_province = { limit = { culture_group = dwarven } add_province_modifier = { name = utm_watch_ended duration = 3650 } } }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 } }
+		every_subject_country = { limit = { culture_group = dwarven } add_liberty_desire = 5 }
+	}
+}
+
+# Who Wears the Crown?
+country_event = {
+	id = utm_gem.20
+	title = utm_gem.20.t
+	desc = { trigger = { has_country_flag = utm_oath_anvil } desc = utm_gem.20.d.anvil }
+	desc = { trigger = { NOT = { has_country_flag = utm_oath_anvil } } desc = utm_gem.20.d.throne }
+	picture = ARTWORK_eventPicture
+	major = yes
+	is_triggered_only = yes
+	trigger = {
+		has_country_modifier = dwarovkron_full
+		has_estate = utm_estate_holds
+		NOT = { has_country_flag = utm_crown_question }
+	}
+	immediate = { hidden_effect = { set_country_flag = utm_crown_question } }
+	option = {
+		name = utm_gem.20.a.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 50 }
+		set_country_flag = utm_crown_shared
+		add_country_modifier = { name = utm_crown_shared_mod duration = -1 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 20 } }
+		add_prestige = -10
+	}
+	option = {
+		name = utm_gem.20.a.throne
+		trigger = { NOT = { has_country_flag = utm_oath_anvil } }
+		ai_chance = { factor = 50 }
+		set_country_flag = utm_crown_shared
+		add_country_modifier = { name = utm_crown_shared_mod duration = -1 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = 10 } }
+		add_prestige = -5
+	}
+	option = {
+		name = utm_gem.20.b.anvil
+		trigger = { has_country_flag = utm_oath_anvil }
+		ai_chance = { factor = 50 }
+		set_country_flag = utm_crown_worn
+		add_country_modifier = { name = utm_crown_worn_mod duration = -1 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -15 } }
+		if = { limit = { has_country_flag = utm_oath_sworn NOT = { has_country_flag = utm_oaths_resolved } } utm_holds_add_grief = yes }
+	}
+	option = {
+		name = utm_gem.20.b.throne
+		trigger = { NOT = { has_country_flag = utm_oath_anvil } }
+		ai_chance = { factor = 50 }
+		set_country_flag = utm_crown_worn
+		add_country_modifier = { name = utm_crown_worn_mod duration = -1 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -5 } }
+	}
+	option = { # variante par race (docs/variantes_races.py)
+		name = utm_var.crown_diamond
+		trigger = { OR = { culture = diamond_dwarf culture = kronium_dwarf  } }
+		ai_chance = { factor = 0 }
+		set_country_flag = utm_crown_worn
+		add_country_modifier = { name = utm_crown_worn_mod duration = -1 }
+		add_country_modifier = { name = utm_var_true_crown duration = -1 }
+		if = { limit = { has_estate = utm_estate_holds } add_estate_loyalty = { estate = utm_estate_holds loyalty = -10 } }
+	}
+}
+
+# Cache, chaque annee : don spontane possible ; nettoyage du drapeau une fois la piece transmise
+country_event = {
+	id = utm_gem.3
+	title = utm_gem.3.t
+	desc = utm_gem.3.d
+	picture = ARTWORK_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_country_flag = utm_under_mountain any_subject_country = { culture_group = dwarven } }
+	immediate = {
+		hidden_effect = {
+			every_subject_country = {
+				limit = { has_country_flag = utm_gem_given NOT = { utm_holds_crown_piece = yes } }
+				clr_country_flag = utm_gem_given
+			}
+			random = { chance = 10 country_event = { id = utm_gem.2 } }
+		}
+	}
+	option = { name = utm_gem.3.a }
+}

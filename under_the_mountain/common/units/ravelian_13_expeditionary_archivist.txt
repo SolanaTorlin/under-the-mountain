@@ -1,0 +1,32 @@
+# Griffon Gun Knight
+# Deals less damage than large cannon, but propagates 1 morale defense to front row in both phases
+
+type = artillery
+unit_type = 
+
+maneuver = 2
+offensive_morale = 1
+defensive_morale = 1
+offensive_fire = 1
+defensive_fire = 1
+offensive_shock = 0
+defensive_shock = 2
+
+trigger = {
+	NOT = {
+	religion = infernal_court
+	}
+	OR = { 
+		unit_type = tech_cannorian
+		unit_type = tech_elven
+		unit_type = tech_west_dwarven
+		unit_type = tech_halfling
+		unit_type = tech_gnomish
+		unit_type = tech_goblin
+		unit_type = tech_orcish
+			}
+	OR = {
+	tag = Z97
+	was_tag = Z97
+	}
+}

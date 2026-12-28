@@ -1,0 +1,45 @@
+# GENERE par docs/generer_coup.py : Coup of the Holds
+utm_holds_coup = {
+	potential = {
+		has_country_flag = utm_under_mountain
+		has_estate = utm_estate_holds
+		estate_influence = { estate = utm_estate_holds influence = 80 }
+	}
+	can_start = {
+		has_any_disaster = no
+		is_at_war = no
+		estate_influence = { estate = utm_estate_holds influence = 100 }
+	}
+	can_stop = {
+		OR = {
+			has_any_disaster = yes
+			NOT = { estate_influence = { estate = utm_estate_holds influence = 100 } }
+		}
+	}
+	down_progress = {
+		factor = 5
+		modifier = { factor = 0 estate_influence = { estate = utm_estate_holds influence = 100 } }
+	}
+	progress = {
+		# toujours un peu à 100 % d'influence (environ 4 ans), bien plus vite si les Holds sont déloyaux
+		modifier = { factor = 2 estate_influence = { estate = utm_estate_holds influence = 100 } }
+		modifier = { factor = 0.5 NOT = { estate_loyalty = { estate = utm_estate_holds loyalty = 60 } } }
+		modifier = { factor = 0.5 NOT = { estate_loyalty = { estate = utm_estate_holds loyalty = 50 } } }
+		modifier = { factor = 0.5 NOT = { estate_loyalty = { estate = utm_estate_holds loyalty = 40 } } }
+		modifier = { factor = 1 NOT = { estate_loyalty = { estate = utm_estate_holds loyalty = 30 } } }
+		modifier = { factor = 1 NOT = { estate_loyalty = { estate = utm_estate_holds loyalty = 20 } } }
+	}
+	can_end = {
+		custom_trigger_tooltip = {
+			tooltip = utm_holds_coup_end_tt
+			NOT = { estate_influence = { estate = utm_estate_holds influence = 80 } }
+		}
+	}
+	modifier = {
+		global_tax_modifier = -0.25
+		global_trade_power = -0.25
+		trade_efficiency = -0.25
+	}
+	on_start = utm_coup.1
+	on_end = utm_coup.2
+}

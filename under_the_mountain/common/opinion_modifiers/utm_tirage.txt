@@ -1,0 +1,13 @@
+# GENERE par docs/generer_evenements.py : evenements de tirage et rencontres d'expedition
+utm_ev_wedding = {
+	opinion = 50
+	yearly_decay = 2.5
+}
+utm_ev_yeast = {
+	opinion = 25
+	yearly_decay = 1
+}
+utm_ev_ninth_journal = {
+	opinion = 25
+	yearly_decay = 1
+}
